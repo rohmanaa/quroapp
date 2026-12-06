@@ -63,3 +63,12 @@ html.lite body::before{display:none}
 
 .pw{border-radius:32px;overflow:hidden;margin:6px 0 24px}.pmdec{position:absolute;z-index:0;pointer-events:none}.pmriv{position:absolute;left:0;right:0;bottom:0;width:100%;height:96px;z-index:1;pointer-events:none}
 .pw .pmn.lk{background:#DCE4D5;color:#8A9A86;box-shadow:0 7px 0 #AEBBA8}
+
+/* peti hadiah di peta Iqro: lk terkunci, rd siap dibuka (bergoyang), op sudah dibuka */
+.pmc{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:18px;display:grid;place-items:center;z-index:2;background:#FFE08A;border:3px solid #F2B300;box-shadow:0 6px 0 #D98A00;color:#B77900}
+.pmc:active{transform:translateY(4px);box-shadow:0 2px 0 #D98A00}
+.pmc.lk{background:#DCE4D5;border-color:#B7C3B1;box-shadow:0 6px 0 #AEBBA8;filter:grayscale(1);opacity:.9}
+.pmc.op{background:#EFE9D2;border-color:#CFC7A6;box-shadow:0 6px 0 #BDB58F;color:#8F8760;opacity:.75}
+.pmc.rd{animation:pmw 1.3s infinite}
+@keyframes pmw{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.pmc.rd{animation:none}}

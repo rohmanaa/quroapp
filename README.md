@@ -119,3 +119,10 @@ Pengaturan Supabase yang perlu dilakukan sekali (Dashboard):
 - Bisa dimatikan di Profil -> Target belajar -> "Kunci level berurutan" (`iqro_lock` = `0`).
 - Dasarnya `iqDN` (halaman dibuka) dan `iqQZ` (bintang kuis), jadi ikut tersinkron antar HP.
 - Jaring pengaman `lockFix()` di `V.reader` mengembalikan ke halaman terbuka bila ada jalur lain (penanda, tautan lama) yang menuju halaman terkunci.
+
+## Peti hadiah dan pembeku streak
+
+- `src/stores/chest.js`: peta Iqro punya peti hadiah setelah tiap 5 level (tidak di level terakhir, karena di puncak ada Kuis Jilid). Peti terbuka setelah level sebelumnya lulus (minimal `LOCK_MIN` bintang, berlaku juga bila kunci level dimatikan). Isinya tetap, tidak diacak: koin `10 + 5*((k-1)%3) + (jilid-1)*2` (k = urutan peti), dan peti ke-2, ke-4, dst. (setelah level 10, 20, 30) ditambah 1 pembeku streak. Penyimpanan `iqro_chest`.
+- `src/stores/freeze.js`: pembeku streak melindungi streak yang akan putus karena melewatkan hari. Dipakai otomatis saat aplikasi pertama dibuka pada hari itu, hanya bila jumlahnya cukup menutup semua hari yang terlewat (kalau tidak cukup, tidak dipakai agar tidak terbuang) dan ada hari belajar sebelum hari yang terlewat. Penyimpanan `iqro_freeze` = `{used:{tanggal:1}, chk}`. Jumlah dimiliki = pembeku dari peti yang sudah dibuka - hari yang sudah dilindungi (diturunkan, bukan disimpan), jadi aman digabung antar HP.
+- `streakN()` dan `bestStreak()` memakai `dayOk()`: hari dihitung bila waktu belajar >= 60 dtk atau dilindungi pembeku.
+- Sinkronisasi dan cadangan: `iqro_chest` (gabungan) dan `iqro_freeze` (hari terlindungi gabungan, pemeriksaan terbaru menang). Koin hadiah masuk lewat `coins` seperti biasa, jadi tidak terhitung ganda saat sinkron.

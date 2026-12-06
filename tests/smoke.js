@@ -353,6 +353,57 @@ async function boot(base,store={},opt={}){
  const Yp=await boot(base,{},{lazy:true});await sleep(3600);
  ok("tanpa mode hemat: sisa fitur dimuat saat menganggur (buka layar pertama kali jadi instan)",Yp.w.eval("Object.keys(LAZY).every(k=>featDone[k]===true)"));Yp.w.close();
  Y.w.close();
+
+ console.log("12. Peti hadiah di peta + pembeku streak");
+ const K=await boot(base,{iqro_lock:"1"});const k=x=>K.w.eval(x);const day=n=>k(`(()=>{const d=new Date();d.setDate(d.getDate()-${n});return dk(d)})()`);
+ k('iqDN={};iqQZ={};CH={};FZ={used:{},chk:""};coins=100;jl=1;pn=1;go("books")');
+ const nChest=k("chList(1).length");
+ ok("jalur Iqro 1: peti tiap 5 level, tidak di level terakhir (5,10,..,30 = 6 peti)",nChest===6&&k("JSON.stringify(chList(1))")==="[5,10,15,20,25,30]"&&k("chList(2).length")===5);
+ ok("peta menggambar semua level + 6 peti (simpul = level + peti)",K.w.document.querySelectorAll(".pmc").length===6&&K.w.document.querySelectorAll(".pmn").length===k("JL[1].n"));
+ const tops=[...K.w.document.querySelectorAll(".pmc,.pmn")].map(x=>x.style.top);ok("tidak ada dua simpul bertumpuk di posisi yang sama",new Set(tops).size===tops.length);
+ ok("awal: semua peti terkunci (belum lulus level)",[...K.w.document.querySelectorAll(".pmc")].every(x=>x.classList.contains("lk")));
+ K.w.document.querySelector('.pmc[data-m="5"]').click();await sleep(60);
+ ok("ketuk peti terkunci: dialog 'masih terkunci' + isi peti",/Peti masih terkunci/.test(K.w.document.getElementById("m").innerHTML)&&/10 koin/.test(K.w.document.getElementById("m").innerHTML));
+ K.w.document.querySelector('#m [data-act="mclose"].btn')&&K.w.document.querySelector('#m [data-act="mclose"].btn').click();
+ k('iqQZ["p1-5"]={s:2}');ok("2 bintang belum cukup (min. 3): peti tetap terkunci",k("chState(1,5)")==="lk");
+ k('iqQZ["p1-5"]={s:3,r:3,n:4};render()');ok("lulus level 5: peti siap dibuka (bergoyang) dan ada tulisan BUKA",k("chState(1,5)")==="rd"&&K.w.document.querySelector('.pmc[data-m="5"]').classList.contains("rd")&&/BUKA/.test(K.w.document.querySelector('.pmc[data-m="5"]').innerHTML));
+ k("coins=100");K.w.document.querySelector('.pmc[data-m="5"]').click();await sleep(80);
+ ok("buka peti 5: +10 koin, tersimpan, dialog 'Peti terbuka'",k("coins")===110&&k("CH['c1-5']")===1&&K.w.localStorage.getItem("iqro_chest")==='{"c1-5":1}'&&/Peti terbuka/.test(K.w.document.getElementById("m").innerHTML));
+ K.w.document.querySelector('#m [data-act="mclose"].btn')&&K.w.document.querySelector('#m [data-act="mclose"].btn').click();
+ K.w.document.querySelector('.pmc[data-m="5"]').click();await sleep(40);
+ ok("peti yang sudah dibuka tidak bisa diambil lagi (koin tetap)",k("coins")===110&&k("chState(1,5)")==="op"&&K.w.document.querySelector('.pmc[data-m="5"]').classList.contains("op"));
+ ok("isi peti deterministik: 5=10 koin, 10=15 koin+pembeku, 15=20, 20=10+pembeku",k("chReward(1,5).coins")===10&&k("chReward(1,10).coins")===15&&k("chReward(1,10).freeze")===1&&k("chReward(1,15).coins")===20&&k("chReward(1,15).freeze")===0&&k("chReward(1,20).freeze")===1&&k("chReward(2,5).coins")===12);
+ ok("css peti tersedia",/\.pmc\.rd\{animation/.test(fs.readFileSync(path.join(ROOT,"src/assets/css/components.css"),"utf8")));
+ // pembeku streak
+ const setStudy=(arr)=>k("iqT={"+arr.map(n=>'"'+day(n)+'":120').join(",")+"}");
+ const earn=n=>{k("CH={}");for(let i=1;i<=n;i++)k(`CH["c1-${i*10}"]=1`);k('FZ={used:{},chk:""}')};   /* peti 10,20,.. masing-masing memberi 1 pembeku */
+ earn(1);ok("1 peti pembeku dibuka = 1 pembeku dimiliki",k("fzEarned()")===1&&k("fzOwned()")===1);
+ setStudy([3,2]);ok("streak putus karena kemarin terlewat (belum ada pembeku dipakai)",k("streakN()")===0);
+ ok("fzApply menutup 1 hari yang terlewat",k("fzApply()")===1&&k("fzOwned()")===0&&k("FZ.used[dk(new Date(Date.now()-864e5))]")===1&&k("streakN()")===3,"streak="+k("streakN()"));
+ ok("pemeriksaan hanya sekali sehari",k("fzApply()")===0);
+ earn(1);setStudy([4,3]);ok("terlewat 2 hari tapi hanya 1 pembeku: tidak dipakai (tidak terbuang), streak putus",k("fzApply()")===0&&k("fzOwned()")===1&&k("streakN()")===0);
+ earn(2);setStudy([4,3]);ok("terlewat 2 hari dengan 2 pembeku: keduanya dipakai, streak tersambung",k("fzApply()")===2&&k("fzOwned()")===0&&k("streakN()")===4,"streak="+k("streakN()"));
+ earn(1);setStudy([]);ok("tanpa streak sebelumnya: pembeku tidak dipakai",k("fzApply()")===0&&k("fzOwned()")===1);
+ earn(1);setStudy([1,2,3]);ok("kemarin belajar: tidak perlu pembeku",k("fzApply()")===0&&k("fzOwned()")===1&&k("streakN()")===3);
+ earn(1);setStudy([2]);k("FZ.used={};iqT[dk()]=120");ok("hari ini sudah belajar tetapi kemarin terlewat: pembeku menutup kemarin",k("fzApply()")===1&&k("streakN()")===3,"streak="+k("streakN()"));
+ earn(1);setStudy([3,2]);k("fzApply()");ok("bestStreak ikut menghitung hari terlindungi (3 = 2 hari belajar + 1 hari dibekukan)",k("bestStreak()")===3,"best="+k("bestStreak()"));
+ // tampilan
+ earn(1);k("FZ.used={};go('home')");ok("Home menampilkan jumlah pembeku di kartu streak",/snow|M12 2v20/.test(K.w.document.getElementById("app").innerHTML)&&/>1<\/span>/.test(K.w.document.getElementById("app").innerHTML));
+ k("go('progress')");ok("Progres menyebut pembeku pada kartu streak",/1 pembeku/.test(K.w.document.getElementById("app").innerHTML));
+ K.w.close();
+ // dipulihkan saat dibuka + dialog otomatis saat pembeku dipakai
+ const d2=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ const KB=await boot(base,{iqro_chest:'{"c1-10":1}',iqro_time:JSON.stringify({[d2(2)]:120,[d2(3)]:120})});await sleep(900);
+ ok("dibuka setelah terlewat 1 hari dengan pembeku: otomatis dipakai + dialog 'Streakmu aman'",KB.w.eval("FZ.used[dk(new Date(Date.now()-864e5))]")===1&&/Streakmu aman/.test(KB.w.document.getElementById("m").innerHTML)&&KB.w.localStorage.getItem("iqro_freeze").includes("chk"));
+ ok("pembeku & peti dipulihkan dari penyimpanan",KB.w.eval("CH['c1-10']")===1&&KB.w.eval("fzOwned()")===0);KB.w.close();
+ const KC=await boot(base,{iqro_chest:'{"x":1,"c9-99":1,"c1-5":1}',iqro_freeze:'{"used":{"bukan-tanggal":1,"2026-01-01":1},"chk":"ngawur"}'});
+ ok("data peti/pembeku rusak disaring (hanya yang valid dipakai)",JSON.stringify(KC.w.eval("CH"))==='{"c1-5":1}'&&JSON.stringify(KC.w.eval("FZ.used"))==='{"2026-01-01":1}'&&KC.w.eval("FZ.chk")===""||KC.w.eval("FZ.chk").length===10);KC.w.close();
+ // sinkronisasi: gabungan, tidak ada yang hilang
+ const KM=await boot(base,{},{cloud:CFG});const mg2=(l,c)=>JSON.parse(JSON.stringify(KM.w.eval(`CL.merge(${JSON.stringify(l)},${JSON.stringify(c)})`)));
+ let mm=mg2({iqro_chest:'{"c1-5":1}',iqro_freeze:'{"used":{"2026-12-01":1},"chk":"2026-12-02"}'},{iqro_chest:'{"c1-10":1}',iqro_freeze:'{"used":{"2026-12-03":1},"chk":"2026-12-04"}'});
+ ok("gabung peti: union dari dua HP",mm.iqro_chest==='{"c1-5":1,"c1-10":1}'||(JSON.parse(mm.iqro_chest)["c1-5"]===1&&JSON.parse(mm.iqro_chest)["c1-10"]===1));
+ ok("gabung pembeku: hari terlindungi union, pemeriksaan terbaru menang",Object.keys(JSON.parse(mm.iqro_freeze).used).sort().join()==="2026-12-01,2026-12-03"&&JSON.parse(mm.iqro_freeze).chk==="2026-12-04");
+ ok("kunci peti & pembeku termasuk daftar sinkron",KM.w.eval("CL.KEYS.includes('iqro_chest')&&CL.KEYS.includes('iqro_freeze')"));KM.w.close();
  w.close();srv.close();
  console.log("\n"+(fail?"GAGAL: ":"LOLOS: ")+pass+" lulus, "+fail+" gagal");process.exit(fail?1:0)
 })().catch(e=>{console.error(e);process.exit(1)});

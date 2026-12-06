@@ -42,14 +42,18 @@ const PMW={
   ()=>_rock("#8C9DB5"),()=>_pine("#2F7D4A","#2A7044",1)]}
 };
 function pathMap(j){
-  const n=JL[j].n,h=CVH[j-1],cur=pmCur(j),RH=104,TOP=44,BOT=120,H=TOP+n*RH+BOT,t=PMW[j]||PMW[1];
+  const n=JL[j].n,h=CVH[j-1],cur=pmCur(j),RH=104,TOP=44,BOT=120,t=PMW[j]||PMW[1],ch=chList(j),items=[];
+  for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
+  const N=items.length,H=TOP+N*RH+BOT;
   /* level p (1..n): y makin kecil ke atas */
-  const pts=Array.from({length:n},(_,i)=>[50+Math.sin(i*.95)*27,TOP+(n-1-i)*RH+RH/2]);
+  const pts=Array.from({length:N},(_,i)=>[50+Math.sin(i*.95)*27,TOP+(N-1-i)*RH+RH/2]);
   let dp="M"+pts[0][0]+" "+pts[0][1];
-  for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i];dp+=" C"+a[0]+" "+(a[1]-RH*.55)+" "+b[0]+" "+(b[1]+RH*.55)+" "+b[0]+" "+b[1]}
+  for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i];dp+=" C"+a[0]+" "+(a[1]-RH*.55)+" "+b[0]+" "+(b[1]+RH*.55)+" "+b[0]+" "+b[1]}
   let r=j*7919+13;const rnd=()=>(r=(r*1103515245+12345)&2147483647)/2147483647;
   const deco=pts.map(([x,y],i)=>{let o="";for(let q=0;q<2;q++){const left=(x>50)===(q===0),px=left?3+rnd()*18:79+rnd()*17,py=y+(rnd()-.5)*70,k=Math.floor(rnd()*4);o+=`<span class="pmdec" style="left:${px}%;top:${py}px;transform:translate(-50%,-50%)">${t.d[k](i+q)}</span>`}return o}).join("");
-  const nodes=pts.map(([x,y],i)=>{const p=i+1,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
+  const nodes=pts.map(([x,y],i)=>{const it=items[i];
+    if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${x}%;top:${y}px" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
+    const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
     return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}">${op?p:ic("lock","w-6 h-6")}${s?`<span class="pms">★${s}</span>`:""}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
     return `<div class="pm pw" style="--h:${h};height:${H}px;background:linear-gradient(180deg,${t.a},${t.b})"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${nodes}<svg class="pmriv" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${t.bt}</svg></div>`;
 }
