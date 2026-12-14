@@ -2,6 +2,8 @@
 /* Escape teks dari pengguna sebelum masuk innerHTML (nama, postingan, dll). Aman juga untuk atribut ber-kutip. */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lt=s=>{const c=BS[s[0]]||s[0];return CM[c]===undefined?`<span class="text-mute">${s}</span>`:`<span class="lt" style="--h:${CM[c]}">${useTj?tjh(s):s}</span>`};
+/* lencana capaian (src/assets/img/badges): nama dasar, terbuka = emas, terkunci = abu-abu */
+const BADGE=(n,open=true,c="w-16 h-16")=>`<img class="inline-block ${c} shrink-0 object-contain" src="src/assets/img/badges/${n}${open?"":"-kunci"}.webp" alt="" draggable="false">`;
 /* gambar UI (src/assets/img/ui): ikon, lencana, maskot */
 const art=(n,c="w-7 h-7")=>`<img class="inline-block ${c} shrink-0 object-contain" src="src/assets/img/ui/${n}.webp" alt="" draggable="false">`;
 const coin=(c="w-5 h-5")=>`<img class="inline-block ${c} shrink-0 align-middle object-contain" src="src/assets/img/coin.webp" alt="koin" draggable="false">`;
