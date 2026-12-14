@@ -12,6 +12,8 @@ const aiPick=(n,idle)=>{
   let t=AI_TIER[0];AI_TIER.forEach(x=>{if(n>=x[0])t=x});
   return{face:t[1],fl:t[2]}};
 const aiFace=n=>(AI_TIER.find(x=>x[0]===n)||[])[1]||"senang";
+/* teks milestone untuk streak n (dipakai Profil dan Home) */
+const streakTxt=n=>{let t="Semangat, terus lanjutkan!";AI_TEXT.forEach(x=>{if(n>=x[0])t=x[1]});return t};
 /* lencana api untuk dipakai di teks UI (mis. kartu Absen) */
 const apiBadge=n=>{const f=aiPick(n,0).fl;return f?`<img src="src/assets/ikon/api-${f}.webp" alt="" class="inline-block h-5 w-auto align-middle" draggable="false">`:""};
 /* hari berturut-turut tidak belajar sampai sekarang (hari ini belum dihitung). Belum pernah belajar = 0 */
