@@ -10,7 +10,7 @@ V.home=()=>{
   <p class="inline-flex items-center gap-1.5 text-sm font-bold mt-3 px-3 py-1.5 rounded-full bg-white/20">${ic("book","w-4 h-4")}Iqro ${jl} · Halaman ${pn}</p>
   <div class="h-2 w-full bg-white/25 rounded-full overflow-hidden mt-2" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span class="block h-full bg-white rounded-full" style="width:${pct}%"></span></div>
   <button data-act="wzcont" class="btn btn-w mt-4 !py-2.5">Lanjut belajar ${ic("ar","w-4 h-4")}</button>
-  <div class="absolute right-2 bottom-1">${mas("w-32",shopMascot())}</div>
+  <div class="absolute right-2 bottom-1">${mas("w-32","senang")}</div>
 </section>
 <section class="grid grid-cols-2 gap-3 mt-4">
   <div class="${card} !p-3 flex flex-col justify-between">

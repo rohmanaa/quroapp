@@ -56,7 +56,7 @@ function merge(l,c){const o={},P=k=>J(k),om=(a,b,f)=>{a=O(a)?a:{};b=O(b)?b:{};co
  pick("iqro_react",(a,b)=>Object.assign({},O(b)?b:{},O(a)?a:{}));              /* reaksi: gabungan, bila bentrok milik perangkat ini */
  pick("iqro_chest",(a,b)=>om(a,b,(x,y)=>x||y));   /* peti yang sudah dibuka: gabungan, satu peti hanya sekali */
  pick("iqro_freeze",(a,b)=>{const x=O(a)?a:{},y=O(b)?b:{},u=Object.assign({},O(x.used)?x.used:{},O(y.used)?y.used:{}),k=String(x.chk||"")>String(y.chk||"")?x.chk:y.chk;const r={used:u};if(k)r.chk=k;return r});   /* hari terlindungi: gabungan */
- pick("iqro_shop",(a,b)=>{const x=O(a)?a:{},y=O(b)?b:{};return{own:[...new Set([].concat(Array.isArray(x.own)?x.own:[],Array.isArray(y.own)?y.own:[]))],use:x.use||y.use||"utama",spent:Math.max(+x.spent||0,+y.spent||0)}});
+ pick("iqro_shop",(a,b)=>{const x=O(a)?a:{},y=O(b)?b:{};return{own:[...new Set([].concat(Array.isArray(x.own)?x.own:[],Array.isArray(y.own)?y.own:[]))],spent:Math.max(+x.spent||0,+y.spent||0)}});
  /* koin = (total diperoleh) - (total dibelanjakan): keduanya hanya naik, jadi ambil yang terbesar masing-masing; tanpa data toko hasilnya sama dengan aturan lama (ambil koin terbesar) */
  const sp=x=>{const v=x.iqro_shop!==undefined?J(x.iqro_shop):undefined;return O(v)?Math.max(0,+v.spent||0):0},sl=sp(l),sc=sp(c);
  const cl=l.iqro_coins!==undefined||c.iqro_coins!==undefined?Math.max(0,Math.max((+l.iqro_coins||0)+sl,(+c.iqro_coins||0)+sc)-Math.max(sl,sc)):undefined;if(cl!==undefined)o.iqro_coins=String(cl);
