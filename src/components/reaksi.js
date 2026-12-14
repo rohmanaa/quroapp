@@ -7,7 +7,7 @@
      rkBox("notif")             -> blok tengah (maskot + kalimat) untuk keadaan kosong/galat
    Kondisi -> kalimat bawaan: */
 const RK={
- berhasil:"Yeay! Kamu berhasil! 🎉", sukses:"Keren banget! 🌟", benar:"Betul! Pintar sekali!", salah:"Ups! Coba lagi, yuk!",
+ berhasil:"Yeay! Kamu berhasil!", sukses:"Keren banget!", benar:"Betul! Pintar sekali!", salah:"Ups! Coba lagi, yuk!",
  notif:"Ups, belum ada kabar baru!", offline:"Waduh, internet terputus!", loading:"Tunggu sebentar, ya!", logout:"Yakin mau keluar?",
  hadiah:"Yeay! Ada hadiah untukmu!", pencapaian:"Wow, kamu luar biasa!", sedih:"Jangan menyerah, ya!", kesalahan:"Maaf, terjadi kesalahan!",
  tanya:"Hmm, apa ini?", pengingat:"Yuk, lanjut belajar!",

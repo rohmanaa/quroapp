@@ -1,6 +1,8 @@
-/* Maskot: burung hud-hud (WebP transparan di src/assets/mascot/).
-   mas(kelas, mood): kelas = ukuran Tailwind (mis. "w-32"); mood = nama berkas tanpa .webp:
-   utama, melambai, senang, semangat, ngantuk, sedih, rayakan, bingung, atau iqro1..iqro6 (aksesori tiap jilid).
-   Nama yang tidak dikenal jatuh ke "utama". */
-const MAS_MOOD=["utama","melambai","senang","semangat","ngantuk","sedih","rayakan","bingung","iqro1","iqro2","iqro3","iqro4","iqro5","iqro6"];
-const mas=(c="w-32",m="utama")=>`<img class="mas ${c}" src="src/assets/mascot/${MAS_MOOD.includes(m)?m:"utama"}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" style="height:auto">`;
+/* Maskot QURO (WebP transparan di src/assets/mascot/, gambar 2: 10 ekspresi).
+   mas(kelas, mood): kelas = ukuran Tailwind (mis. "w-32"); mood = salah satu:
+   senang, excited, keren, cinta, bangga, marah, kesal, sedih, kedinginan, tidur.
+   Nama lama (utama, melambai, semangat, rayakan, ngantuk, bingung, iqro1..6) dipetakan ke yang baru.
+   Nama yang tidak dikenal jatuh ke "senang". */
+const MAS_MOOD=["senang","excited","keren","cinta","bangga","marah","kesal","sedih","kedinginan","tidur"];
+const MAS_ALIAS={utama:"senang",melambai:"senang",semangat:"excited",rayakan:"bangga",ngantuk:"tidur",bingung:"kesal",iqro1:"senang",iqro2:"excited",iqro3:"keren",iqro4:"cinta",iqro5:"bangga",iqro6:"keren"};
+const mas=(c="w-32",m="senang")=>{const k=MAS_ALIAS[m]||m;return `<img class="mas ${c}" src="src/assets/mascot/${MAS_MOOD.includes(k)?k:"senang"}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" style="height:auto">`};
