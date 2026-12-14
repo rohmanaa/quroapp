@@ -115,9 +115,9 @@ async function afterAuth(r,reg,name){U=r.acc;otpC="";try{ses(1)}catch(e){}go("ho
  const s=await sync({});if(r.wiped||(s&&s.changed))reload()}
 function reload(){try{if(sessionStorage.getItem("quro_cl_rl")==="1"){sessionStorage.removeItem("quro_cl_rl");return}sessionStorage.setItem("quro_cl_rl","1")}catch(e){}location.reload()}
 async function doLogin(email,pw){email=String(email||"").trim().toLowerCase();if(working)return;if(!EM.test(email))return toast("Email belum benar");if(!pw)return toast("Isi kata sandi dulu");
- working=1;busyUI(true);const r=await login(email,pw);working=0;busyUI(false);if(r.err)return toast(r.err);return afterAuth(r,false)}
+ working=1;busyUI(true);const r=await login(email,pw);working=0;busyUI(false);if(r.err)return toast(r.err,"kesalahan");return afterAuth(r,false)}
 async function doRegister(name,email,pw){email=String(email||"").trim().toLowerCase();name=String(name||"").trim();if(working)return;if(!name)return toast("Isi nama panggilan dulu");if(!EM.test(email))return toast("Email belum benar");if(pw.length<8)return toast("Kata sandi minimal 8 karakter");
- working=1;busyUI(true);const r=await register(email,pw,name,G||"L");working=0;busyUI(false);if(r.err)return toast(r.err);
+ working=1;busyUI(true);const r=await register(email,pw,name,G||"L");working=0;busyUI(false);if(r.err)return toast(r.err,"kesalahan");
  if(r.confirm){RS=1;go("login");return modal({center:1,t:"Cek emailmu",p:"Kami mengirim tautan konfirmasi ke "+esc(email)+". Setelah dikonfirmasi, masuk dengan email dan kata sandimu.",b:"Oke"})}
  return afterAuth(r,true)}
 const signedIn=()=>!!sess();

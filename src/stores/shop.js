@@ -6,8 +6,8 @@ const shopLoad=()=>{const d={own:["utama"],use:"utama",spent:0};try{const v=JSON
 let SH=shopLoad();
 const shopSave=()=>{try{localStorage.setItem("iqro_shop",JSON.stringify(SH));localStorage.setItem("iqro_coins",String(Math.max(0,Math.floor(coins)||0)))}catch(e){}};
 const shopHas=id=>SH.own.includes(id);
-function shopBuy(id){const it=SHOP.find(x=>x.id===id);if(!it||shopHas(id))return;if(coins<it.p)return toast("Koinmu belum cukup. Yuk selesaikan misi dan kuis!");
- coins-=it.p;SH.spent+=it.p;SH.own.push(id);shopSave();render();toast(it.n+" jadi milikmu. Yey Alhamdulillah!")}
+function shopBuy(id){const it=SHOP.find(x=>x.id===id);if(!it||shopHas(id))return;if(coins<it.p)return toast("Koinmu belum cukup. Yuk selesaikan misi dan kuis!","sedih");
+ coins-=it.p;SH.spent+=it.p;SH.own.push(id);shopSave();render();toast(it.n+" jadi milikmu. Yey Alhamdulillah!","berhasil")}
 function shopUse(id){if(!shopHas(id))return;SH.use=id;shopSave();render();toast("Maskot Home diganti. Bismillah!")}
 
 /* ---- reaksi maskot ---- */
@@ -15,7 +15,7 @@ const rxLoad=()=>{const d={};try{const v=JSON.parse(localStorage.getItem("iqro_r
 let RX=rxLoad();
 function rxSet(k,id){if(!/^[pu]:.{1,30}$/.test(k)||!shopHas(id))return false;RX[k]=id;try{localStorage.setItem("iqro_react",JSON.stringify(RX))}catch(e){}return true}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act,id=t.dataset.id;
- if(a==="shopbuy"){const it=SHOP.find(x=>x.id===id);if(!it)return;if(coins<it.p)return toast("Koinmu belum cukup. Yuk selesaikan misi dan kuis!");modal({center:1,t:"Beli "+it.n+"?",p:"Harga "+it.p+" koin. Koinmu sekarang "+coins+".",ok:1,b:"Batal",y:"Beli"});mok=()=>shopBuy(id)}
+ if(a==="shopbuy"){const it=SHOP.find(x=>x.id===id);if(!it)return;if(coins<it.p)return toast("Koinmu belum cukup. Yuk selesaikan misi dan kuis!","sedih");modal({center:1,t:"Beli "+it.n+"?",p:"Harga "+it.p+" koin. Koinmu sekarang "+coins+".",ok:1,b:"Batal",y:"Beli"});mok=()=>shopBuy(id)}
  if(a==="shopuse")shopUse(id);
  if(a==="rx")rxOpen(t.dataset.k);
  if(a==="rxset"){if(rxSet(t.dataset.k,id)){$("#m").classList.add("hidden");render();toast("Reaksi "+rxName(id)+" terkirim!")}}

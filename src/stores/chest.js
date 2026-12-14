@@ -14,7 +14,7 @@ const chState=(j,m)=>CH[chId(j,m)]?"op":qOk("p"+j+"-"+m)?"rd":"lk";
 const chIsFz=(j,m)=>chReward(j,m).freeze===1;
 const chLabel=(j,m)=>{const r=chReward(j,m);return r.coins+" koin"+(r.freeze?" + 1 pembeku streak":"")};
 function chOpen(j,m){const id=chId(j,m);if(CH[id]||chState(j,m)!=="rd")return false;const r=chReward(j,m);CH[id]=1;coins+=r.coins;chSave();
- modal({center:1,stars:4,t:"Peti terbuka!",p:"Kamu dapat "+chLabel(j,m)+"."+(r.freeze?" Pembeku streak melindungi streakmu kalau suatu hari kamu terlewat belajar.":""),b:"Alhamdulillah"});render();return true}
+ modal({center:1,rk:"hadiah",t:"Peti terbuka!",p:"Kamu dapat "+chLabel(j,m)+"."+(r.freeze?" Pembeku streak melindungi streakmu kalau suatu hari kamu terlewat belajar.":""),b:"Alhamdulillah"});render();return true}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act=pmchest]");if(!t)return;const m=+t.dataset.m,j=jl,st=chState(j,m);
  if(st==="op")return toast("Peti ini sudah kamu buka");
  if(st==="lk")return modal({t:"Peti masih terkunci",p:"Lulus level "+m+" (minimal ★"+LOCK_MIN+") untuk membuka peti ini. Isinya "+chLabel(j,m)+".",b:"Oke"});

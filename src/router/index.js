@@ -13,5 +13,5 @@ addEventListener("popstate",()=>{if(exiting)return;try{history.pushState({q:2},"
  if(!$("#m").classList.contains("hidden")){$("#m").classList.add("hidden");mok=null;mcb=null;return}
  if((S==="games"||S==="game")&&typeof gmBack==="function"&&gmBack())return;
  if(S!=="login"&&S!=="reg"&&B[S]){navDir=-1;go(S==="game"&&fromGames?"games":(BK&&!B[BK]?BK:B[S]));return}
- const n=Date.now();if(n-exitAt<2000){exitAt=0;modal({t:"Keluar dari aplikasi?",p:"Kamu tetap masuk, jadi bisa lanjut belajar kapan saja.",b:"Batal",y:"Ya, keluar",ok:()=>{exiting=1;try{window.close()}catch(e){}history.go(-2)}});return}
+ const n=Date.now();if(n-exitAt<2000){exitAt=0;modal({rk:"logout",t:"Keluar dari aplikasi?",p:"Kamu tetap masuk, jadi bisa lanjut belajar kapan saja.",b:"Batal",y:"Ya, keluar",ok:()=>{exiting=1;try{window.close()}catch(e){}history.go(-2)}});return}
  exitAt=n;toast("Tekan sekali lagi untuk keluar aplikasi")});

@@ -16,4 +16,4 @@ const jp=j=>JL[j]&&JL[j].ok?Math.min(100,Math.round(Object.keys(iqDN).filter(k=>
 const LRN=["reader","huruf","record","game","result"];
 ["touchstart","pointerdown","click","scroll","keydown"].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.visibilityState!=="visible"||!LRN.includes(S))return;if(Date.now()-lastAct>120000&&!play)return;const k=dk();iqT[k]=(iqT[k]||0)+5;saveT();
- if(iqT[k]>=goal*60&&goalMsg!==k){goalMsg=k;try{localStorage.setItem("iqro_gmsg",k)}catch(e){}toast("Target hari ini tercapai. Alhamdulillah!")}},5000);
+ if(iqT[k]>=goal*60&&goalMsg!==k){goalMsg=k;try{localStorage.setItem("iqro_gmsg",k)}catch(e){}toast("Target hari ini tercapai. Alhamdulillah!","pencapaian")}},5000);

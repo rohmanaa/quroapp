@@ -126,3 +126,7 @@ Pengaturan Supabase yang perlu dilakukan sekali (Dashboard):
 - `src/stores/freeze.js`: pembeku streak melindungi streak yang akan putus karena melewatkan hari. Dipakai otomatis saat aplikasi pertama dibuka pada hari itu, hanya bila jumlahnya cukup menutup semua hari yang terlewat (kalau tidak cukup, tidak dipakai agar tidak terbuang) dan ada hari belajar sebelum hari yang terlewat. Penyimpanan `iqro_freeze` = `{used:{tanggal:1}, chk}`. Jumlah dimiliki = pembeku dari peti yang sudah dibuka - hari yang sudah dilindungi (diturunkan, bukan disimpan), jadi aman digabung antar HP.
 - `streakN()` dan `bestStreak()` memakai `dayOk()`: hari dihitung bila waktu belajar >= 60 dtk atau dilindungi pembeku.
 - Sinkronisasi dan cadangan: `iqro_chest` (gabungan) dan `iqro_freeze` (hari terlindungi gabungan, pemeriksaan terbaru menang). Koin hadiah masuk lewat `coins` seperti biasa, jadi tidak terhitung ganda saat sinkron.
+
+## Reaksi maskot
+
+20 gambar reaksi ada di `src/assets/reaksi/` (sumber: `tools/ikon-sumber/lembar-reaksi.webp`). Kalimat tiap kondisi ada di `src/components/reaksi.js` (objek `RK`), terpisah dari gambar supaya mudah diubah atau diterjemahkan. Pakai: `toast("teks","kesalahan")`, `modal({rk:"hadiah",...})`, `rk("offline","w-28")`, `rkBox("notif")`. Sudah terpasang di: peti hadiah, keluar aplikasi, target tercapai, beli di Toko, galat masuk/daftar, cadangan, halaman gagal dimuat, jawaban benar/salah latihan, dan internet terputus.

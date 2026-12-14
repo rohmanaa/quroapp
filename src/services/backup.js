@@ -21,7 +21,7 @@ B.backup="profile";
 /* ---- ekspor ---- */
 function exportBackup(){saveCoins();const data={};KEYS.forEach(k=>{const v=lsGet(k);if(v!==null)data[k]=v});
  const j=JSON.stringify({app:"quro",v:1,at:new Date().toISOString(),data},null,1),u=URL.createObjectURL(new Blob([j],{type:"application/json"})),a=document.createElement("a");
- a.href=u;a.download="quro-cadangan-"+dk()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Cadangan disimpan")}
+ a.href=u;a.download="quro-cadangan-"+dk()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Cadangan disimpan","berhasil")}
 /* ---- impor: cek bentuk tiap kunci sebelum menulis apa pun ---- */
 const J=s=>{try{return JSON.parse(s)}catch(e){return undefined}};
 const CHK={iqro_acc:s=>{const v=J(s);return isO(v)&&typeof v.name==="string"&&v.name.length>0&&v.name.length<=20},

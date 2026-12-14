@@ -12,6 +12,6 @@ ${fsOn?"":`<section class="hero rounded-[28px] p-4 mt-4 flex items-center gap-3"
 ${fsOn?"":qzCard()}
 ${fsOn?"":`<p class="text-center text-mute text-xs font-bold mt-4">Ketuk bacaan untuk mendengar · Geser ke kanan untuk halaman berikutnya</p><p class="text-center text-xs mt-2 text-mute font-semibold">Latihan ini pendamping. Belajar langsung dari guru ngaji tetap yang utama.</p><p class="text-center mt-2"><button data-act="rp_open" class="text-xs font-black text-brand underline">Ada salah tulis di halaman ini? Lapor</button></p>`}`}
 else if(st&&st.s===404)body=`<section class="${card} text-center py-8"><b>Halaman ${pn} belum tersedia</b><p class="text-mute text-sm mt-1 mb-4">Halaman ini tidak ada di jilid ini.</p><button data-act="prev" class="btn !py-2">Ke halaman sebelumnya</button></section>`;
-else if(st&&st.s==="net")body=`<section class="${card} text-center py-8"><b>Tidak bisa memuat halaman</b><p class="text-mute text-sm mt-1 mb-4">Periksa koneksi internet, lalu coba lagi.</p><button data-act="retry" class="btn !py-2">Coba lagi</button></section>`;
+else if(st&&st.s==="net")body=`<section class="${card} text-center py-8">${rk("offline","w-28")}<b class="block">Tidak bisa memuat halaman</b><p class="text-mute text-sm mt-1 mb-4">Periksa koneksi internet, lalu coba lagi.</p><button data-act="retry" class="btn !py-2">Coba lagi</button></section>`;
 else body=`<section class="${card} text-center py-10 font-bold text-mute">Memuat halaman…</section>`;
 return fsOn?body:head+(p?pet(p):"")+body};
