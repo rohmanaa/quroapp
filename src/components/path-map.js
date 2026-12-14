@@ -41,7 +41,7 @@ const PMW={
   ()=>_s(44,36,'<path d="M2 34L18 6L28 22L34 14L42 34z" fill="#9FB0C8"/><path d="M18 6L12 16L18 13L23 17L28 22z" fill="#fff"/>'),
   ()=>_rock("#8C9DB5"),()=>_pine("#2F7D4A","#2A7044",1)]}
 };
-/* aset peta Iqro (src/assets/img/iqro-map): level, gelembung MULAI, tekstur rumput */
+/* tekstur rumput peta (src/assets/img/iqro-map/textures) */
 const IMG="src/assets/img/iqro-map/";
 function pathMap(j){
   const n=JL[j].n,h=CVH[j-1],cur=pmCur(j),RH=104,TOP=44,BOT=120,t=PMW[j]||PMW[1],ch=chList(j),items=[];
@@ -56,7 +56,6 @@ function pathMap(j){
   const nodes=pts.map(([x,y],i)=>{const it=items[i];
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${x}%;top:${y}px" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
-    const img=k==="lk"?"level-locked":k==="dn"?"level-done":"level-active";
-    return `<button data-act="pmnode" data-p="${p}" class="pmn spr ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}"><img src="${IMG}levels/${img}.png" alt="" draggable="false">${op?`<span class="pmnum">${p}</span>`:`<span class="pmnum pmlk">${ic("lock","w-5 h-5")}</span>`}${s?`<span class="pms">★${s}</span>`:""}${c?`<img class="pmbub" src="${IMG}bubbles/start-bubble.png" alt="" draggable="false">`:""}</button>${c?`<div class="pmm" style="left:${x>50?x-30:x+17}%;top:${y-44}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
+    return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}">${op?p:art("ic-gembok","w-4 h-4")}${s?`<span class="pms">★${s}</span>`:""}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
     return `<div class="pm pw" style="--h:${h};height:${H}px;--grass:url(${IMG}textures/grass-seamless.webp);background:linear-gradient(180deg,${t.a},${t.b})"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${nodes}<svg class="pmriv" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${t.bt}</svg></div>`;
 }
