@@ -2,6 +2,8 @@
 /* Escape teks dari pengguna sebelum masuk innerHTML (nama, postingan, dll). Aman juga untuk atribut ber-kutip. */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lt=s=>{const c=BS[s[0]]||s[0];return CM[c]===undefined?`<span class="text-mute">${s}</span>`:`<span class="lt" style="--h:${CM[c]}">${useTj?tjh(s):s}</span>`};
+/* gambar UI (src/assets/img/ui): ikon, lencana, maskot */
+const art=(n,c="w-7 h-7")=>`<img class="inline-block ${c} shrink-0 object-contain" src="src/assets/img/ui/${n}.webp" alt="" draggable="false">`;
 const coin=(c="w-5 h-5")=>`<img class="inline-block ${c} shrink-0 align-middle object-contain" src="src/assets/img/coin.webp" alt="koin" draggable="false">`;
 const qr=()=>{let r=7,c="";for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const a=x>13?x-14:x,b=y>13?y-14:y;on=a==0||a==6||b==0||b==6||(a>1&&a<5&&b>1&&b<5)}else{r=(r*1103515245+12345)&2147483647;on=(r>>8)%2==0}if(on)c+=`<rect x="${x}" y="${y}" width="1" height="1" rx=".2"/>`}return `<svg viewBox="0 0 21 21" class="w-full" fill="#3DB54A" aria-hidden="true">${c}</svg>`};
 const av=(n,live)=>`<div class="relative shrink-0"><div class="w-12 h-12 rounded-full grid place-items-center font-black text-white" style="background:hsl(${n.charCodeAt(0)*9} 60% 52%);box-shadow:0 3px 0 rgba(0,0,0,.15)">${n[0]}</div>${live?'<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#FF4D4D] border-2 border-card"></span>':""}</div>`;
