@@ -1,6 +1,6 @@
 V.home=()=>{
   const n=streakN(),fl=aiPick(n,0).fl;
-  const fire=fl?`<img src="src/assets/ikon/api-${fl}.webp" alt="" class="w-14 h-14 object-contain shrink-0" draggable="false">`:`<span class="w-14 h-14 rounded-2xl grid place-items-center bg-soft shrink-0" style="color:#FFB72B">${ic("flame","w-7 h-7")}</span>`;
+  const fire=`<img src="src/assets/api-flame/flame-${fl}.png" alt="" class="w-14 h-14 object-contain shrink-0" draggable="false">`;
   const pct=Math.round(pn/JL[jl].n*100);
   return `
 

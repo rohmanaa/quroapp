@@ -15,7 +15,7 @@ const aiFace=n=>(AI_TIER.find(x=>x[0]===n)||[])[1]||"senang";
 /* teks milestone untuk streak n (dipakai Profil dan Home) */
 const streakTxt=n=>{let t="Semangat, terus lanjutkan!";AI_TEXT.forEach(x=>{if(n>=x[0])t=x[1]});return t};
 /* lencana api untuk dipakai di teks UI (mis. kartu Absen) */
-const apiBadge=n=>{const f=aiPick(n,0).fl;return f?`<img src="src/assets/ikon/api-${f}.webp" alt="" class="inline-block h-5 w-auto align-middle" draggable="false">`:""};
+const apiBadge=n=>{const f=aiPick(n,0).fl;return `<img src="src/assets/api-flame/flame-${f}.png" alt="" class="inline-block h-5 w-auto align-middle" draggable="false">`};  /* api tanpa alas (Home): 0 = abu-abu, 1..4 = kuning/oranye/merah/pelangi */
 /* hari berturut-turut tidak belajar sampai sekarang (hari ini belum dihitung). Belum pernah belajar = 0 */
 function idleN(){const ok=typeof dayOk==="function"?dayOk:x=>secOf(x)>=60;const d=new Date();if(ok(d))return 0;d.setDate(d.getDate()-1);let k=0;while(!ok(d)&&k<400){k++;d.setDate(d.getDate()-1)}return k<400?k:0}
 const aiLoad=u=>aiImg[u]||(aiImg[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}));
