@@ -74,3 +74,15 @@ html.lite body::before{display:none}
 .pmc.rd{animation:pmw 1.3s infinite}
 @keyframes pmw{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}}
 @media (prefers-reduced-motion:reduce){.pmc.rd{animation:none}}
+
+/* Peta Iqro: node memakai sprite dari kit (iqro-map), latar rumput, bintang progres, bubble MULAI */
+.pmn:has(.pmi){background:none;box-shadow:none;width:88px;height:66px;margin:-33px 0 0 -44px;overflow:visible}
+.pmn:has(.pmi):active{transform:translateY(3px)}
+.pmn .pmi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pmn .pmt{position:absolute;left:0;right:0;top:22%;text-align:center;font-weight:900;font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);z-index:1;pointer-events:none}
+.pmn .pms{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);top:auto;right:auto;background:none;border:0;padding:0;display:flex;gap:2px}
+.pmn .pms img{width:14px;height:14px}
+.pmn:has(.pmi).cur{animation:pmbob 1.6s ease-in-out infinite}
+@keyframes pmbob{50%{transform:translateY(-4px)}}
+.pmbub{position:absolute;width:110px;height:auto;transform:translate(-50%,-100%);margin-top:-40px;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:reduce){.pmn:has(.pmi).cur{animation:none}}

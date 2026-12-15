@@ -41,6 +41,7 @@ const PMW={
   ()=>_s(44,36,'<path d="M2 34L18 6L28 22L34 14L42 34z" fill="#9FB0C8"/><path d="M18 6L12 16L18 13L23 17L28 22z" fill="#fff"/>'),
   ()=>_rock("#8C9DB5"),()=>_pine("#2F7D4A","#2A7044",1)]}
 };
+const IM_="src/assets/iqro-map/";
 function pathMap(j){
   const n=JL[j].n,h=CVH[j-1],cur=pmCur(j),RH=104,TOP=44,BOT=120,t=PMW[j]||PMW[1],ch=chList(j),items=[];
   for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
@@ -54,6 +55,9 @@ function pathMap(j){
   const nodes=pts.map(([x,y],i)=>{const it=items[i];
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${x}%;top:${y}px" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
-    return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}">${op?p:ic("lock","w-6 h-6")}${s?`<span class="pms">★${s}</span>`:""}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
-    return `<div class="pm pw" style="--h:${h};height:${H}px;background:linear-gradient(180deg,${t.a},${t.b})"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${nodes}<svg class="pmriv" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${t.bt}</svg></div>`;
+    /* sprite: terkunci = batu gembok; lulus 3 bintang = emas; lainnya = hijau. Bintang progres di bawah node. */
+    const sp=!op?"level-locked":(dn&&s>=3)?"level-done":"level-active";
+    const bint=op&&s>0?`<span class="pms">${[1,2,3].map(q=>`<img src="${IM_}stars/star-${q<=s?"filled":"empty"}.png" alt="" draggable="false">`).join("")}</span>`:"";
+    return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}"><img class="pmi" src="${IM_}levels/${sp}.png" alt="" draggable="false">${op?`<span class="pmt">${p}</span>`:""}${bint}</button>${c?`<img class="pmbub" src="${IM_}bubbles/start-bubble.png" alt="Mulai" style="left:${x}%;top:${y}px" draggable="false"><div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
+    return `<div class="pm pw" style="--h:${h};height:${H}px;background:linear-gradient(180deg,${t.a}b3,${t.b}d9),url(src/assets/iqro-map/textures/grass-seamless.png) 0 0/160px 160px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${nodes}<svg class="pmriv" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${t.bt}</svg></div>`;
 }
