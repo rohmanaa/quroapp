@@ -57,11 +57,12 @@ function pathMapImg(j){
   const total=cum[cum.length-1];
   const at=f=>{const d=f*total;let i=1;while(i<cum.length-1&&cum[i]<d)i++;const span=(cum[i]-cum[i-1])||1,u=(d-cum[i-1])/span;return [road[i-1][0]+(road[i][0]-road[i-1][0])*u,road[i-1][1]+(road[i][1]-road[i-1][1])*u]};
   const N=items.length,F0=.035,F1=.965;
-  const nodes=items.map((it,i)=>{const [x,y]=at(F0+(F1-F0)*i/(N-1)),X=x.toFixed(2)+"%",Y=y.toFixed(2)+"%";
+  const nodes=items.map((it,i)=>{const [px,y]=at(F0+(F1-F0)*i/(N-1)),x=Math.min(88,Math.max(12,px+(i%2?11:-11))),X=x.toFixed(2)+"%",Y=y.toFixed(2)+"%";
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${X};top:${Y}" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
-    const stars=`<span class="pmst" aria-hidden="true">${[1,2,3].map(n=>_im(n<=s?"star-on":"star-off",14)).join("")}</span>`;
-    return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}">${op?`<b class="pmnum">${p}</b>`:`<b class="pmnum">${p}</b><span class="pmlk">${_im("lock",16)}</span>`}${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:calc(${Y} - 36px)">${mas("w-16","semangat")}</div>`:""}`}).join("");
+    /* lencana: angka + baris bintang (kuning = sudah, abu = belum); gembok di atas untuk level terkunci */
+    const stars=[0,1,2].map(q=>`<img src="${IMG}ui/${q<s?"star-on":"star-off"}.webp" alt="">`).join("");
+    return `<button data-act="pmnode" data-p="${p}" class="pmn pmsp ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}">${k==="lk"?`<img class="pmlk2" src="${IMG}ui/lock.webp" alt="">`:""}<b class="pmnum">${p}</b><span class="pmss2">${stars}</span>${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:calc(${Y} - 36px)">${mas("w-16","semangat")}</div>`:""}`}).join("");
   return `<div class="pm pw pmj1" style="position:relative;height:auto;aspect-ratio:${1/AR};margin:6px 0 24px"><img src="${PETA_IMG[j]}" alt="" draggable="false" decoding="async" style="position:absolute;inset:0;width:100%;height:100%">${nodes}</div>`;
 }
 function pathMap(j){

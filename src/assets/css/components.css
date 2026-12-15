@@ -159,3 +159,16 @@ html.lite body::before{display:none}
 .pmr i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
 .pmro i{width:calc(var(--rw) + var(--rb)*2);height:calc(var(--rw) + var(--rb)*2);background:var(--pe)}
 .pmrf i{width:var(--rw);height:var(--rw);background:var(--pf)}
+
+/* node peta (lencana): angka besar + bintang; bergantian kiri-kanan jalan */
+.pw .pmn.pmsp{width:42px;height:auto;aspect-ratio:1/1.12;margin:-24px 0 0 -21px;padding:0;background:#fff;border:3px solid #CFE0F0;border-radius:20px 20px 26px 26px;box-shadow:0 4px 0 rgba(20,60,110,.28);display:block;overflow:visible}
+.pw .pmn.pmsp:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,60,110,.28)}
+.pw .pmn.pmsp.lk{background:#EEF2F6;border-color:#D2DCE7;box-shadow:0 4px 0 rgba(20,60,110,.18)}
+.pw .pmn.pmsp.dn{border-color:#F2C230}
+.pw .pmn.pmsp.cur{animation:pmbob 1.6s ease-in-out infinite}
+@keyframes pmbob{50%{transform:translateY(-4px)}}
+.pmsp .pmnum{position:absolute;left:0;right:0;top:12%;font-size:15px;font-weight:900;color:#1B3F7A;line-height:1;text-align:center}
+.pmsp .pmss2{position:absolute;left:0;right:0;bottom:8%;display:flex;justify-content:center;gap:1px}
+.pmsp .pmss2 img{width:24%;height:auto;display:block}
+.pmsp .pmlk2{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:44%;height:auto}
+@media (prefers-reduced-motion:reduce){.pw .pmn.pmsp.cur{animation:none}}
