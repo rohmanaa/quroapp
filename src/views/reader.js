@@ -1,5 +1,5 @@
 V.reader=()=>{lockFix();loadPg(jl,pn);const p=curPg(),st=IQ[jl+"-"+pn],n=JL[jl].n;
-if(p){iqDN[jl+"-"+pn]=1;persist();loadPg(jl,pn+1,1)}
+if(p){iqDN[jl+"-"+pn]=1;try{localStorage.setItem("iqro_lastts",Date.now())}catch(e){}persist();loadPg(jl,pn+1,1)}
 const head=`<div class="flex items-center justify-between gap-2 mb-2"><button data-act="pick" class="${chip} bg-soft text-brand inline-flex items-center gap-1">Iqro ${jl} · Hal ${pn}/${n}${ic("cd","w-3.5 h-3.5")}</button><div class="flex items-center gap-2"><button class="ib" data-act="st" aria-label="Pengaturan baca">${ic("sl")}</button><button class="ib" data-act="fs" aria-label="${fsOn?"Keluar layar penuh":"Layar penuh"}">${ic(fsOn?"fx":"fs")}</button><button class="ib" data-act="bm" aria-label="Bookmark"${iqBM[jl+"-"+pn]?' style="color:var(--brand);background:var(--soft)"':""}>${ic("bm")}</button></div></div><div dir="rtl" class="mb-3">${pb(pn/n*100)}</div>`;
 let body;
 if(p){const SZ=[["text-[26px]","text-[32px]","text-[40px]"],["text-[30px]","text-[38px]","text-[46px]"],["text-[34px]","text-[42px]","text-[50px]"]],sz=k=>SZ[fsOn?Math.min(fz+1,2):fz][k>=3?0:k===2?1:2];

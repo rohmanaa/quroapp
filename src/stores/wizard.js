@@ -12,7 +12,7 @@ function wzStart(j,p){
   let st=[];rowsOf(pg).forEach(r=>{const v=r.filter(c=>c.arabic&&String(c.latin||"").trim());if(v.length)st.push({r,c:v[Math.floor(Math.random()*v.length)]})});
   if(!st.length||pool.length<1)return toast("Halaman ini belum bisa dilatih");
   if(st.length>WZ_MAX)st=Array.from({length:WZ_MAX},(_,i)=>st[Math.floor(i*st.length/WZ_MAX)]);
-  iqDN[jl+"-"+pn]=1;persist();stopSeq();
+  iqDN[jl+"-"+pn]=1;try{localStorage.setItem("iqro_lastts",Date.now())}catch(e){}persist();stopSeq();
   QZ={kind:"p",jl,pn,w:1,ph:0,got:0,qs:st.map(s=>mkQ(s.c,pool)),rows:st.map(s=>s.r),i:0,pick:-1,right:0,stars:0,fresh:[]};
   go("wizard");
 }
