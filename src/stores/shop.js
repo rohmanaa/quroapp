@@ -1,4 +1,4 @@
-/* Toko Reaksi: beli reaksi dengan koin, pakai sebagai reaksi di Komunitas dan Leaderboard.
+/* Toko Reaksi: beli reaksi dengan koin, pakai sebagai reaksi di Komunitas dan Ranking.
    Toko: localStorage "iqro_shop" = {own:[id...], spent:total koin terpakai}.
    "spent" ikut disinkronkan (nilai terbesar menang) supaya belanja tidak "dikembalikan" saat sinkron antar HP, lihat merge() di cloud.js.
    Reaksi: localStorage "iqro_react" = {"p:<id kabar>":idReaksi,"u:<nama>":idReaksi}. Hanya reaksi yang dimiliki yang bisa dipilih. */
