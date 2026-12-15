@@ -9,13 +9,14 @@ const _pine=(c1,c2,cap)=>_s(40,62,`<rect x="18" y="46" width="5" height="14" fil
 const _mush=()=>_s(28,28,'<rect x="11" y="14" width="7" height="12" rx="3" fill="#FFF1D6"/><path d="M2 16a12 12 0 0 1 24 0z" fill="#E8564A"/><circle cx="9" cy="11" r="2" fill="#fff"/><circle cx="17" cy="9" r="2.2" fill="#fff"/>');
 const _rock=c=>_s(44,28,`<path d="M3 26L10 8L24 3L38 12L42 26z" fill="${c}"/><path d="M10 8L24 3V26H3z" fill="#fff" opacity=".28"/>`);
 const _cloud=o=>_s(64,34,`<g fill="#fff" opacity="${o}"><circle cx="20" cy="22" r="12"/><circle cx="34" cy="16" r="15"/><circle cx="48" cy="23" r="11"/><rect x="12" y="22" width="44" height="12" rx="6"/></g>`);
+const _im=(n,w)=>`<img src="${IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
 const PMW={
-1:{a:"#B9EA8C",b:"#62C24E",pe:"#CDBE7C",pf:"#FFF4C8",
- bt:'<path d="M0 14Q12 4 25 12T50 12T75 12T100 10V40H0z" fill="#59C7F2"/><path d="M0 24Q14 16 28 23T56 23T84 22T100 21V40H0z" fill="#2FA8E6"/><path d="M12 30h10M48 33h12M76 29h9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>',
- d:[(s)=>_s(46,60,'<rect x="20" y="36" width="6" height="22" rx="3" fill="#8B5E3C"/><circle cx="23" cy="23" r="19" fill="#3FA24A"/><circle cx="14" cy="28" r="12" fill="#6BCB5F"/><circle cx="31" cy="17" r="9" fill="#6BCB5F" opacity=".7"/>'),
-  ()=>_s(50,30,'<ellipse cx="25" cy="20" rx="24" ry="10" fill="#3FA24A"/><circle cx="16" cy="14" r="10" fill="#6BCB5F"/><circle cx="32" cy="12" r="11" fill="#3FA24A"/>'),
-  (s)=>{const f=["#FF7EB6","#FFD54A","#FF8A5B","#FFFFFF"][s%4];return _s(26,34,`<path d="M13 32V16" stroke="#3C8F3F" stroke-width="3" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<circle cx="${13+8*Math.cos(i*1.256)}" cy="${9+8*Math.sin(i*1.256)}" r="4.5" fill="${f}"/>`).join("")}<circle cx="13" cy="9" r="3.5" fill="#FFB72B"/>`)},
-  _mush]},
+1:{a:"#94DD70",b:"#82D060",pe:"#4C9A3A",pf:"#FBEBC4",img:1,
+ bt:'<path d="M0 14Q12 4 25 12T50 12T75 12T100 10V40H0z" fill="#59C7F2"/><path d="M0 24Q14 16 28 23T56 23T84 22T100 21V40H0z" fill="#2FA8E6"/>',
+ d:[(s)=>s%2?_im("bush-a",96):_im("bush-b",78),
+  ()=>_im("bush-flower",92),
+  (s)=>s%2?_im("rocks",78):_im("rock-small",34),
+  (s)=>s%3===0?_im("flower",26):_im("tuft-"+(s%3===1?"a":"b"),32)]},
 2:{a:"#FCE7B0",b:"#F0B565",pe:"#D9A75E",pf:"#FFF3D6",
  bt:'<path d="M0 22Q20 8 40 20T80 18T100 14V40H0z" fill="#E9B866"/><path d="M0 30Q25 20 50 28T100 24V40H0z" fill="#D99A4A"/>',
  d:[()=>_s(34,56,'<rect x="12" y="4" width="10" height="50" rx="5" fill="#4E9F4A"/><path d="M12 30H6a4 4 0 0 1-4-4V18M22 36h6a4 4 0 0 0 4-4V24" stroke="#4E9F4A" stroke-width="7" fill="none" stroke-linecap="round"/>'),
@@ -53,9 +54,12 @@ function pathMap(j){
   for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i];dp+=" C"+a[0]+" "+(a[1]-RH*.55)+" "+b[0]+" "+(b[1]+RH*.55)+" "+b[0]+" "+b[1]}
   let r=j*7919+13;const rnd=()=>(r=(r*1103515245+12345)&2147483647)/2147483647;
   const deco=pts.map(([x,y],i)=>{let o="";for(let q=0;q<2;q++){const left=(x>50)===(q===0),px=left?3+rnd()*18:79+rnd()*17,py=y+(rnd()-.5)*70,k=Math.floor(rnd()*4);o+=`<span class="pmdec" style="left:${px}%;top:${py}px;transform:translate(-50%,-50%)">${t.d[k](i+q)}</span>`}return o}).join("");
+  /* dunia 1: pohon besar di tepi (tiap 6 simpul) + papan buku di dekat level 1 */
+  const xtra=t.img?pts.map(([x,y],i)=>i%6===3?`<span class="pmdec" style="left:${x>50?1:99}%;top:${y}px;transform:translate(-50%,-50%)">${_im("tree",128)}</span>`:"").join("")+`<span class="pmdec" style="left:17%;top:${H-62}px;transform:translate(-50%,-50%)">${_im("sign",88)}</span>`:"";
   const nodes=pts.map(([x,y],i)=>{const it=items[i];
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${x}%;top:${y}px" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
-    return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}">${op?p:art("ic-gembok","w-4 h-4")}${s?`<span class="pms">★${s}</span>`:""}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
-    return `<div class="pm pw" style="--h:${h};height:${H}px;--grass:url(${IMG}textures/grass-seamless.webp);background:linear-gradient(180deg,${t.a},${t.b})"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${nodes}</div>`;
+    const stars=`<span class="pmst" aria-hidden="true">${[1,2,3].map(n=>_im(n<=s?"star-on":"star-off",14)).join("")}</span>`;
+    return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}${s?", "+s+" bintang":""}">${op?`<b class="pmnum">${p}</b>`:`<b class="pmnum">${p}</b><span class="pmlk">${_im("lock",16)}</span>`}${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
+    return `<div class="pm pw" style="--h:${h};height:${H}px;--grass:url(${IMG}textures/grass-seamless.webp);background:linear-gradient(180deg,${t.a},${t.b})"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="${t.img?48:32}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="${t.img?38:22}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${xtra}${nodes}</div>`;
 }

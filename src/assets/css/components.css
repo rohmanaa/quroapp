@@ -138,3 +138,17 @@ html.lite body::before{display:none}
 .iq-hills{position:absolute;right:0;bottom:0;width:6rem;height:100%;pointer-events:none}
 .iq-trophy{width:3.4rem;height:3.4rem;border-radius:50%;background:#FFF1CC;color:#F5A623;display:grid;place-items:center;flex:none}
 .tbn{border-radius:1.2rem;padding:.3rem 0;transition:background .15s}.tbn-on{background:var(--soft)}
+
+/* peta Iqro bergaya aset (src/assets/img/iqro-map): simpul kubah + bar bintang, jalur krem berbingkai hijau */
+.pw .pmn{width:78px;height:68px;margin:-34px 0 0 -39px;display:block;padding:0;border-radius:40px 40px 26px 26px;border:3.5px solid #0F6A38;background:#D3D0CA;color:#0D4A2A;box-shadow:inset 0 0 0 3px #F4F1EA,0 5px 0 rgba(10,80,40,.28)}
+.pw .pmn:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px #F4F1EA,0 1px 0 rgba(10,80,40,.28)}
+.pw .pmn.op,.pw .pmn.cur,.pw .pmn.dn{background:#BDE56B;box-shadow:inset 0 0 0 3px #F2F8D8,0 5px 0 rgba(10,80,40,.28)}
+.pw .pmn.lk{background:#D3D0CA;color:#0D4A2A;box-shadow:inset 0 0 0 3px #F4F1EA,0 5px 0 rgba(10,80,40,.28)}
+.pw .pmn.cur{animation:pmr 1.6s infinite}@keyframes pmr{50%{box-shadow:inset 0 0 0 3px #F2F8D8,0 5px 0 rgba(10,80,40,.28),0 0 0 11px rgba(255,255,255,.35)}}
+.pmnum{position:absolute;left:0;right:0;top:7px;text-align:center;font-size:26px;font-weight:900;line-height:1}
+.pmst{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);display:flex;gap:1px;padding:3px 6px;background:#F3F0EA;border:3px solid #0F6A38;border-radius:14px}
+.pmn.dn .pmst{background:#FFE9A8}
+.pmst img{display:block}
+.pmlk{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:30px;height:30px;display:grid;place-items:center;background:#F4F1EA;border:3px solid #0F6A38;border-radius:50% 50% 40% 40%}
+.pm img{max-width:none;-webkit-user-drag:none;user-select:none}
+@media (prefers-reduced-motion:reduce){.pw .pmn.cur{animation:none}}
