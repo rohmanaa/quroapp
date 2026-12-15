@@ -22,3 +22,6 @@ const pet=p=>`<details data-pet ${petOpen?"open":""} class="group ${card} !p-3 m
 document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details[data-pet]"))petOpen=e.target.open},true);
 function shr(t){const d={title:"QURO",text:t,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else{try{navigator.clipboard.writeText(t+" "+d.url);toast("Yey Alhamdulillah, tautan disalin!")}catch(e){toast("Salin: "+d.url)}}}
 const $=s=>document.querySelector(s);
+
+/* pill koin di header (sebelah notifikasi): ketuk untuk ke Pusat Misi */
+const coinPill=()=>`<button data-go="daily" class="h-11 px-3.5 rounded-full font-black text-sm flex items-center gap-1.5 shadow-[0_4px_0_#E59A00]" style="background:#FFC933;color:#7A4500" aria-label="Misi dan koin: ${coins} koin">${coin("w-6 h-6")}<span>${coins}</span></button>`;

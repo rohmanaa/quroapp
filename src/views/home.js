@@ -3,7 +3,7 @@ V.home=()=>{
   const fire=fl?`<img src="src/assets/ikon/api-${fl}.webp" alt="" class="w-14 h-14 object-contain shrink-0" draggable="false">`:`<span class="w-14 h-14 rounded-2xl grid place-items-center bg-soft shrink-0" style="color:#FFB72B">${ic("flame","w-7 h-7")}</span>`;
   const pct=Math.round(pn/JL[jl].n*100);
   return `
-<div class="flex justify-end mb-3"><button data-go="daily" class="px-3 py-1.5 rounded-full font-black text-sm flex items-center gap-1.5" style="background:#FFC933;color:#7A4500" aria-label="Misi dan koin">${coin("w-5 h-5")}${coins}</button></div>
+
 <section class="hero rounded-[32px] p-5 pr-36">
   <p class="text-sm font-bold opacity-90">Assalamu’alaikum,</p>
   <h1 class="text-3xl font-black leading-tight">Ahlan, ${esc(U.name)}!</h1>
