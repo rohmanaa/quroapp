@@ -91,7 +91,7 @@ async function boot(base,store={},opt={}){
  console.log("3b. Toko maskot: beli, pakai, simpan, tidak 'dikembalikan' saat sinkron");
  {const sp=await boot(base),A=()=>sp.w.document.getElementById("app").innerHTML;
   sp.w.eval("go('shop')");
-  ok("toko: layar tampil dengan 14 maskot",/Toko Maskot/.test(A())&&sp.w.eval("SHOP.length")===14&&sp.w.document.querySelectorAll("#app img[src^='src/assets/mascot/']").length===14);
+  ok("toko: layar tampil dengan 14 maskot",/Toko Maskot/.test(A())&&sp.w.eval("SHOP.length")===14&&sp.w.document.querySelectorAll("#app img[src^='src/assets/reaksi/']").length===14);
   ok("toko: awalnya hanya Quro Baca yang dimiliki",sp.w.eval("SH.own.join()")==="utama"&&sp.w.eval("SH.use")==="utama");
   sp.w.eval("coins=100;shopBuy('melambai')");
   ok("toko: beli memotong koin dan memberi barang",sp.w.eval("coins")===80&&sp.w.eval("shopHas('melambai')"));
@@ -102,7 +102,7 @@ async function boot(base,store={},opt={}){
   ok("toko: tidak bisa beli dua kali",sp.w.eval("coins")===80);
   sp.w.eval("shopUse('iqro6')");ok("toko: tidak bisa memakai yang belum dimiliki",sp.w.eval("SH.use")==="utama");
   sp.w.eval("shopUse('melambai');go('home')");
-  ok("toko: maskot pilihan tampil di Home",/assets\/mascot\/melambai\.webp/.test(A()));
+  ok("toko: maskot pilihan tampil di Home",/assets\/reaksi\/pengingat\.webp/.test(A()));
   ok("toko: ada kartu Toko di Home",!!sp.w.document.querySelector('#app [data-go="shop"]'));
   ok("toko: tanpa galat",sp.errs.length===0,sp.errs.slice(0,2).join(" | "));sp.w.close();
   const rl=await boot(base,{iqro_coins:"80",iqro_shop:JSON.stringify({own:["utama","melambai","hacker"],use:"melambai",spent:20})});
@@ -124,7 +124,7 @@ async function boot(base,store={},opt={}){
    dq('#app [data-act="rx"][data-k="p:1"]').click();
    ok("reaksi: pilihan hanya maskot yang dimiliki",!rx.w.document.getElementById("m").classList.contains("hidden")&&rx.w.document.querySelectorAll('#m [data-act="rxset"]').length===1);
    dq('#m [data-act="rxset"]').click();
-   ok("reaksi: terpilih, tersimpan, dan tampil di kabar",rx.w.eval("RX['p:1']")==="utama"&&JSON.parse(rx.w.localStorage.getItem("iqro_react"))["p:1"]==="utama"&&/assets\/mascot\/utama\.webp/.test(rx.w.document.getElementById("app").innerHTML));
+   ok("reaksi: terpilih, tersimpan, dan tampil di kabar",rx.w.eval("RX['p:1']")==="utama"&&JSON.parse(rx.w.localStorage.getItem("iqro_react"))["p:1"]==="utama"&&/assets\/reaksi\/berhasil\.webp/.test(rx.w.document.getElementById("app").innerHTML));
    ok("reaksi: tidak bisa memakai maskot yang belum dimiliki",rx.w.eval("rxSet('p:2','iqro6')")===false&&rx.w.eval("RX['p:2']")===undefined);
    rx.w.eval("go('leaderboard')");
    ok("reaksi: leaderboard punya tombol reaksi untuk orang lain, bukan untuk diri sendiri",rx.w.document.querySelectorAll('#app [data-act="rx"]').length>=3&&rx.w.document.querySelectorAll('#app [data-act="rx"]').length<rx.w.eval("lb(0).length"));

@@ -13,6 +13,6 @@ ${absen()}
 <section class="grid grid-cols-3 gap-3 mt-4">
 <button data-go="materi" class="${card} !p-3 text-center"><span class="w-12 h-12 mx-auto rounded-2xl grid place-items-center bg-soft text-brand"><span class="ar text-[32px] leading-none pt-1">ق</span></span><b class="block text-sm mt-2">Materi</b></button>
 <button data-go="daily" class="${card} !p-3 text-center"><span class="block w-12 mx-auto">${fe("wrapped-gift","w-12 h-12")}</span><b class="block text-sm mt-1">Misi</b>${claimed?"":`<small class="text-brand text-[11px] font-black">+5 hari ini</small>`}</button>
-<button data-go="shop" class="${card} !p-3 text-center"><img src="src/assets/mascot/senang.webp" alt="" class="w-12 h-12 mx-auto" draggable="false" style="height:3rem;object-fit:contain"><b class="block text-sm mt-1">Toko</b></button>
+<button data-go="shop" class="${card} !p-3 text-center"><img src="${masSrc('senang')}" alt="" class="w-12 h-12 mx-auto" draggable="false" style="height:3rem;object-fit:contain"><b class="block text-sm mt-1">Toko</b></button>
 </section>
 ${gamesHome()}`;

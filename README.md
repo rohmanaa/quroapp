@@ -22,7 +22,7 @@ src/
   utils/            helpers icons tajwid nav-fix ptr
   data/             data statis: letters harakat iqro pola latihan iqro1-buku iqro2-6-buku tajwid community shop games
                     + iqro-lazy.js (Iqro 2-6 dimuat belakangan)
-  assets/           css/ (base components animations fonts tailwind reader share), fonts/, lib/, mascot/, mascot.js, emoji.js
+  assets/           css/ (base components animations fonts tailwind reader share), fonts/, lib/, reaksi/ (gambar maskot), ikon/, mascot.js, emoji.js
 games/              lobby + tiap game berdiri sendiri (satu folder = satu game; memakai src/assets/css agar gayanya sama)
   index.html lobby.js  _shared/ (kit.js kit.css theme.js)  susun-huruf/ memory-huruf/ tebak-huruf/ telusuri/ dengar-pilih/ cari-huruf/ lanjutkan-huruf/
 supabase/  tests/  tools/    skema server, tes asap (jsdom), alat build (make-sw, test-data, make-ikon)
@@ -55,7 +55,7 @@ Menambah layar baru: buat `src/views/<nama>.js` (`V.<nama>=()=>...`), pasang `<s
 - Semua file aplikasi lokal, jadi membuka `index.html` langsung dari file sudah tidak butuh internet.
 - Lewat http/https, `sw.js` menyimpan seluruh aplikasi sehingga bisa dibuka offline setelah kunjungan pertama. Jalankan `node tools/make-sw.js` setiap kali ada file berubah agar pengguna mendapat versi baru.
 - Bisa dipasang di layar utama HP (PWA): `manifest.webmanifest` dan `icons/`. Di Android Chrome pilih menu ⋮ lalu “Instal aplikasi”; di iPhone Safari pilih Bagikan lalu “Tambah ke Layar Utama”. Syaratnya dibuka lewat https (atau localhost).
-- Ikon aplikasi (maskot hud-hud di kotak hijau, gaya Duolingo) dibuat dari lembar gambar di `tools/ikon-sumber/` lewat `python3 tools/make-ikon.py` (butuh pillow dan numpy), lalu `node tools/make-sw.js`. Ekspresi maskot dan lencana api ada di `src/assets/ikon/`. `src/services/app-icon.js` menggambar ikon sesuai streak (tanpa streak = maskot tidur tanpa api; ada streak = lencana api berisi jumlah hari, warna api naik di 7, 30, dan 100 hari) dan memasangnya sebagai favicon dan apple-touch-icon; tabel `AI_TIER` di berkas itu bisa diubah. Ikon PWA yang sudah terpasang di Android tetap ikon biasa karena diatur sistem. Logo di atas Home memakai ikon biasa.
+- Ikon aplikasi (logo burung hud-hud di kotak hijau, gaya Duolingo) dibuat dari gambar di `tools/ikon-sumber/` lewat `python3 tools/make-ikon.py` (butuh pillow dan numpy), lalu `node tools/make-sw.js`. Logo dasar dan lencana api ada di `src/assets/ikon/`. `src/services/app-icon.js` menggambar ikon sesuai streak (tanpa streak = logo biasa tanpa api; ada streak = lencana api berisi jumlah hari, warna api naik di 7, 30, dan 100 hari) dan memasangnya sebagai favicon dan apple-touch-icon; tabel `AI_TIER` di berkas itu bisa diubah. Ikon PWA yang sudah terpasang di Android tetap ikon biasa karena diatur sistem. Logo di atas Home memakai ikon biasa.
 - Mengubah pola kata latihan: edit `src/data/pola.js` (kode S, M, T, D, K; pola yang melanggar aturan otomatis dilewati dan diberi peringatan di konsol). Lembar tinjauan untuk guru dibuat dengan `node tools/tinjau.js` (satu berkas HTML mandiri, bisa dicetak).
 - Mengubah tampilan (kelas Tailwind baru)? Bangun ulang CSS: `npm i tailwindcss@3.4.17` lalu `npx tailwindcss -c tools/tailwind.config.js -i tools/tailwind.in.css -o src/assets/css/tailwind.css --minify`. Kelas yang disusun dari potongan teks saat runtime tidak terdeteksi; tulis nama kelas utuh.
 

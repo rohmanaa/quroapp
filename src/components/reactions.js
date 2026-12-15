@@ -1,5 +1,5 @@
 const shopMascot=()=>SH.use;
-const rxImg=(id,c="w-8 h-8")=>`<img src="src/assets/mascot/${id}.webp" alt="" class="${c}" draggable="false" style="object-fit:contain">`;
+const rxImg=(id,c="w-8 h-8")=>`<img src="${masSrc(id)}" alt="" class="${c}" draggable="false" style="object-fit:contain">`;
 const rxFace='<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>';
 const rxName=id=>(SHOP.find(x=>x.id===id)||{}).n||"";
 function rxOpen(k){const cur=RX[k],tg=k[0]==="u"?" untuk "+k.slice(2):"";
