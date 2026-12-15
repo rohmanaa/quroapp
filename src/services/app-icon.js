@@ -24,7 +24,9 @@ async function aiDraw(n,size){
   return c.toDataURL("image/png")}
 async function aiUpdate(){
   let n=0;try{n=typeof streakN==="function"?streakN():0}catch(e){}
-  const t=aiPick(n),key=t.face+"|"+t.fl+"|"+(t.fl?n:0);if(key===aiKey)return;aiKey=key;
+  let t=aiPick(n);const st=typeof iksNow==="function"?iksNow():"logo";if(st!=="logo")t={face:"status-"+st,fl:0};
+  const key=t.face+"|"+t.fl+"|"+(t.fl?n:0);if(key===aiKey)return;aiKey=key;
+  try{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.QuroIcon;if(P&&P.set)P.set({name:st})}catch(e){}
   const [s64,s180]=await Promise.all([aiDraw(n,64),aiDraw(n,180)]);if(!s64||key!==aiKey)return;aiData=s180;
   const hd=document.head;
   hd.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.remove());
@@ -32,7 +34,7 @@ async function aiUpdate(){
   mk("icon",s64,"64x64");mk("apple-touch-icon",s180,"180x180");
   const im=document.getElementById("aiPrev");if(im)im.src=aiData}
 /* kartu pratinjau di Profil */
-const aiCard=()=>{const n=(()=>{try{return streakN()}catch(e){return 0}})(),t=aiPick(n);
-  return `<section class="${card} mt-4 !p-3 flex items-center gap-3"><img id="aiPrev" src="${aiData||"src/assets/ikon/"+t.face+".webp"}" alt="" style="width:56px;height:56px;border-radius:16px" draggable="false"><div><b class="block text-sm">Ikon aplikasi</b><small class="text-mute text-xs font-bold">${n>0?"Streak "+n+" hari: ikon memakai api":"Belum ada streak: ikon tanpa api"}</small></div></section>`};
-addEventListener("load",()=>{aiUpdate();setInterval(aiUpdate,20000)});
+const aiCard=()=>{const n=(()=>{try{return streakN()}catch(e){return 0}})(),st=typeof iksNow==="function"?iksNow():"logo",t=st!=="logo"?{face:"status-"+st}:aiPick(n);
+  return `<section class="${card} mt-4 !p-3 flex items-center gap-3"><img id="aiPrev" src="${aiData||"src/assets/ikon/"+t.face+".webp"}" alt="" style="width:56px;height:56px;border-radius:16px" draggable="false"><div><b class="block text-sm">Ikon aplikasi</b><small class="text-mute text-xs font-bold">${st!=="logo"?"Ikon keadaan: "+st:n>0?"Streak "+n+" hari: ikon memakai api":"Belum ada streak: ikon tanpa api"}</small></div></section>`};
+addEventListener("load",()=>{if(typeof iksOpen==="function")iksOpen();aiUpdate();setInterval(aiUpdate,20000)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)aiUpdate()});

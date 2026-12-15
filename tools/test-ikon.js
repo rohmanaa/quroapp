@@ -1,0 +1,21 @@
+/* Uji aturan ikon keadaan: node tools/test-ikon.js */
+const fs=require("fs"),vm=require("vm");
+const ctx={window:{},localStorage:{_:{},getItem(k){return this._[k]??null},setItem(k,v){this._[k]=String(v)}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(__dirname+"/../src/services/ikon-status.js","utf8")+";this.P=iksPilih;this.O=iksOpen;this.N=iksNow;this.J=iksJadwal;this.R=iksSetRank",ctx);
+let f=0;const ok=(n,c)=>{console.log((c?"  ok  ":"  GAGAL  ")+n);if(!c)f++};
+const P=ctx.P,base={first:false,hour:12,absen:0,back:false,rank:0};
+const t=(o)=>P({...base,...o});
+ok("pertama kali main",t({first:true})==="pertama");
+ok("jam 21 tidur",t({hour:21})==="tidur"&&t({hour:3})==="tidur"&&t({hour:4})==="logo");
+ok("1-5 hari tidak main",[1,2,3,4,5].map(a=>t({absen:a})).join()==="absen1,absen2,absen3,absen4,absen5"&&t({absen:9})==="absen5");
+ok("peringkat 3 dan 10 besar",t({rank:3})==="peringkat3"&&t({rank:7})==="peringkat10"&&t({rank:11})==="logo");
+ok("main lagi setelah libur",t({back:true,absen:0})==="kembali");
+ok("absen mengalahkan tidur dan peringkat",t({absen:2,hour:22,rank:1})==="absen2");
+ok("biasa",t({})==="logo");
+const D=864e5,t0=new Date(2026,11,1,10,0,0).getTime();
+ctx.O(t0);ok("hari pertama tercatat",ctx.N(t0)==="pertama");
+ok("besok bukan lagi hari pertama",ctx.N(t0+D)==="absen1"||ctx.N(t0+D-1)!=="pertama");
+ok("3 hari kemudian = absen3",ctx.N(t0+3*D+1000)==="absen3");
+ctx.O(t0+4*D);ok("kembali setelah libur 4 hari",ctx.N(t0+4*D+60000)==="kembali");
+ctx.R(2);const j=ctx.J(t0+10*D);ok("jadwal berurutan dan tanpa duplikat",j.length>0&&j.every((x,i)=>i===0||(x.at>=j[i-1].at&&x.name!==j[i-1].name)));
+console.log(f?"GAGAL: "+f:"LOLOS");process.exit(f?1:0);
