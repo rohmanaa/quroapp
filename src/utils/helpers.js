@@ -24,4 +24,4 @@ function shr(t){const d={title:"QURO",text:t,url:location.href};if(navigator.sha
 const $=s=>document.querySelector(s);
 
 /* pill koin di header (sebelah notifikasi): ketuk untuk ke Pusat Misi */
-const coinPill=()=>`<button data-go="daily" class="h-11 px-3.5 rounded-full font-black text-sm flex items-center gap-1.5 shadow-[0_4px_0_#E59A00]" style="background:#FFC933;color:#7A4500" aria-label="Misi dan koin: ${coins} koin">${coin("w-6 h-6")}<span>${coins}</span></button>`;
+const coinPill=()=>`<button data-go="daily" aria-label="Misi dan koin: ${coins} koin" style="height:44px;display:flex;align-items:center;gap:8px;padding:0 16px 0 6px;border-radius:999px;background:#FFC933;color:#7A4500;font-weight:900;font-size:17px;line-height:1;white-space:nowrap;border:0;box-shadow:0 4px 0 #E59A00"><img src="src/assets/img/coin.webp" alt="" draggable="false" style="width:34px;height:34px;object-fit:contain;flex:none;display:block"><span>${coins}</span></button>`;
