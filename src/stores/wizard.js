@@ -18,6 +18,7 @@ function wzStart(j,p){
 }
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const d=t.dataset,a=d.act;
  if(a==="pmnode"){const p=+d.p;if(!pgOpen(jl,p))return lockPg(jl,p);
+  if(p===pmCur(jl)&&!qOk("p"+jl+"-"+p))return wzStart(jl,p);
   modal({t:"Halaman "+p,p:"Pelajari tiap baris, jawab, dan kumpulkan koin. Tiap jawaban benar +1 koin.",b:"Nanti",y:"Mulai belajar",ok:()=>wzStart(jl,p)})}
  if(a==="wd"){const j=+d.w;if(!JL[j].ok)return toast("Iqro "+j+" segera hadir");if(!jOpen(j))return lockJ(j);jl=j;pn=iqLast[j]||1;render();pmScroll()}
  if(a==="pmread"){pn=pmCur(jl);go("reader")}

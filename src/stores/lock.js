@@ -9,7 +9,7 @@ const saveLock=()=>{try{localStorage.setItem("iqro_lock",lockOn?"1":"0")}catch(e
 const qOk=k=>((iqQZ[k]||{}).s||0)>=LOCK_MIN;
 const maxOpen=j=>{let m=0;const n=JL[j]&&JL[j].n||0;for(let p=1;p<=n;p++)if(iqDN[j+"-"+p])m=p;return m};
 const pgOpen=(j,p)=>!lockOn||p<=1||p<=maxOpen(j)||qOk("p"+j+"-"+(p-1));
-const jOpen=j=>!lockOn||j<=1||!JL[j]||!JL[j].ok||qOk("j"+(j-1));  /* Iqro berikutnya hanya setelah Kuis Jilid sebelumnya lulus */
+const jOpen=()=>true;  /* semua jilid bebas dipilih; urutan dimulai dari materi dasar dan level paling bawah (kunci hanya di level dalam jilid) */
 const jqOpen=j=>!lockOn||jp(j)>=100;
 const openMax=j=>{const m=maxOpen(j),n=JL[j]&&JL[j].n||1;return Math.max(1,Math.min(n,qOk("p"+j+"-"+m)?m+1:m))};
 /* lencana kecil / petunjuk di kartu kuis */

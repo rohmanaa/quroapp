@@ -254,14 +254,14 @@ async function boot(base,store={},opt={}){
  const L1=await boot(base);const e=x=>L1.w.eval(x);
  e("iqDN={};iqQZ={};lockOn=true");
  ok("pengguna baru: Hal 1 terbuka, Hal 2 terkunci",e("pgOpen(1,1)")===true&&e("pgOpen(1,2)")===false);
- ok("pengguna baru: Iqro 1 terbuka, Iqro 2 terkunci",e("jOpen(1)")===true&&e("jOpen(2)")===false);
- ok("sampul Iqro 2 menampilkan kunci & 'Terkunci'",/Terkunci/.test(e("cover(2)"))&&/bg-black\/50/.test(e("cover(2)"))&&!/Terkunci/.test(e("cover(1)")));
+ ok("jilid tidak dikunci: Iqro 1-6 semua bisa dipilih",[1,2,3,4,5,6].every(j=>e("jOpen("+j+")")===true));
+ ok("sampul Iqro 2 tidak lagi terkunci",!/Terkunci/.test(e("cover(2)")));
  e('iqQZ["p1-1"]={s:2,r:2,n:3}');ok("2 bintang belum lulus (min. 3)",e("pgOpen(1,2)")===false);
  e('iqQZ["p1-1"]={s:3,r:3,n:4}');ok("3 bintang lulus -> Hal 2 terbuka, Hal 3 tetap terkunci",e("pgOpen(1,2)")===true&&e("pgOpen(1,3)")===false);
  e('iqDN={"1-1":1,"1-2":1,"1-3":1};iqQZ={}');
  ok("pengguna lama: halaman yang pernah dibuka tetap terbuka (1-3), berikutnya (4) terkunci",e("pgOpen(1,3)")===true&&e("pgOpen(1,4)")===false);
- e('iqDN={"2-1":1}');ok("pengguna lama: Iqro berikutnya tetap terkunci sampai Kuis Jilid sebelumnya lulus",e("jOpen(2)")===false&&e("jOpen(3)")===false);ok("progres jilid: lulus Kuis Jilid 1 membuka Iqro 2",(()=>{e("iqQZ[\"j1\"]={s:3}");const r=e("jOpen(2)");return r===true})());
- e('iqDN={};iqQZ={"j1":{s:2}}');ok("Kuis Jilid 2 bintang belum membuka Iqro 2",e("jOpen(2)")===false);
+ e('iqDN={"2-1":1}');ok("pengguna lama: jilid tetap bisa dibuka tanpa kuis",e("jOpen(2)")===true&&e("jOpen(3)")===true);ok("progres jilid: lulus Kuis Jilid 1 membuka Iqro 2",(()=>{e("iqQZ[\"j1\"]={s:3}");const r=e("jOpen(2)");return r===true})());
+ e('iqDN={};iqQZ={"j1":{s:2}}');ok("Kuis Jilid 2 bintang tidak mengubah akses jilid",e("jOpen(2)")===true);
  e('iqQZ={"j1":{s:3}}');ok("Kuis Jilid 3 bintang membuka Iqro 2",e("jOpen(2)")===true);
  e('iqDN={};jl=1');ok("Kuis Jilid baru terbuka setelah semua halaman dibuka",e("jqOpen(1)")===false);
  e('iqDN=Object.fromEntries(Array.from({length:JL[1].n},(_,i)=>["1-"+(i+1),1]))');ok("semua halaman dibuka -> Kuis Jilid terbuka",e("jqOpen(1)")===true);
@@ -271,7 +271,7 @@ async function boot(base,store={},opt={}){
  ok("tombol berikutnya di halaman terkunci: muncul dialog, tetap di Hal 1",e("pn")===1&&/masih terkunci/.test(L1.w.document.getElementById("m").innerHTML));
  L1.w.document.querySelector('#m [data-act="mclose"].btn')&&L1.w.document.querySelector('#m [data-act="mclose"].btn').click();
  e('jl=1;pn=7;go("reader")');ok("lompat paksa ke Hal 7: dikembalikan ke halaman terbuka",e("pn")===1);
- e('jl=3;pn=2;go("reader")');await sleep(700);ok("lompat paksa ke Iqro 3 terkunci: kembali ke Iqro 1",e("jl")===1);
+ e('jl=3;pn=2;go("reader")');await sleep(700);ok("lompat ke Iqro 3 langsung dibuka",e("jl")===3);
  e('iqDN={"1-1":1};iqQZ={};go("bookdetail");jl=1;go("bookdetail")');
  ok("peta jilid: Hal 2+ terkunci, Hal 1 level MULAI",/data-p="2"[^>]*class="pmn lk"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="1"[^>]*class="pmn cur"/.test(L1.w.document.getElementById("app").innerHTML));
  L1.w.document.querySelector('[data-act="pmnode"][data-p="3"]').click();await sleep(60);
@@ -280,8 +280,7 @@ async function boot(base,store={},opt={}){
  // wizard per halaman: peta -> dialog -> langkah per baris -> koin tiap benar -> bintang membuka halaman berikut
  e('iqDN={"1-1":1};iqQZ={};lockOn=true;jl=1;pn=1;coins=0;go("bookdetail")');
  L1.w.document.querySelector('[data-act="pmnode"][data-p="1"]').click();await sleep(60);
- ok("ketuk level terbuka: dialog Mulai belajar",/Mulai belajar/.test(L1.w.document.getElementById("m").innerHTML));
- L1.w.document.querySelector('#m [data-act="mok"]').click();await sleep(80);
+ ok("ketuk level saat ini langsung mulai (tanpa dialog)",e("S")==="wizard");
  ok("wizard terbuka (fase pelajari), tanpa menu bawah",e("S")==="wizard"&&e("QZ.w")===1&&e("QZ.ph")===0&&e("QZ.qs.length")>=1&&L1.w.document.querySelector("nav").style.display==="none");
  const wn=e("QZ.qs.length");let got=0;
  for(let i=0;i<wn;i++){L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
@@ -294,7 +293,7 @@ async function boot(base,store={},opt={}){
  e('go("books")');const BK_=L1.w.document.getElementById("app").innerHTML;
  ok("tab Iqro = peta dunia (bukan daftar kartu jilid)",/class="pm pw"/.test(BK_)&&/Dunia 1/.test(BK_)&&!/Pilih jilid/.test(BK_)&&!/30 huruf hijaiyah/.test(BK_));
  L1.w.document.querySelector('[data-act="wd"][data-w="2"]').click();await sleep(60);
- ok("dunia 2 terkunci: dialog, tetap di dunia 1",/masih terkunci/.test(L1.w.document.getElementById("m").innerHTML)&&e("jl")===1);
+ ok("dunia 2 bisa dibuka langsung",e("jl")===2);
  L1.w.document.querySelector('#m [data-act="mclose"].btn')&&L1.w.document.querySelector('#m [data-act="mclose"].btn').click();
  e('go("materi")');ok("materi dasar: 30 huruf, harakat, tanda baca dipindah ke sini",/30 huruf hijaiyah/.test(L1.w.document.getElementById("app").innerHTML)&&/Harakat/.test(L1.w.document.getElementById("app").innerHTML));
  // hasil kuis: lulus membuka halaman / jilid, gagal memberi petunjuk
