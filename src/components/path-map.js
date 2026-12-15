@@ -60,15 +60,14 @@ function pathMapImg(j){
   /* node persis di garis tengah jalan (tanpa digeser). Ukuran node = terbesar yang tidak saling menimpa (maks 7.6% lebar peta); dihitung pada lebar acuan 390px, lalu dipakai sebagai persen sehingga skalanya sama di semua layar */
   const P=items.map((_,i)=>at(F0+(F1-F0)*i/(N-1)));
   let nw=29.6;
-  for(;nw>14;nw-=.5){let bad=0;for(let a=0;a<N&&!bad;a++)for(let b=a+1;b<N;b++)if(Math.abs((P[a][0]-P[b][0])*RW/100)<nw*1.05*.95&&Math.abs((P[a][1]-P[b][1])*RHH/100)<nw*.846*.95){bad=1;break}if(!bad)break}
+  for(;nw>14;nw-=.5){let bad=0;for(let a=0;a<N&&!bad;a++)for(let b=a+1;b<N;b++)if(Math.abs((P[a][0]-P[b][0])*RW/100)<nw*1.05*.9&&Math.abs((P[a][1]-P[b][1])*RHH/100)<nw*.98*.88){bad=1;break}if(!bad)break}
   const NW=(nw/RW*100).toFixed(2);
   const nodes=items.map((it,i)=>{const [x,y]=P[i],X=x.toFixed(2)+"%",Y=y.toFixed(2)+"%";
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${X};top:${Y}" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
-    /* sprite gelembung: hijau (selesai), abu (terbuka), abu+gembok (terkunci). Bintang: kuning menimpa abu (terbuka), abu menimpa kuning (selesai <3 bintang) */
-    const bub=k==="dn"?"bubble-dn":k==="lk"?"bubble-lk":"bubble-op",SX=[28,52,76];
-    const ov=k==="lk"?"":[0,1,2].map(q=>k==="dn"?(q<s?"":"star-off"):(q<s?"star-on":"")).map((n,q)=>n?`<img class="pmss" src="${IMG}ui/${n}.webp" alt="" style="left:${SX[q]}%">`:"").join("");
-    return `<button data-act="pmnode" data-p="${p}" class="pmn pmsp ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}"><img class="pmbub" src="${IMG}ui/${bub}.webp" alt="" draggable="false">${ov}<b class="pmnum">${p}</b>${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:calc(${Y} - 36px)">${mas("w-16","semangat")}</div>`:""}`}).join("");
+    /* sprite tapak batu: abu polos / biru (level saat ini) / abu+gembok (terkunci) / abu dengan 1-3 bintang emas (progres) */
+    const pad=k==="lk"?"pad-lk":k==="cur"?"pad-cur":"pad-"+Math.min(3,s);
+    return `<button data-act="pmnode" data-p="${p}" class="pmn pmsp ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}"><img class="pmbub" src="${IMG}ui/${pad}.webp" alt="" draggable="false">${k==="lk"?"":`<b class="pmnum">${p}</b>`}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:calc(${Y} - 36px)">${mas("w-16","semangat")}</div>`:""}`}).join("");
   return `<div class="pm pw pmj1" style="--nw:${NW};position:relative;height:auto;aspect-ratio:${1/AR};margin:6px 0 24px"><img src="${PETA_IMG[j]}" alt="" draggable="false" decoding="async" style="position:absolute;inset:0;width:100%;height:100%">${nodes}</div>`;
 }
 function pathMap(j){
