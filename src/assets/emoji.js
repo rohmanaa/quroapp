@@ -10,4 +10,4 @@ Object.assign(IE,{
 'red-apple':'<g fill="none"><path d="M16 10c-3.5-2.5-10-1.5-10 6 0 6.5 4.5 12 8 12 1.2 0 1.4-.6 2-.6s.8.6 2 .6c3.5 0 8-5.5 8-12 0-7.5-6.5-8.5-10-6z" fill="#F8312F"/><path d="M16 10c-.3-3.5 1-6.5 4.5-7.5.3 3.5-1 6.5-4.5 7.5z" fill="#7FBA00"/><path d="M9 14c.5-1.5 1.5-2.5 3-3" stroke="#FF8C8C" stroke-width="1.5" stroke-linecap="round"/></g>',
 'mg-pencil':'<g fill="none"><path d="M4 28l1.8-6.5L21.5 5.8l4.7 4.7L10.5 26.2z" fill="#FFB02E"/><path d="M4 28l1.8-6.5 4.7 4.7z" fill="#F4C09B"/><path d="M21.5 5.8l1.8-1.8a2.2 2.2 0 0 1 3.1 0l1.6 1.6a2.2 2.2 0 0 1 0 3.1l-1.8 1.8z" fill="#F8312F"/><path d="M4 28l.8-2.9 2.1 2.1z" fill="#3F3F46"/></g>',
 'mg-search':'<g fill="none"><circle cx="13" cy="13" r="8.5" fill="#CDEBFF" stroke="#8D65C5" stroke-width="3.5"/><path d="M8.5 12a4.5 4.5 0 0 1 3.5-3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M19.5 19.5l8 8" stroke="#8D65C5" stroke-width="4.5" stroke-linecap="round"/></g>'});
-const chest=fe("wrapped-gift","w-36 mas");
+const chest='<img src="src/assets/img/ui/gift.webp" alt="" class="w-36 mas object-contain" draggable="false">';

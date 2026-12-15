@@ -52,7 +52,7 @@ ${absen()}
 <section class="hm-tiles">${[0,1,3].map((i,k)=>`<button data-go="game" data-gm="${i}" class="hm-tile" style="--h:${HUE[k]}" aria-label="${MG[i][1]}">${fe(MG[i][3],"")}</button>`).join("")}</section>
 <h2 class="font-black text-sm text-mute mt-5 mb-2">Lainnya</h2>
 <section class="grid grid-cols-3 gap-2">
-  <button data-go="daily" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${fe("wrapped-gift","w-10 h-10")}</span><b class="text-xs font-black mt-1">Misi</b></button>
+  <button data-go="daily" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${hmGift("w-10 h-10")}</span><b class="text-xs font-black mt-1">Misi</b></button>
   <button data-go="shop" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${mas("w-12 !h-auto","senang")}</span><b class="text-xs font-black mt-1">Toko</b></button>
   <button data-go="badges" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center"><img src="src/assets/reaksi/pencapaian.webp" alt="" class="h-12 w-auto object-contain" draggable="false"></span><b class="text-xs font-black mt-1">Pencapaian</b></button>
 </section>`};

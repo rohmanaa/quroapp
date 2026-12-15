@@ -63,7 +63,7 @@ function pathMapImg(j){
   for(;nw>14;nw-=.5){let bad=0;for(let a=0;a<N&&!bad;a++)for(let b=a+1;b<N;b++)if(Math.abs((P[a][0]-P[b][0])*RW/100)<nw*1.05*.9&&Math.abs((P[a][1]-P[b][1])*RHH/100)<nw*.98*.88){bad=1;break}if(!bad)break}
   const NW=(nw/RW*100).toFixed(2);
   const nodes=items.map((it,i)=>{const [x,y]=P[i],X=x.toFixed(2)+"%",Y=y.toFixed(2)+"%";
-    if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${X};top:${Y}" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
+    if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${X};top:${Y}" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):hmGift("w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
     /* sprite tapak batu: abu polos / biru (level saat ini) / abu+gembok (terkunci) / abu dengan 1-3 bintang emas (progres) */
     const pad=k==="lk"?"pad-lk":k==="cur"?"pad-cur":"pad-"+Math.min(3,s);
@@ -108,7 +108,7 @@ function pathMap(j){
   let xtra=t.img?pts.map(([x,y],i)=>i%6===3?`<span class="pmdec" style="left:${x>50?1:99}%;top:${y}px;transform:translate(-50%,-50%)">${_im("tree",128)}</span>`:"").join("")+`<span class="pmdec" style="left:17%;top:${H-62}px;transform:translate(-50%,-50%)">${_im("sign",88)}</span>`:"";
   if(j===1){deco=decoJ1(pts,H,TOP);xtra=""}
   const nodes=pts.map(([x,y],i)=>{const it=items[i];
-    if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${x}%;top:${y}px" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
+    if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${x}%;top:${y}px" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):hmGift("w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
     const stars=`<span class="pmst" aria-hidden="true">${[1,2,3].map(n=>_im(n<=s?"star-on":"star-off",14)).join("")}</span>`;
     return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}${s?", "+s+" bintang":""}">${op?`<b class="pmnum">${p}</b>`:`<b class="pmnum">${p}</b><span class="pmlk">${_im("lock",16)}</span>`}${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
