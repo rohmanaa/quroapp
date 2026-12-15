@@ -403,6 +403,15 @@ async function boot(base,store={},opt={}){
  ok("gabung peti: union dari dua HP",mm.iqro_chest==='{"c1-5":1,"c1-10":1}'||(JSON.parse(mm.iqro_chest)["c1-5"]===1&&JSON.parse(mm.iqro_chest)["c1-10"]===1));
  ok("gabung pembeku: hari terlindungi union, pemeriksaan terbaru menang",Object.keys(JSON.parse(mm.iqro_freeze).used).sort().join()==="2026-12-01,2026-12-03"&&JSON.parse(mm.iqro_freeze).chk==="2026-12-04");
  ok("kunci peti & pembeku termasuk daftar sinkron",KM.w.eval("CL.KEYS.includes('iqro_chest')&&CL.KEYS.includes('iqro_freeze')"));KM.w.close();
+
+ console.log("13. Toast: satu baris, gambar reaksi 36 px");
+ const TT=await boot(base,{});
+ TT.w.eval('toast("Mode hemat aktif","benar")');
+ const tn=TT.w.document.getElementById("t");
+ ok("toast reaksi: ada gambar 36 px di satu baris",!!tn.querySelector('img[src*="reaksi/benar"]')&&/width:36px/.test(tn.querySelector("img").getAttribute("style")||"")&&/nowrap/.test(tn.getAttribute("style")||""));
+ ok("toast reaksi: teks pesan benar",/Mode hemat aktif/.test(tn.textContent));
+ TT.w.eval('toast("Biasa","benar")');ok("toast: pesan baru menggantikan pesan lama",/Biasa/.test(tn.textContent)&&!/Mode hemat/.test(tn.textContent));
+ TT.w.close();
  w.close();srv.close();
  console.log("\n"+(fail?"GAGAL: ":"LOLOS: ")+pass+" lulus, "+fail+" gagal");process.exit(fail?1:0)
 })().catch(e=>{console.error(e);process.exit(1)});
