@@ -8,7 +8,7 @@ const t=(o)=>P({...base,...o});
 ok("pertama kali main",t({first:true})==="pertama");
 ok("jam 21 tidur",t({hour:21})==="tidur"&&t({hour:3})==="tidur"&&t({hour:4})==="logo");
 ok("1-5 hari tidak main",[1,2,3,4,5].map(a=>t({absen:a})).join()==="absen1,absen2,absen3,absen4,absen5"&&t({absen:9})==="absen5");
-ok("peringkat 3 dan 10 besar",t({rank:3})==="peringkat3"&&t({rank:7})==="peringkat10"&&t({rank:11})==="logo");
+ok("peringkat 1, 2-3, dan 4-10",t({rank:1})==="peringkat1"&&t({rank:2})==="peringkat3"&&t({rank:3})==="peringkat3"&&t({rank:7})==="peringkat10"&&t({rank:11})==="logo");
 ok("main lagi setelah libur",t({back:true,absen:0})==="kembali");
 ok("absen mengalahkan tidur dan peringkat",t({absen:2,hour:22,rank:1})==="absen2");
 ok("biasa",t({})==="logo");

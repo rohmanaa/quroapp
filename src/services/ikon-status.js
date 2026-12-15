@@ -1,22 +1,23 @@
-/* Ikon aplikasi berubah sesuai keadaan pemain (10 gambar di src/assets/ikon/status-*.webp; sumber 1254 px di tools/ikon-sumber/status/).
+/* Ikon aplikasi berubah sesuai keadaan pemain (11 gambar di src/assets/ikon/status-*.webp; sumber 1254 px di tools/ikon-sumber/status/).
    iksPilih(s) murni (bisa diuji): s = {first, hour, absen, back, rank}. Urutan prioritas (atas menang):
      kembali    main lagi setelah >= 2 hari tidak main (berlaku hari itu)
      absen5     >= 5 hari tidak main   | absen4 4 hari | absen3 3 hari | absen2 2 hari | absen1 1 hari
      pertama    hari pertama memakai aplikasi
      tidur      jam 21.00 sampai 03.59
-     peringkat3 peringkat 1-3   | peringkat10 peringkat 4-10
+     peringkat3 peringkat1 peringkat 1 | peringkat3 peringkat 2-3 | peringkat10 peringkat 4-10
      logo       biasa (ditambah lencana api bila ada streak, lihat app-icon.js)
    Ikon di layar HP TIDAK bisa diganti oleh PWA; hanya aplikasi native (Android/iOS) yang bisa. Di sini disiapkan:
      iksNow()    nama ikon sekarang           iksJadwal() daftar pergantian 7 hari ke depan [{at, name}] untuk dijadwalkan native
    Pengait native (opsional): window.Capacitor.Plugins.QuroIcon.set({name}) dipanggil bila ada.
    Peringkat diisi dari server lewat iksSetRank(n); data leaderboard di aplikasi saat ini masih contoh. */
-const IKS_NAMA=["pertama","tidur","absen1","absen2","absen3","absen4","absen5","peringkat10","peringkat3","kembali"];
+const IKS_NAMA=["pertama","tidur","absen1","absen2","absen3","absen4","absen5","peringkat10","peringkat3","peringkat1","kembali"];
 function iksPilih(s){
   if(s.back)return"kembali";
   const a=s.absen|0;if(a>=1)return"absen"+Math.min(a,5);
   if(s.first)return"pertama";
   if(s.hour>=21||s.hour<4)return"tidur";
-  if(s.rank>=1&&s.rank<=3)return"peringkat3";
+  if(s.rank===1)return"peringkat1";
+  if(s.rank>=2&&s.rank<=3)return"peringkat3";
   if(s.rank>=1&&s.rank<=10)return"peringkat10";
   return"logo"}
 const iksDK=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
