@@ -260,7 +260,7 @@ async function boot(base,store={},opt={}){
  e('iqQZ["p1-1"]={s:3,r:3,n:4}');ok("3 bintang lulus -> Hal 2 terbuka, Hal 3 tetap terkunci",e("pgOpen(1,2)")===true&&e("pgOpen(1,3)")===false);
  e('iqDN={"1-1":1,"1-2":1,"1-3":1};iqQZ={}');
  ok("pengguna lama: halaman yang pernah dibuka tetap terbuka (1-3), berikutnya (4) terkunci",e("pgOpen(1,3)")===true&&e("pgOpen(1,4)")===false);
- e('iqDN={"2-1":1}');ok("pengguna lama: Iqro yang sudah dimulai tetap terbuka",e("jOpen(2)")===true&&e("jOpen(3)")===false);
+ e('iqDN={"2-1":1}');ok("pengguna lama: Iqro berikutnya tetap terkunci sampai Kuis Jilid sebelumnya lulus",e("jOpen(2)")===false&&e("jOpen(3)")===false);ok("progres jilid: lulus Kuis Jilid 1 membuka Iqro 2",(()=>{e("iqQZ[\"j1\"]={s:3}");const r=e("jOpen(2)");return r===true})());
  e('iqDN={};iqQZ={"j1":{s:2}}');ok("Kuis Jilid 2 bintang belum membuka Iqro 2",e("jOpen(2)")===false);
  e('iqQZ={"j1":{s:3}}');ok("Kuis Jilid 3 bintang membuka Iqro 2",e("jOpen(2)")===true);
  e('iqDN={};jl=1');ok("Kuis Jilid baru terbuka setelah semua halaman dibuka",e("jqOpen(1)")===false);
