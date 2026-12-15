@@ -14,7 +14,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
   if(a==="hearq")say(L[qi][0]);
   if(a==="qp"||a==="qn"){qi=(qi+(a==="qn"?1:9))%10;rec=0;render()}
   if(a==="mine")toast(had?"Memutar rekamanmu…":"Belum ada rekaman, rekam dulu ya");
-  if(a==="bmgo"){const[j,q]=d.k.split("-");jl=+j;pn=+q;go("reader")}if(a==="off")offDl();if(a==="spd"){rs=rs<.5?.6:rs<.7?.85:.42;render()}if(a==="like"){lk[d.id]=!lk[d.id];render()}if(a==="scroll"){const el=document.getElementById(String(d.to||"").replace("#",""));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+  if(a==="bmgo"){const[j,q]=d.k.split("-");jl=+j;pn=+q;go("reader")}if(a==="off")offDl();if(a==="spd"){rs=rs<.5?.6:rs<.7?.85:.42;render()}if(a==="emo"){const id=d.id,e=d.e;emo[id]=emo[id]===e?"":e;emoP=null;render()}if(a==="emopick"){emoP=emoP===d.id?null:d.id;render()}if(a==="scroll"){const el=document.getElementById(String(d.to||"").replace("#",""));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
   
 });
 document.addEventListener("click",e=>{
