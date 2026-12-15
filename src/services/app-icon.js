@@ -49,6 +49,7 @@ async function aiUpdate(){
 /* kartu pratinjau di Profil: keadaan + teks milestone */
 const aiCard=()=>{
   let n=0,idle=0;try{n=streakN()}catch(e){}try{idle=idleN()}catch(e){}
+  if(n<1)return""; /* tanpa streak, kartu ikon disembunyikan di Profil */
   const t=aiPickAll(n,idle);
   let msg;
   if(idle>=AI_IDLE)msg="Sudah "+idle+" hari belum belajar. Yuk kembali, Quro menunggu!";
