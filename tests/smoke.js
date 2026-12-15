@@ -411,6 +411,8 @@ async function boot(base,store={},opt={}){
  ok("toast reaksi: ada gambar 36 px di satu baris",!!tn.querySelector('img[src*="reaksi/benar"]')&&/width:36px/.test(tn.querySelector("img").getAttribute("style")||"")&&/nowrap/.test(tn.getAttribute("style")||""));
  ok("toast reaksi: teks pesan benar",/Mode hemat aktif/.test(tn.textContent));
  TT.w.eval('toast("Biasa","benar")');ok("toast: pesan baru menggantikan pesan lama",/Biasa/.test(tn.textContent)&&!/Mode hemat/.test(tn.textContent));
+ TT.w.eval('toast("Halaman terakhir","benar")');TT.w.eval('toast("Halaman terakhir","benar")');TT.w.eval('toast("Halaman terakhir","benar")');
+ ok("toast sama tidak diulang dalam 3 detik",TT.w.eval("tLast")==="benar|Halaman terakhir");TT.w.eval('toast("Pesan lain","benar")');ok("pesan berbeda tetap tampil",/Pesan lain/.test(tn.textContent));
  TT.w.close();
  w.close();srv.close();
  console.log("\n"+(fail?"GAGAL: ":"LOLOS: ")+pass+" lulus, "+fail+" gagal");process.exit(fail?1:0)
