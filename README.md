@@ -130,3 +130,7 @@ Pengaturan Supabase yang perlu dilakukan sekali (Dashboard):
 ## Reaksi maskot
 
 20 gambar reaksi ada di `src/assets/reaksi/` (sumber: `tools/ikon-sumber/lembar-reaksi.webp`). Kalimat tiap kondisi ada di `src/components/reaksi.js` (objek `RK`), terpisah dari gambar supaya mudah diubah atau diterjemahkan. Pakai: `toast("teks","kesalahan")`, `modal({rk:"hadiah",...})`, `rk("offline","w-28")`, `rkBox("notif")`. Sudah terpasang di: peti hadiah, keluar aplikasi, target tercapai, beli di Toko, galat masuk/daftar, cadangan, halaman gagal dimuat, jawaban benar/salah latihan, dan internet terputus.
+
+## Ikon keadaan pemain (ditambahkan di atas ikon main)
+
+11 gambar di `src/assets/ikon/status-*.webp` (sumber 1254 px di `tools/ikon-sumber/status/`). Aturan di `src/services/ikon-status.js`, diuji dengan `node tools/test-ikon.js`. Prioritas: kembali main setelah libur 2 hari atau lebih, lalu absen 1 sampai 5 hari, lalu hari pertama, lalu tidur (21.00 sampai 03.59), lalu peringkat 1 (juara satu), 2-3, dan 4-10. Kalau tidak ada keadaan khusus, `app-icon.js` memakai aturan ikon yang sudah ada. Gambar keadaan tidak memakai lencana api. Mengganti ikon di layar HP hanya bisa lewat aplikasi native. Peringkat harus diisi server lewat `iksSetRank(n)`.

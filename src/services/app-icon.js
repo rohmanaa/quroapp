@@ -20,10 +20,13 @@ const apiBadge=n=>{const f=aiPick(n,0).fl;return f?`<img src="src/assets/ikon/ap
 function idleN(){const ok=typeof dayOk==="function"?dayOk:x=>secOf(x)>=60;const d=new Date();if(ok(d))return 0;d.setDate(d.getDate()-1);let k=0;while(!ok(d)&&k<400){k++;d.setDate(d.getDate()-1)}return k<400?k:0}
 const aiLoad=u=>aiImg[u]||(aiImg[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}));
 const aiImg={};
+/* keadaan khusus dari ikon-status.js menang atas aturan biasa di atas */
+const aiStatus=n=>{const st=typeof iksNow==="function"?iksNow():"logo";return st==="logo"?null:{face:"status-"+st,src:"src/assets/ikon/status-"+st+".webp",fl:0}};
+const aiPickAll=(n,idle)=>aiStatus(n)||aiPick(n,idle);
 let aiKey="",aiData="";
 async function aiDraw(n,t,size){
   const c=document.createElement("canvas");c.width=c.height=size;const g=c.getContext("2d");
-  const [b,f]=await Promise.all([aiLoad("src/assets/ikon/dasar-"+t.face+".webp"),t.fl?aiLoad("src/assets/ikon/api-"+t.fl+".webp"):null]);
+  const [b,f]=await Promise.all([aiLoad(t.src||"src/assets/ikon/dasar-"+t.face+".webp"),t.fl?aiLoad("src/assets/ikon/api-"+t.fl+".webp"):null]);
   if(!b)return"";
   g.imageSmoothingQuality="high";g.drawImage(b,0,0,size,size);
   if(t.fl&&f){
@@ -36,7 +39,7 @@ async function aiDraw(n,t,size){
   return c.toDataURL("image/png")}
 async function aiUpdate(){
   let n=0,idle=0;try{n=typeof streakN==="function"?streakN():0}catch(e){}try{idle=idleN()}catch(e){}
-  const t=aiPick(n,idle),key=t.face+"|"+t.fl+"|"+(t.fl?n:0);if(key===aiKey)return;aiKey=key;
+  const t=aiPickAll(n,idle),key=t.face+"|"+t.fl+"|"+(t.fl?n:0);if(key===aiKey)return;aiKey=key;
   const [s64,s180]=await Promise.all([aiDraw(n,t,64),aiDraw(n,t,180)]);if(!s64||key!==aiKey)return;aiData=s180;
   const hd=document.head;
   hd.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.remove());
@@ -46,11 +49,11 @@ async function aiUpdate(){
 /* kartu pratinjau di Profil: keadaan + teks milestone */
 const aiCard=()=>{
   let n=0,idle=0;try{n=streakN()}catch(e){}try{idle=idleN()}catch(e){}
-  const t=aiPick(n,idle);
+  const t=aiPickAll(n,idle);
   let msg;
   if(idle>=AI_IDLE)msg="Sudah "+idle+" hari belum belajar. Yuk kembali, Quro menunggu!";
   else if(n>0){let tx="Semangat, terus lanjutkan!";AI_TEXT.forEach(x=>{if(n>=x[0])tx=x[1]});msg="Streak "+n+" hari. "+tx}
   else msg="Belum ada streak. Mulai belajar hari ini!";
-  return `<section class="${card} mt-4 !p-3 flex items-center gap-3"><img id="aiPrev" src="${aiData||"src/assets/ikon/dasar-"+t.face+".webp"}" alt="" style="width:56px;height:56px;border-radius:16px" draggable="false"><div><b class="block text-sm">Ikon aplikasi</b><small class="text-mute text-xs font-bold">${msg}</small></div></section>`};
-addEventListener("load",()=>{aiUpdate();setInterval(aiUpdate,20000)});
+  return `<section class="${card} mt-4 !p-3 flex items-center gap-3"><img id="aiPrev" src="${aiData||(t.src||"src/assets/ikon/dasar-"+t.face+".webp")}" alt="" style="width:56px;height:56px;border-radius:16px" draggable="false"><div><b class="block text-sm">Ikon aplikasi</b><small class="text-mute text-xs font-bold">${msg}</small></div></section>`};
+addEventListener("load",()=>{if(typeof iksOpen==="function")iksOpen();aiUpdate();setInterval(aiUpdate,20000)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)aiUpdate()});
