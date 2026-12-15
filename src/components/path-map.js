@@ -49,11 +49,15 @@ function pathMap(j){
   for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
   const N=items.length,H=TOP+N*RH+BOT;
   /* level p (1..n): y makin kecil ke atas */
-  const pts=Array.from({length:N},(_,i)=>[50+Math.sin(i*.95)*27,TOP+(N-1-i)*RH+RH/2]);
+  /* kelokan alami: dua gelombang beda periode + sedikit acak (seed per jilid), simpul sedikit bergeser; jalan = spline Catmull-Rom */
+  let r2=j*104729+7;const rn=()=>(r2=(r2*1103515245+12345)&2147483647)/2147483647,sp=j*3.7;
+  const pts=Array.from({length:N},(_,i)=>{const x=50+Math.sin(i*1.05+sp)*19+Math.sin(i*.43+sp*1.9)*9+(rn()-.5)*7;
+    return [Math.min(78,Math.max(22,x)),TOP+(N-1-i)*RH+RH/2+(rn()-.5)*12]});
   /* jalan = CSS murni: titik-titik bulat rapat sepanjang kurva (lapis luar = bingkai, lapis dalam = isi). Atur di CSS: --rw lebar, --rb tebal bingkai, --pe/--pf warna */
   const dots=[];
-  for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i],c1=a[1]-RH*.55,c2=b[1]+RH*.55,len=Math.hypot((b[0]-a[0])*3.6,b[1]-a[1])*1.1,k=Math.max(4,Math.ceil(len/14));
-    for(let q=i===1?0:1;q<=k;q++){const u=q/k,m=1-u,x=m*m*m*a[0]+3*m*m*u*a[0]+3*m*u*u*b[0]+u*u*u*b[0],y=m*m*m*a[1]+3*m*m*u*c1+3*m*u*u*c2+u*u*u*b[1];dots.push(`<i style="left:${x.toFixed(2)}%;top:${y.toFixed(1)}px"></i>`)}}
+  for(let i=1;i<N;i++){const p0=pts[Math.max(i-2,0)],p1=pts[i-1],p2=pts[i],p3=pts[Math.min(i+1,N-1)],len=Math.hypot((p2[0]-p1[0])*3.6,p2[1]-p1[1])*1.15,k=Math.max(4,Math.ceil(len/14));
+    const cr=(a,b,c,d,t)=>.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
+    for(let q=i===1?0:1;q<=k;q++){const u=q/k;dots.push(`<i style="left:${cr(p0[0],p1[0],p2[0],p3[0],u).toFixed(2)}%;top:${cr(p0[1],p1[1],p2[1],p3[1],u).toFixed(1)}px"></i>`)}}
   const rd=dots.join("");
   let r=j*7919+13;const rnd=()=>(r=(r*1103515245+12345)&2147483647)/2147483647;
   const deco=pts.map(([x,y],i)=>{let o="";for(let q=0;q<2;q++){const left=(x>50)===(q===0),px=left?3+rnd()*18:79+rnd()*17,py=y+(rnd()-.5)*70,k=Math.floor(rnd()*4);o+=`<span class="pmdec" style="left:${px}%;top:${py}px;transform:translate(-50%,-50%)">${t.d[k](i+q)}</span>`}return o}).join("");
