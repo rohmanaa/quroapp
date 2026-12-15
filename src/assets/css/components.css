@@ -152,3 +152,10 @@ html.lite body::before{display:none}
 .pmlk{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:30px;height:30px;display:grid;place-items:center;background:#F4F1EA;border:3px solid #0F6A38;border-radius:50% 50% 40% 40%}
 .pm img{max-width:none;-webkit-user-drag:none;user-select:none}
 @media (prefers-reduced-motion:reduce){.pw .pmn.cur{animation:none}}
+
+/* jalan peta Iqro (CSS murni, tanpa SVG): ubah --rw (lebar) dan --rb (tebal bingkai) di .pm */
+.pmr{position:absolute;inset:0;z-index:1;pointer-events:none;--rb:5px}
+.pmr>div{position:absolute;inset:0}
+.pmr i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.pmro i{width:calc(var(--rw) + var(--rb)*2);height:calc(var(--rw) + var(--rb)*2);background:var(--pe)}
+.pmrf i{width:var(--rw);height:var(--rw);background:var(--pf)}

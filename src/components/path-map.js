@@ -50,8 +50,11 @@ function pathMap(j){
   const N=items.length,H=TOP+N*RH+BOT;
   /* level p (1..n): y makin kecil ke atas */
   const pts=Array.from({length:N},(_,i)=>[50+Math.sin(i*.95)*27,TOP+(N-1-i)*RH+RH/2]);
-  let dp="M"+pts[0][0]+" "+pts[0][1];
-  for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i];dp+=" C"+a[0]+" "+(a[1]-RH*.55)+" "+b[0]+" "+(b[1]+RH*.55)+" "+b[0]+" "+b[1]}
+  /* jalan = CSS murni: titik-titik bulat rapat sepanjang kurva (lapis luar = bingkai, lapis dalam = isi). Atur di CSS: --rw lebar, --rb tebal bingkai, --pe/--pf warna */
+  const dots=[];
+  for(let i=1;i<N;i++){const a=pts[i-1],b=pts[i],c1=a[1]-RH*.55,c2=b[1]+RH*.55,len=Math.hypot((b[0]-a[0])*3.6,b[1]-a[1])*1.1,k=Math.max(4,Math.ceil(len/14));
+    for(let q=i===1?0:1;q<=k;q++){const u=q/k,m=1-u,x=m*m*m*a[0]+3*m*m*u*a[0]+3*m*u*u*b[0]+u*u*u*b[0],y=m*m*m*a[1]+3*m*m*u*c1+3*m*u*u*c2+u*u*u*b[1];dots.push(`<i style="left:${x.toFixed(2)}%;top:${y.toFixed(1)}px"></i>`)}}
+  const rd=dots.join("");
   let r=j*7919+13;const rnd=()=>(r=(r*1103515245+12345)&2147483647)/2147483647;
   const deco=pts.map(([x,y],i)=>{let o="";for(let q=0;q<2;q++){const left=(x>50)===(q===0),px=left?3+rnd()*18:79+rnd()*17,py=y+(rnd()-.5)*70,k=Math.floor(rnd()*4);o+=`<span class="pmdec" style="left:${px}%;top:${py}px;transform:translate(-50%,-50%)">${t.d[k](i+q)}</span>`}return o}).join("");
   /* dunia 1: pohon besar di tepi (tiap 6 simpul) + papan buku di dekat level 1 */
@@ -61,5 +64,5 @@ function pathMap(j){
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
     const stars=`<span class="pmst" aria-hidden="true">${[1,2,3].map(n=>_im(n<=s?"star-on":"star-off",14)).join("")}</span>`;
     return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${x}%;top:${y}px" aria-label="Halaman ${p}${s?", "+s+" bintang":""}">${op?`<b class="pmnum">${p}</b>`:`<b class="pmnum">${p}</b><span class="pmlk">${_im("lock",16)}</span>`}${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?x-32:x+17}%;top:${y-36}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
-    return `<div class="pm pw" style="--h:${h};height:${H}px;--grass:url(${IMG}textures/grass-seamless.webp);background:linear-gradient(180deg,${t.a},${t.b})"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${dp}" fill="none" stroke="${t.pe}" stroke-width="${t.img?48:32}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${dp}" fill="none" stroke="${t.pf}" stroke-width="${t.img?38:22}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>${deco}${xtra}${nodes}</div>`;
+    return `<div class="pm pw" style="--h:${h};--pe:${t.pe};--pf:${t.pf};--rw:${t.img?38:22}px;height:${H}px;--grass:url(${IMG}textures/grass-seamless.webp);background:linear-gradient(180deg,${t.a},${t.b})"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${xtra}${nodes}</div>`;
 }
