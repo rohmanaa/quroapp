@@ -50,7 +50,7 @@ html.lite body::before{display:none}
 .fpsb{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:99;max-width:28rem;margin:0 auto;padding:10px 16px;border-radius:20px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;text-align:center}
 
 /* Peta belajar + wizard */
-.pm{position:relative;margin:6px 0 24px}.pm svg{position:absolute;inset:0;width:100%;height:100%}
+.pm{position:relative;margin:6px 0 24px}.pm svg{position:absolute;inset:0;width:100%;height:100%}.pm>svg:first-child{z-index:1}
 .pmn{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;z-index:2;background:hsl(var(--h) 62% 52%);box-shadow:0 7px 0 hsl(var(--h) 62% 34%);transition:transform .1s,box-shadow .1s}
 .pmn:active{transform:translateY(5px);box-shadow:0 2px 0 hsl(var(--h) 62% 34%)}
 .pmn.op{background:hsl(var(--h) 62% 62%);box-shadow:0 7px 0 hsl(var(--h) 62% 40%)}
@@ -119,3 +119,22 @@ html.lite body::before{display:none}
 .hm-sk{display:flex;align-items:center;gap:.5rem;padding:.9rem .75rem!important}
 .hm-fl{width:2.9rem;height:2.9rem;object-fit:contain;flex:none}
 .hm-skn{display:block;font-size:1.45rem;line-height:1.15;font-weight:900;white-space:nowrap}
+
+/* Iqro: header dunia, petunjuk level, kartu kuis */
+.iq-hd{border-radius:28px;padding:1rem 1rem .9rem;min-height:15rem}
+.iq-hd>*{position:relative;z-index:1}
+.iq-hd>.iq-sky{position:absolute;z-index:0;left:22%;top:1.6rem;width:62%;height:auto;pointer-events:none}
+.iq-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.iq-tag{display:inline-block;background:#FFC933;color:#6B3F00;font-weight:900;font-size:.95rem;line-height:1;padding:.4rem 1.2rem .4rem .8rem;clip-path:polygon(0 0,100% 0,91% 50%,100% 100%,0 100%);border-radius:.4rem 0 0 .4rem}
+.iq-mat{display:inline-flex;align-items:center;gap:.45rem;border:2px solid #fff;color:#fff;background:rgba(255,255,255,.08);border-radius:99px;padding:.45rem 1rem;font-weight:900;font-size:.95rem}
+.iq-t{font-size:2.5rem;line-height:1.05;font-weight:900;margin-top:.6rem}
+.iq-p{font-size:.85rem;font-weight:800;margin-top:.15rem;opacity:.95}
+.iq-mas{position:absolute!important;right:.6rem;top:3.6rem;width:6.4rem;height:auto;pointer-events:none}
+.iq-jl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;align-items:end;margin-top:.9rem;padding:0 .1rem}
+.iq-seg{display:block;margin-top:.45rem;width:100%;height:.45rem;border-radius:99px;background:rgba(255,255,255,.32);overflow:hidden}.iq-seg>span{display:block;height:100%;min-width:.45rem;border-radius:99px;background:#fff}
+.iq-hint{position:relative;display:flex;align-items:center;gap:.7rem;margin-top:.9rem;padding:.8rem 4.4rem .8rem .8rem;min-height:4.2rem;border-radius:1.1rem;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--card) 55%,#F6EDB8),color-mix(in srgb,var(--card) 60%,#D5F0C0))}
+.iq-hs{width:2.6rem;height:2.6rem;flex:none}
+.iq-hint p{font-size:.85rem;font-weight:700;line-height:1.3;color:var(--ink)}.iq-hint p b{color:#E59A00}
+.iq-hills{position:absolute;right:0;bottom:0;width:6rem;height:100%;pointer-events:none}
+.iq-trophy{width:3.4rem;height:3.4rem;border-radius:50%;background:#FFF1CC;color:#F5A623;display:grid;place-items:center;flex:none}
+.tbn{border-radius:1.2rem;padding:.3rem 0;transition:background .15s}.tbn-on{background:var(--soft)}
