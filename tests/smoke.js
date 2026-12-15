@@ -120,20 +120,20 @@ async function boot(base,store={},opt={}){
   {const rx=await boot(base),dq=s=>rx.w.document.querySelector(s);
    rx.w.eval("go('community')");
    const dqa=s=>[...rx.w.document.querySelectorAll(s)];const E=rx.w;
-   ok("reaksi: kabar teman TIDAK memakai reaksi stiker Quro (dipisah)",!dq('#app [data-act="rx"][data-k="p:1"]'));
+   ok("reaksi: kabar teman memakai satu sistem reaksi (aksi emo/emopick, bukan tombol rx terpisah)",!dq('#app [data-act="rx"][data-k="p:1"]'));
    ok("reaksi emoji: ada tombol suka dan tombol pilih emoji",!!dq('#app [data-act="emo"][data-id="1"]')&&!!dq('#app [data-act="emopick"][data-id="1"]'));
    dq('#app [data-act="emo"][data-id="1"]').click(); await sleep(40);
-   ok("reaksi emoji: ketuk satu kali memberi ❤️",E.eval('emo["1"]')==="\u2764\uFE0F");
+   ok("reaksi kabar: ketuk satu kali memberi stiker suka",E.eval('RX["p:1"]')==="benar");
    dq('#app [data-act="emo"][data-id="1"]').click(); await sleep(40);
-   ok("reaksi emoji: ketuk lagi membatalkan",!E.eval('emo["1"]'));
+   ok("reaksi kabar: ketuk lagi membatalkan",!E.eval('RX["p:1"]')&&!JSON.parse(E.localStorage.getItem("iqro_react")||"{}")["p:1"]);
    dq('#app [data-act="emopick"][data-id="1"]').click(); await sleep(40);
-   ok("reaksi emoji: pemilih terbuka (6 emoji + tombol utama)",dqa('#app [data-act="emo"][data-id="1"][data-e]').length===7);
-   dqa('#app [data-act="emo"][data-id="1"][data-e]')[2].click(); await sleep(40);
-   ok("reaksi emoji: pilih 👍 dari pemilih",E.eval('emo["1"]')==="\uD83D\uDC4D");
+   ok("reaksi kabar: pemilih memuat stiker yang dimiliki + tombol utama",dqa('#app [data-act="emo"][data-id="1"][data-e]').length===E.eval("SH.own.length")+1);
+   const pb3=dqa('#app [data-act="emo"][data-id="1"][data-e]')[2],own3=pb3.dataset.e;pb3.click(); await sleep(40);
+   ok("reaksi kabar: pilih stiker dari pemilih (tersimpan)",!!own3&&E.eval('RX["p:1"]')===own3&&E.eval("SH.own").includes(own3)&&JSON.parse(E.localStorage.getItem("iqro_react"))["p:1"]===own3);
    rx.w.eval("rxOpen('p:1')"); /* pemilih reaksi stiker Quro dibuka langsung (tidak lagi dari kartu kabar) */
    ok("reaksi: pilihan hanya reaksi yang dimiliki",!rx.w.document.getElementById("m").classList.contains("hidden")&&rx.w.document.querySelectorAll('#m [data-act="rxset"]').length===4);
    dq('#m [data-act="rxset"]').click();
-   ok("reaksi: terpilih dan tersimpan; TIDAK tampil di kabar teman (dipisah dari emoji)",rx.w.eval("RX['p:1']")==="berhasil"&&JSON.parse(rx.w.localStorage.getItem("iqro_react"))["p:1"]==="berhasil"&&!/assets\/reaksi\/berhasil\.webp/.test(rx.w.document.getElementById("app").innerHTML));
+   ok("reaksi: terpilih, tersimpan, dan tampil di kabar teman (satu sistem)",rx.w.eval("RX['p:1']")==="berhasil"&&JSON.parse(rx.w.localStorage.getItem("iqro_react"))["p:1"]==="berhasil"&&/assets\/reaksi\/berhasil\.webp/.test(rx.w.document.getElementById("app").innerHTML));
    ok("reaksi: tidak bisa memakai reaksi yang belum dimiliki",rx.w.eval("rxSet('p:2','tidur')")===false&&rx.w.eval("RX['p:2']")===undefined);
    rx.w.eval("go('leaderboard')");
    ok("reaksi: leaderboard punya tombol reaksi untuk orang lain, bukan untuk diri sendiri",rx.w.document.querySelectorAll('#app [data-act="rx"]').length>=3&&rx.w.document.querySelectorAll('#app [data-act="rx"]').length<rx.w.eval("lb(0).length"));
