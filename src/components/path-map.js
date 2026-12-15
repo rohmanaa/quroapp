@@ -56,14 +56,9 @@ function pathMapImg(j){
   const cum=[0];for(let i=1;i<road.length;i++){const dx=road[i][0]-road[i-1][0],dy=(road[i][1]-road[i-1][1])*AR;cum.push(cum[i-1]+Math.hypot(dx,dy))}
   const total=cum[cum.length-1];
   const at=f=>{const d=f*total;let i=1;while(i<cum.length-1&&cum[i]<d)i++;const span=(cum[i]-cum[i-1])||1,u=(d-cum[i-1])/span;return [road[i-1][0]+(road[i][0]-road[i-1][0])*u,road[i-1][1]+(road[i][1]-road[i-1][1])*u]};
-  const N=items.length,F0=.035,F1=.965,RW=390,RHH=RW*AR,BW=48,BH=BW*220/260*.9;
-  /* posisi dasar: bergantian kiri-kanan jalan, lalu geser tipis supaya gelembung tidak saling menimpa (lebar acuan 390px) */
-  const pos=items.map((_,i)=>{const [px,py]=at(F0+(F1-F0)*i/(N-1));return [Math.min(RW*.88,Math.max(RW*.12,(px+(i%2?18:-18))*RW/100)),py*RHH/100]});
-  for(let it=0;it<80;it++){let mv=0;
-    for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){const dx=pos[b][0]-pos[a][0],dy=pos[b][1]-pos[a][1],ox=BW*.95-Math.abs(dx),oy=BH-Math.abs(dy);
-      if(ox>0&&oy>0){mv=1;if(ox<oy){const g=dx>=0?1:-1;pos[a][0]-=g*ox/2;pos[b][0]+=g*ox/2}else{const g=dy>=0?1:-1;pos[a][1]-=g*oy/2;pos[b][1]+=g*oy/2}}}
-    pos.forEach(q=>{q[0]=Math.min(RW-BW/2,Math.max(BW/2,q[0]))});if(!mv)break}
-  const nodes=items.map((it,i)=>{const x=pos[i][0]/RW*100,y=pos[i][1]/RHH*100,X=x.toFixed(2)+"%",Y=y.toFixed(2)+"%";
+  const N=items.length,F0=.03,F1=.97;
+  /* node persis di garis tengah jalan (tanpa digeser); ukuran node relatif lebar peta (lihat .pmsp di CSS) */
+  const nodes=items.map((it,i)=>{const [x,y]=at(F0+(F1-F0)*i/(N-1)),X=x.toFixed(2)+"%",Y=y.toFixed(2)+"%";
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${X};top:${Y}" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):fe("wrapped-gift","w-9 h-9")}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
     /* sprite gelembung: hijau (selesai), abu (terbuka), abu+gembok (terkunci). Bintang: kuning menimpa abu (terbuka), abu menimpa kuning (selesai <3 bintang) */
