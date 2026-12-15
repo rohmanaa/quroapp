@@ -3,7 +3,7 @@ V.profile=()=>`
 <div class="grid grid-cols-3 gap-2 mt-4">${[["128","Pengikut","friends",0],["54","Mengikuti","friends",1],[coins,"Koin","daily",0]].map(([v,l,g,t])=>`<button data-go="${g}" data-t="${t}" class="rounded-2xl bg-white/20 py-2"><b class="block text-xl font-black">${v}</b><small class="text-xs font-bold">${l}</small></button>`).join("")}</div>
 </section>
 ${aiCard()}
-${[["Belajar",[["art:ic-grafik","Progress belajar","progress","Perkembangan Iqro, latihan, dan prestasi"],["art:ic-bintang","Lencana","badges","Pencapaian belajarmu"],["art:ic-target","Target belajar","target","Target harian dan mingguan"]]],
+${[["Belajar",[["chart","Progress belajar","progress","Perkembangan Iqro, latihan, dan prestasi"],["star","Lencana","badges","Pencapaian belajarmu"],["target","Target belajar","target","Target harian dan mingguan"]]],
 ["Pengaturan",[["sl","Pengaturan baca","@st","Pita warna, Latin, dan ukuran huruf"],["zap","Animasi","@an","Transisi halaman dan maskot bergoyang"],["hp","Pengaturan audio","audio","Suara contoh dan kecepatan"],["moon","Tampilan","theme","Mode terang, gelap, atau sistem"],["bell","Notifikasi","notifications","Kabar, pengingat, dan hadiah"]]],
 ["@store",[]],
 ["Akun",[["bm","Cadangkan & pulihkan","backup","Simpan progres ke file atau pulihkan"],["info","Tentang & kredit","about","Sumber materi dan pustaka"],["lock","Privasi","privacy","Privasi profil dan aktivitas"]]]
