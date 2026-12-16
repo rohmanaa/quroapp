@@ -192,3 +192,10 @@ html.lite body::before{display:none}
 .avck{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--brand,#3DB54A);color:#fff;display:grid;place-items:center}
 .avfit{position:relative}
 .avfit>.avt{position:absolute;width:90%;left:5%;top:9%}
+.avo{gap:2px}.avo img{max-width:44%}
+.avtabs,.avo,.avtabs+*,[class*="overflow-x-auto"]{scrollbar-width:none}
+.avtabs::-webkit-scrollbar,.overflow-x-auto::-webkit-scrollbar{display:none}
+.avfit>.avt{width:80%;left:10%;top:15%}
+.avo{display:flex;align-items:center;justify-content:center;gap:3px}
+.avo img{max-width:42%;max-height:70%}
+.avo img:only-child{max-width:88%;max-height:80%}
