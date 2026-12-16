@@ -5,7 +5,7 @@ const pmQ=(j,p)=>(iqQZ["p"+j+"-"+p]||{}).s||0;
 const pmCur=j=>{const n=JL[j].n;for(let p=1;p<=n;p++)if(pgOpen(j,p)&&!qOk("p"+j+"-"+p))return p;return n};
 const PM_IMG="src/assets/img/iqro-map/";
 /* tema tiap jilid: a/b = tanah atas/bawah, pe = tepi jalan, pf = isi jalan */
-const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#FBE6B0",b:"#F1C375",pe:"#C8964A",pf:"#FFF3D6"},
+const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",b:"#3CA5E8",pe:"#12414A",pf:"#FCEFCB",nb:"#5BC8FB",nbd:"#0F3F4A",nn:"#0B3A4A",nr:"#E6F6FF",bb:"#1E88D8",sh:"rgba(0,70,140,.12)"},
  3:{a:"#BDEFF5",b:"#79C7E6",pe:"#D9B56A",pf:"#FFF0C9"},4:{a:"#CFE8FF",b:"#9CCBF3",pe:"#8DBBE0",pf:"#FFFFFF"},
  5:{a:"#A9DB8F",b:"#4E9E68",pe:"#8F7448",pf:"#EBD8A8"},6:{a:"#EEF3F9",b:"#B5C4D8",pe:"#93A3BA",pf:"#FFFFFF"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
@@ -25,9 +25,21 @@ function pathMap(j){
   let r=j*7919+13;const rnd=()=>(r=(r*1103515245+12345)&2147483647)/2147483647;
   const dc=(x,y,h)=>`<span class="pmdec" style="left:${x}%;top:${y}px">${h}</span>`;
   const small=[()=>pmImg("tuft-a",30),()=>pmImg("tuft-b",30),()=>pmImg("flower",24),()=>pmImg("rock-small",30),()=>pmImg("bush-b",70),()=>pmImg("rocks",72),()=>pmImg("bush-a",84),()=>pmImg("bush-flower",84)];
-  let deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
+  const oc=j===2;
+  /* pulau pasir kecil dengan hiasan di atasnya (dunia laut) */
+  const isl=(sw,fn,fw)=>`<span style="position:relative;display:block;width:${sw}px">${pmImg("jilid2/pasir",sw)}<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-64%)">${pmImg("jilid2/"+fn,fw)}</span></span>`;
+  let deco;
+  if(oc){
+    const qx2=pts[N-1][0]>50?12:91,small=[()=>pmImg("jilid2/ombak-a",56),()=>pmImg("jilid2/ombak-b",52),()=>pmImg("jilid2/ombak-c",52),()=>pmImg("jilid2/karang",72),()=>isl(78,"bintang-laut",28),()=>isl(78,"kerang",28),()=>isl(90,"semak-terang",58),()=>pmImg("jilid2/perahu",68)];
+    deco=dc(qx2,70,pmImg("jilid2/mercusuar",86))+dc(30,34,pmImg("jilid2/awan",70))+dc(74,20,pmImg("jilid2/awan",56))
+      +dc(11,H-BOT+36,isl(124,"palem",92))+dc(36,H-40,pmImg("jilid2/perahu",78))+dc(82,H-78,pmImg("jilid2/papan",84))+dc(90,H-BOT+30,pmImg("jilid2/karang",74));
+    pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?6:94,y,isl(120,"palem",86));
+      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
+  }else{
+  deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
   pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?3:97,y,pmImg("tree",100));
     const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
+  }
   const nodes=pts.map(([x,y],i)=>{const it=items[i],X=x.toFixed(2)+"%",Y=y.toFixed(1)+"px";
     if(it.m){const st=chState(j,it.m);return `<button data-act="pmchest" data-m="${it.m}" class="pmc ${st}" style="left:${X};top:${Y}" aria-label="Peti hadiah setelah level ${it.m}">${st==="op"?ic("check","w-7 h-7"):`<img src="src/assets/img/ui/gift.webp" alt="" class="w-10 h-10 object-contain" draggable="false">`}${st==="rd"?'<span class="pmb">BUKA</span>':""}</button>`}
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
@@ -36,7 +48,7 @@ function pathMap(j){
   /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
   const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
   const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:76px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
-  return `<div class="pm pw pmv" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
+  return `<div class="pm pw pmv" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
 }
 /* gulir ke level saat ini (dipanggil router, pemilih jilid, dan tombol melayang "Lanjut"); sm=true => halus */
 function pmScroll(sm){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:sm?"smooth":"auto"});setTimeout(pmGoUpd,sm?500:80)}
