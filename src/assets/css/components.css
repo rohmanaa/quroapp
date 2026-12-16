@@ -50,30 +50,11 @@ html.lite body::before{display:none}
 .fpsb{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:99;max-width:28rem;margin:0 auto;padding:10px 16px;border-radius:20px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;text-align:center}
 
 /* Peta belajar + wizard */
-.pm{position:relative;margin:6px 0 24px}.pm svg{position:absolute;inset:0;width:100%;height:100%}.pm>svg:first-child{z-index:1}
-.pmn{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;z-index:2;background:hsl(var(--h) 62% 52%);box-shadow:0 7px 0 hsl(var(--h) 62% 34%);transition:transform .1s,box-shadow .1s}
-.pmn:active{transform:translateY(5px);box-shadow:0 2px 0 hsl(var(--h) 62% 34%)}
-.pmn.op{background:hsl(var(--h) 62% 62%);box-shadow:0 7px 0 hsl(var(--h) 62% 40%)}
-.pmn.dn{background:#FFB72B;box-shadow:0 7px 0 #D98A00}
-.pmn.lk{background:var(--line);color:var(--mute);box-shadow:0 7px 0 rgba(0,0,0,.14)}
-.pmn.cur{animation:pmp 1.6s infinite}@keyframes pmp{50%{box-shadow:0 7px 0 hsl(var(--h) 62% 34%),0 0 0 12px hsl(var(--h) 62% 52%/.22)}}
-.pms{position:absolute;top:-8px;right:-12px;background:#fff;color:#E59A00;font-size:11px;padding:1px 6px;border-radius:99px;border:2px solid #FFD54A}
-.pmb{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--brand);border:2px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12px;font-weight:900;white-space:nowrap;animation:bob 1.4s infinite ease-in-out}
-.pmm{position:absolute;z-index:1;pointer-events:none}.pmd{position:absolute;z-index:0;font-size:26px;margin:-14px 0 0 -14px;opacity:.85}
 .pm-fb{position:sticky;bottom:12px;margin-top:16px;border-radius:24px;padding:14px;border:2px solid;animation:trUp .25s}
 .pm-fb.ok{background:var(--soft);border-color:var(--brand);color:var(--brand)}.pm-fb.no{background:#FFE5E5;border-color:#FF6B6B;color:#D94F4F}
 
-.pw{border-radius:32px;overflow:hidden;margin:6px 0 24px}.pmdec{position:absolute;z-index:0;pointer-events:none}.pmriv{position:absolute;left:0;right:0;bottom:0;width:100%;height:96px;z-index:1;pointer-events:none}
-.pw .pmn.lk{background:#DCE4D5;color:#8A9A86;box-shadow:0 7px 0 #AEBBA8}
 
 /* peti hadiah di peta Iqro: lk terkunci, rd siap dibuka (bergoyang), op sudah dibuka */
-.pmc{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:18px;display:grid;place-items:center;z-index:2;background:#FFE08A;border:3px solid #F2B300;box-shadow:0 6px 0 #D98A00;color:#B77900}
-.pmc:active{transform:translateY(4px);box-shadow:0 2px 0 #D98A00}
-.pmc.lk{background:#DCE4D5;border-color:#B7C3B1;box-shadow:0 6px 0 #AEBBA8;filter:grayscale(1);opacity:.9}
-.pmc.op{background:#EFE9D2;border-color:#CFC7A6;box-shadow:0 6px 0 #BDB58F;color:#8F8760;opacity:.75}
-.pmc.rd{animation:pmw 1.3s infinite}
-@keyframes pmw{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}}
-@media (prefers-reduced-motion:reduce){.pmc.rd{animation:none}}
 
 
 /* Beranda (home.js): tata letak mengikuti referensi desain */
@@ -140,39 +121,9 @@ html.lite body::before{display:none}
 .tbn{border-radius:1.2rem;padding:.3rem 0;transition:background .15s}.tbn-on{background:var(--soft)}
 
 /* peta Iqro bergaya aset (src/assets/img/iqro-map): simpul kubah + bar bintang, jalur krem berbingkai hijau */
-.pw .pmn{width:78px;height:68px;margin:-34px 0 0 -39px;display:block;padding:0;border-radius:40px 40px 26px 26px;border:3.5px solid #0F6A38;background:#D3D0CA;color:#0D4A2A;box-shadow:inset 0 0 0 3px #F4F1EA,0 5px 0 rgba(10,80,40,.28)}
-.pw .pmn:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px #F4F1EA,0 1px 0 rgba(10,80,40,.28)}
-.pw .pmn.op,.pw .pmn.cur,.pw .pmn.dn{background:#BDE56B;box-shadow:inset 0 0 0 3px #F2F8D8,0 5px 0 rgba(10,80,40,.28)}
-.pw .pmn.lk{background:#D3D0CA;color:#0D4A2A;box-shadow:inset 0 0 0 3px #F4F1EA,0 5px 0 rgba(10,80,40,.28)}
-.pw .pmn.cur{animation:pmr 1.6s infinite}@keyframes pmr{50%{box-shadow:inset 0 0 0 3px #F2F8D8,0 5px 0 rgba(10,80,40,.28),0 0 0 11px rgba(255,255,255,.35)}}
-.pmnum{position:absolute;left:0;right:0;top:7px;text-align:center;font-size:26px;font-weight:900;line-height:1}
-.pmst{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);display:flex;gap:1px;padding:3px 6px;background:#F3F0EA;border:3px solid #0F6A38;border-radius:14px}
-.pmn.dn .pmst{background:#FFE9A8}
-.pmst img{display:block}
-.pmlk{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:30px;height:30px;display:grid;place-items:center;background:#F4F1EA;border:3px solid #0F6A38;border-radius:50% 50% 40% 40%}
-.pm img{max-width:none;-webkit-user-drag:none;user-select:none}
-@media (prefers-reduced-motion:reduce){.pw .pmn.cur{animation:none}}
 
-/* jalan peta Iqro (CSS murni, tanpa SVG): ubah --rw (lebar) dan --rb (tebal bingkai) di .pm */
-.pmr{position:absolute;inset:0;z-index:1;pointer-events:none;--rb:5px}
-.pmr>div{position:absolute;inset:0}
-.pmr i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
-.pmro i{width:calc(var(--rw) + var(--rb)*2);height:calc(var(--rw) + var(--rb)*2);background:var(--pe)}
-.pmrf i{width:var(--rw);height:var(--rw);background:var(--pf)}
 
 /* node peta gambar: tapak batu persis di jalan; ukuran (--nw, % lebar peta) dihitung di path-map.js */
-.pmj1{container-type:inline-size}
-.pw .pmn.pmsp{width:calc(var(--nw,7.6)*1%);height:auto;aspect-ratio:200/196;margin:calc(var(--nw,7.6)*-.49%) 0 0 calc(var(--nw,7.6)*-.5%);padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:block;overflow:visible}
-.pw .pmn.pmsp:active{transform:translateY(2px)}
-.pw .pmn.pmsp.cur{animation:pmbob 1.6s ease-in-out infinite}
-@keyframes pmbob{50%{transform:translateY(-3px)}}
-.pmsp .pmbub{position:absolute;left:0;bottom:0;width:100%;height:auto;pointer-events:none}
-.pw .pmsp .pmnum{top:24%;font-size:10px;font-size:calc(var(--nw,7.6)*.52cqw);color:#2F3640;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.pw .pmsp.cur .pmnum{color:#fff;text-shadow:0 1px 1px rgba(0,60,120,.7)}
-.pmj1 .pmc{width:calc(var(--nw,7.6)*1.1%);height:auto;aspect-ratio:1;margin:calc(var(--nw,7.6)*-.55%) 0 0 calc(var(--nw,7.6)*-.55%);border-radius:30%;border-width:2px;box-shadow:0 3px 0 #D98A00}
-.pmj1 .pmc svg,.pmj1 .pmc img{width:62%;height:62%}
-.pmj1 .pmb{font-size:9px;padding:1px 6px;top:-14px}
-@media (prefers-reduced-motion:reduce){.pw .pmn.pmsp.cur{animation:none}}
 /* Avatar: lapisan sprite + layar ganti avatar */
 .avt{position:relative;display:block;aspect-ratio:1263/1246}
 .avt img{position:absolute;max-width:none;height:auto;pointer-events:none;-webkit-user-drag:none}
@@ -202,3 +153,33 @@ html.lite body::before{display:none}
 .avbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .avsw{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6e5d0}
 .avsw.on{box-shadow:0 0 0 3px var(--brand,#3DB54A)}
+/* ===== Peta Iqro: jalan CSS murni, tapak level, peti hadiah, dekor dari sheet ===== */
+.pm{position:relative;margin:6px 0 24px}.pm img{max-width:none;-webkit-user-drag:none;user-select:none}
+.pw{border-radius:32px;overflow:hidden}
+.pmv{background:radial-gradient(ellipse 60% 22% at 18% 30%,rgba(0,100,0,.10),transparent 72%) 0 0/100% 720px repeat-y,radial-gradient(ellipse 58% 20% at 84% 60%,rgba(0,100,0,.09),transparent 72%) 0 260px/100% 620px repeat-y,linear-gradient(180deg,var(--ga),var(--gb))}
+.pmr{position:absolute;inset:0;z-index:1;pointer-events:none;--rw:34px;--rb:5px}
+.pmr>div{position:absolute;inset:0}
+.pmr i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+.pmro i{width:calc(var(--rw) + var(--rb)*2);height:calc(var(--rw) + var(--rb)*2);background:var(--pe)}
+.pmrf i{width:var(--rw);height:var(--rw);background:var(--pf)}
+.pmdec{position:absolute;z-index:0;pointer-events:none;transform:translate(-50%,-50%)}
+.pmn{position:absolute;z-index:3;width:80px;height:70px;margin:-35px 0 0 -40px;padding:0;display:block;font-family:inherit;cursor:pointer;border:3.5px solid #0F6B3B;border-radius:38px 38px 26px 26px;background:#BDE56B;box-shadow:inset 0 0 0 3px #F2F8D8,0 5px 0 rgba(10,80,40,.28);transition:transform .12s}
+.pmn:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px #F2F8D8,0 1px 0 rgba(10,80,40,.28)}
+.pmn.lk{background:#D3D0CA;box-shadow:inset 0 0 0 3px #F4F1EA,0 5px 0 rgba(10,80,40,.28)}
+.pmn.cur{z-index:6;transform:scale(1.14);animation:pmglow 1.6s ease-in-out infinite}.pmn.cur:active{transform:scale(1.14) translateY(4px)}
+@keyframes pmglow{50%{box-shadow:inset 0 0 0 3px #F2F8D8,0 5px 0 rgba(10,80,40,.28),0 0 0 12px rgba(255,255,255,.38)}}
+.pmnum{position:absolute;left:0;right:0;top:9px;text-align:center;font-size:27px;font-weight:900;line-height:1;color:#0D4A2A}
+.pmst{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);display:flex;gap:1px;padding:3px 7px;background:#F3F0EA;border:3px solid #0F6B3B;border-radius:99px}
+.pmn.dn .pmst{background:#FFE9A8}.pmst img{display:block;width:15px;height:15px}
+.pmlk{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:30px;height:30px;display:grid;place-items:center;background:#F7F4EE;border:3px solid #0F6B3B;border-radius:50%}.pmlk img{width:17px;height:auto}
+.pmb{position:absolute;left:50%;top:-40px;transform:translateX(-50%);background:#fff;color:#1F9D4C;border:3px solid #1F9D4C;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:900;letter-spacing:.5px;white-space:nowrap;box-shadow:0 3px 0 rgba(10,80,40,.2)}
+.pmb::after{content:"";position:absolute;left:50%;bottom:-8px;width:10px;height:10px;background:#fff;border-right:3px solid #1F9D4C;border-bottom:3px solid #1F9D4C;transform:translateX(-50%) rotate(45deg)}
+.pmm{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-50%)}
+.pmc{position:absolute;z-index:3;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:20px;display:grid;place-items:center;padding:0;cursor:pointer;background:#FFE9A8;border:3.5px solid #D98A00;box-shadow:0 5px 0 #D98A00}
+.pmc:active{transform:translateY(4px);box-shadow:0 1px 0 #D98A00}
+.pmc.lk{background:#E8E4DA;border-color:#B7C3B1;box-shadow:0 5px 0 #AEBBA8;filter:grayscale(1);opacity:.9}
+.pmc.op{background:#EFE9D2;border-color:#CFC7A6;box-shadow:0 5px 0 #BDB58F;color:#8F8760;opacity:.8}
+.pmc.rd{animation:pmw 1.3s infinite}
+.pmc .pmb{top:-34px;font-size:10px;padding:1px 8px}
+@keyframes pmw{0%,60%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.pmc.rd,.pmn.cur{animation:none}}

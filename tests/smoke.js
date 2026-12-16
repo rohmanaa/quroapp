@@ -273,7 +273,7 @@ async function boot(base,store={},opt={}){
  e('jl=1;pn=7;go("reader")');ok("lompat paksa ke Hal 7: dikembalikan ke halaman terbuka",e("pn")===1);
  e('jl=3;pn=2;go("reader")');await sleep(700);ok("lompat ke Iqro 3 langsung dibuka",e("jl")===3);
  e('iqDN={"1-1":1};iqQZ={};go("bookdetail");jl=1;go("bookdetail")');
- ok("peta jilid: Hal 2+ terkunci, Hal 1 level MULAI",/data-p="2"[^>]*class="pmn pmsp lk"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="1"[^>]*class="pmn pmsp cur"/.test(L1.w.document.getElementById("app").innerHTML));
+ ok("peta jilid: Hal 2+ terkunci, Hal 1 level MULAI",/data-p="2"[^>]*class="pmn lk"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="1"[^>]*class="pmn cur"/.test(L1.w.document.getElementById("app").innerHTML));
  L1.w.document.querySelector('[data-act="pmnode"][data-p="3"]').click();await sleep(60);
  ok("ketuk halaman terkunci di detail: dialog dengan tombol 'Mulai kuis'",/masih terkunci/.test(L1.w.document.getElementById("m").innerHTML)&&/Mulai kuis Hal 1/.test(L1.w.document.getElementById("m").innerHTML));
  L1.w.document.querySelector('#m [data-act="mclose"].btn')&&L1.w.document.querySelector('#m [data-act="mclose"].btn').click();
@@ -289,7 +289,7 @@ async function boot(base,store={},opt={}){
   L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30)}
  ok("semua benar: +1 koin per langkah",e("coins")>=wn&&got===wn);
  ok("selesai: bintang 4 tersimpan & Hal 2 terbuka",e("iqQZ['p1-1'].s")===4&&e("pgOpen(1,2)")===true&&e("S")==="quizres");
- e('go("bookdetail")');ok("peta: Hal 1 selesai (emas), Hal 2 jadi MULAI",/data-p="1"[^>]*class="pmn pmsp dn"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="2"[^>]*class="pmn pmsp cur"/.test(L1.w.document.getElementById("app").innerHTML));
+ e('go("bookdetail")');ok("peta: Hal 1 selesai (emas), Hal 2 jadi MULAI",/data-p="1"[^>]*class="pmn dn"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="2"[^>]*class="pmn cur"/.test(L1.w.document.getElementById("app").innerHTML));
  e('go("books")');const BK_=L1.w.document.getElementById("app").innerHTML;
  ok("tab Iqro = peta dunia (bukan daftar kartu jilid)",/class="pm pw/.test(BK_)&&/Dunia 1/.test(BK_)&&!/Pilih jilid/.test(BK_)&&!/30 huruf hijaiyah/.test(BK_));
  L1.w.document.querySelector('[data-act="wd"][data-w="2"]').click();await sleep(60);
