@@ -12,7 +12,7 @@ const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable=
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];
   for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
-  const N=items.length,RH=120,TOP=96,BOT=150,H=TOP+N*RH+BOT;
+  const N=items.length,RH=120,TOP=150,BOT=150,H=TOP+N*RH+BOT;
   /* titik tengah tiap simpul: bergantian kiri-kanan (24-76% lebar), y makin kecil ke atas */
   const pts=items.map((_,i)=>[Math.min(76,Math.max(24,50+26*Math.sin(i*.86+.4))),TOP+(N-1-i)*RH+RH/2]);
   /* jalan: spline Catmull-Rom, dirapatkan jadi titik bulat (lapis luar = tepi, lapis dalam = isi) */
@@ -33,7 +33,14 @@ function pathMap(j){
     const p=it.p,op=pgOpen(j,p),s=pmQ(j,p),dn=qOk("p"+j+"-"+p),c=p===cur&&op&&!dn,k=!op?"lk":dn?"dn":c?"cur":"op";
     const stars=`<span class="pmst" aria-hidden="true">${[1,2,3].map(q=>pmImg(q<=s?"star-on":"star-off",15)).join("")}</span>`;
     return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}${k==="lk"?", terkunci":""}">${k==="lk"?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}<b class="pmnum">${p}</b>${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?(x-27).toFixed(1):(x+27).toFixed(1)}%;top:${y.toFixed(1)}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
-  return `<div class="pm pw pmv" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}</div>`;
+  /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
+  const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
+  const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:76px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
+  return `<div class="pm pw pmv" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
 }
-/* gulir ke level saat ini (dipanggil router dan pemilih jilid) */
-function pmScroll(){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center"})}
+/* gulir ke level saat ini (dipanggil router, pemilih jilid, dan tombol melayang "Lanjut"); sm=true => halus */
+function pmScroll(sm){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:sm?"smooth":"auto"});setTimeout(pmGoUpd,sm?500:80)}
+/* tombol melayang "Lanjut": sembunyi saat level saat ini sudah terlihat; panah naik/turun sesuai arah level */
+function pmGoUpd(){const b=document.getElementById("pmgo"),el=document.querySelector(".pmn.cur");if(!b)return;if(!el){b.classList.add("pmgo-off");return}
+  const r=el.getBoundingClientRect(),vis=r.top>80&&r.bottom<innerHeight-110;b.classList.toggle("pmgo-off",vis);b.dataset.dir=r.top<=80?"up":"down"}
+if(!window.__pmGo){window.__pmGo=1;addEventListener("scroll",pmGoUpd,{passive:true});addEventListener("resize",pmGoUpd)}
