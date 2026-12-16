@@ -195,7 +195,7 @@ html.lite body::before{display:none}
 .avo{gap:2px}.avo img{max-width:44%}
 .avtabs,.avo,.avtabs+*,[class*="overflow-x-auto"]{scrollbar-width:none}
 .avtabs::-webkit-scrollbar,.overflow-x-auto::-webkit-scrollbar{display:none}
-.avfit>.avt{width:80%;left:10%;top:15%}
+.avfit>.avt{width:100%;left:0;top:4%}
 .avo{display:flex;align-items:center;justify-content:center;gap:3px}
 .avo img{max-width:42%;max-height:70%}
 .avo img:only-child{max-width:88%;max-height:80%}
