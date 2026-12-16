@@ -199,3 +199,6 @@ html.lite body::before{display:none}
 .avo{display:flex;align-items:center;justify-content:center;gap:3px}
 .avo img{max-width:42%;max-height:70%}
 .avo img:only-child{max-width:88%;max-height:80%}
+.avbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.avsw{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6e5d0}
+.avsw.on{box-shadow:0 0 0 3px var(--brand,#3DB54A)}
