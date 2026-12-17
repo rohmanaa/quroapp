@@ -1,4 +1,4 @@
-/* Peta belajar per jilid ("dunia"): level 1 di BAWAH, jalur berkelok naik. Status mengikuti kunci level (lock.js):
+/* Peta belajar per jilid ("dunia"): level 1 di ATAS, jalur berkelok turun ke bawah (halaman terakhir di bawah); di ujung peta ada tombol lanjut ke jilid berikutnya. Status mengikuti kunci level (lock.js):
    terkunci / terbuka / saat ini (MULAI) / lulus (bintang). Jalan = CSS murni (titik-titik rapat sepanjang kurva halus).
    Tampilan diatur di components.css (blok "Peta Iqro"). Dekor: aset sheet di src/assets/img/iqro-map/. */
 const pmQ=(j,p)=>(iqQZ["p"+j+"-"+p]||{}).s||0;
@@ -12,9 +12,9 @@ const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable=
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];
   for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
-  const N=items.length,RH=120,TOP=150,BOT=150,H=TOP+N*RH+BOT;
+  const N=items.length,RH=120,TOP=150,BOT=150,HB=TOP+N*RH+BOT,H=HB+130;
   /* titik tengah tiap simpul: bergantian kiri-kanan (24-76% lebar), y makin kecil ke atas */
-  const pts=items.map((_,i)=>[Math.min(76,Math.max(24,50+26*Math.sin(i*.86+.4))),TOP+(N-1-i)*RH+RH/2]);
+  const pts=items.map((_,i)=>[Math.min(76,Math.max(24,50+26*Math.sin(i*.86+.4))),TOP+i*RH+RH/2]);
   /* jalan: spline Catmull-Rom, dirapatkan jadi titik bulat (lapis luar = tepi, lapis dalam = isi) */
   const cr=(a,b,c,d,u)=>.5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u),dots=[];
   for(let i=1;i<N;i++){const p0=pts[Math.max(i-2,0)],p1=pts[i-1],p2=pts[i],p3=pts[Math.min(i+1,N-1)],
@@ -56,8 +56,9 @@ function pathMap(j){
     return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}${k==="lk"?", terkunci":""}">${k==="lk"?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}<b class="pmnum">${p}</b>${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?(x-27).toFixed(1):(x+27).toFixed(1)}%;top:${y.toFixed(1)}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
   /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
   const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
-  const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:76px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
-  return `<div class="pm pw pmv${j===3?" pmgx":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
+  const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:${HB-BOT+8}px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
+  const nx=j<6&&JL[j+1]&&JL[j+1].ok?`<button data-act="wd" data-w="${j+1}" class="pmj" style="top:${H-118}px" aria-label="Lanjut ke Iqro ${j+1}"><small>SELANJUTNYA</small><b>Lanjut ke Iqro ${j+1}</b><span>LOMPAT KE SINI?</span></button>`:"";
+  return `<div class="pm pw pmv${j===3?" pmgx":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}${nx}</div>`;
 }
 /* gulir ke level saat ini (dipanggil router, pemilih jilid, dan tombol melayang "Lanjut"); sm=true => halus */
 function pmScroll(sm){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:sm?"smooth":"auto"});setTimeout(pmGoUpd,sm?500:80)}
