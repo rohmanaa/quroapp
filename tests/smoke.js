@@ -4,7 +4,7 @@
 const http=require("http"),fs=require("fs"),path=require("path");
 const {JSDOM,VirtualConsole}=require("jsdom");
 const ROOT=path.join(__dirname,"..");
-const MIME={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2"};
+const MIME={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css",".json":"application/json",".webmanifest":"application/manifest+json",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2"};
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split("?")[0]);if(u.endsWith("/"))u+="index.html";const f=path.join(ROOT,u);if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{"content-type":MIME[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(r)});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let fail=0,pass=0;const ok=(n,c,extra)=>{if(c)pass++;else{fail++;console.log("  GAGAL  "+n+(extra?" -> "+extra:""))}};
@@ -292,6 +292,9 @@ async function boot(base,store={},opt={}){
   L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30);if(e("QZ.brk"))L1.w.document.querySelector('[data-act="wzbrk"]').click();await sleep(20)}
  ok("semua benar: +1 koin per langkah",e("coins")>=wn&&got===wn);
  ok("selesai: bintang 4 tersimpan & Hal 2 terbuka",e("iqQZ['p1-1'].s")===4&&e("pgOpen(1,2)")===true&&e("S")==="quizres");
+ e('go("home")');ok("Home: kartu Lanjut Belajar (bukan buku digital) + pintasan",/data-act="hmgo"/.test(L1.w.document.getElementById("app").innerHTML)&&/hm-sc/.test(L1.w.document.getElementById("app").innerHTML)&&!/data-go="reader" class="hm-prog"/.test(L1.w.document.getElementById("app").innerHTML));
+ L1.w.document.querySelector('[data-act="hmgo"]').click();await sleep(80);ok("Lanjut Belajar membuka peta + lembar level dengan huruf dan perkiraan menit",e("S")==="books"&&/Huruf:/.test(L1.w.document.getElementById("m").innerHTML)&&/menit/.test(L1.w.document.getElementById("m").innerHTML));L1.w.document.getElementById("m").classList.add("hidden");
+ ok("kurikulum: ringkasan halaman diturunkan dari data buku",e("krMateri(1,1).baris")>0&&e("krMateri(1,1).huruf.length")>0);
  // jawaban salah pertama = dengar lagi & coba lagi (tidak langsung salah, nyawa tetap)
  e('wzStart(1,2)');for(let j=0,nc=L1.w.document.querySelectorAll('[data-cell]').length;j<nc;j++){L1.w.document.querySelectorAll('[data-cell]')[j].click();await sleep(5)}L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
  ok("soal pertama tingkat Belajar: pilih bacaan Arab yang sama",e("QZ.qs[0].tier")===0&&e("QZ.qs[0].type")==="same"&&/wz-o/.test(L1.w.document.getElementById("app").innerHTML));

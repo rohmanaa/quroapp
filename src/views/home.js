@@ -1,7 +1,7 @@
 /* Beranda: tata letak mengikuti referensi (hero, target + streak, semangat, absen, aktivitas terakhir, Jelajahi). Header (logo, koin, lonceng) ada di shell index.html. */
 V.home=()=>{
   const n=streakN(),fl=aiPick(n,0).fl;
-  const pj=jp(jl),last=Math.max(1,maxOpen(jl)),mn=todayMin(),sisa=Math.max(0,goal-mn);
+  const pj=jp(jl),dn=Array.from({length:JL[jl].n},(_,i)=>qOk("p"+jl+"-"+(i+1))).filter(Boolean).length,last=Math.max(1,maxOpen(jl)),mn=todayMin(),sisa=Math.max(0,goal-mn);
   const ts=+localStorage.getItem("iqro_lastts")||0,mnt=ts?Math.max(0,Math.floor((Date.now()-ts)/60000)):-1;
   const ago=mnt<0?"":mnt<1?"baru saja":mnt<60?mnt+" menit yang lalu":mnt<1440?Math.floor(mnt/60)+" jam yang lalu":Math.floor(mnt/1440)+" hari yang lalu";
   const actTxt=maxOpen(jl)>0?(ago?"Selesai "+ago:"Terakhir dibuka"):"Belum ada aktivitas";
@@ -13,16 +13,14 @@ V.home=()=>{
   <div class="hm-hl">
     <p class="hm-hi">Assalamu’alaikum,</p>
     <h1 class="hm-nm">Ahlan, ${esc(U.name)}!</h1>
-    <button data-go="reader" class="hm-prog" aria-label="Lanjutkan Iqro ${jl} halaman ${pn}, progres ${pj} persen">
-      <span class="hm-bk">${ic("book","w-7 h-7")}</span>
-      <span class="hm-pt"><b>Iqro ${jl}</b><small>Halaman ${pn}</small></span>
-      <i class="hm-dv"></i>
-      <b class="hm-pc">${pj}%</b>
-      ${ic("cr","w-4 h-4 shrink-0")}
+    <button data-act="hmgo" class="hm-prog hm-lj" aria-label="Lanjut belajar Iqro ${jl}, ${dn} dari ${JL[jl].n} level">
+      <span class="hm-pt"><small>Lanjut Belajar</small><b>Iqro ${jl}</b><small>Dunia ${JNAME[jl]}</small><span class="hm-bar"><i style="width:${pj}%"></i></span><small class="hm-lv">${dn} / ${JL[jl].n} Level</small></span>
+      <span class="hm-play">${ic("play","w-7 h-7")}</span>
     </button>
   </div>
   <div class="hm-mas">${mas("w-full","senang")}</div>
 </section>
+<nav class="hm-sc" aria-label="Pintasan">${[["materi","book","Materi"],["record","mic","Latihan"],["badges","trophy","Pencapaian"],["games","play","Game"]].map(([g,i,t])=>`<button data-go="${g}" class="${card} hm-scb"><span>${ic(i,"w-6 h-6")}</span><b>${t}</b></button>`).join("")}</nav>
 <div class="hm-duo">
   <button data-go="target" class="${card} hm-tg">
     <span class="hm-tgh">${ic("target","w-4 h-4 shrink-0")}Target hari ini</span>
@@ -50,8 +48,7 @@ ${absen()}
 <div class="flex items-center justify-between mt-6 mb-3"><h2 class="hm-h">Jelajahi</h2><button data-go="games" class="text-brand text-sm font-black">Lihat semua</button></div>
 <section class="hm-tiles">${[0,1,3].map((i,k)=>`<button data-go="game" data-gm="${i}" class="hm-tile" style="--h:${HUE[k]}" aria-label="${MG[i][1]}">${fe(MG[i][3],"")}</button>`).join("")}</section>
 <h2 class="font-black text-sm text-mute mt-5 mb-2">Lainnya</h2>
-<section class="grid grid-cols-3 gap-2">
+<section class="grid grid-cols-2 gap-2">
   <button data-go="daily" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${hmGift("w-10 h-10")}</span><b class="text-xs font-black mt-1">Misi</b></button>
   <button data-go="shop" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${mas("w-12 !h-auto","senang")}</span><b class="text-xs font-black mt-1">Toko</b></button>
-  <button data-go="badges" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center"><img src="src/assets/reaksi/pencapaian.webp" alt="" class="h-12 w-auto object-contain" draggable="false"></span><b class="text-xs font-black mt-1">Pencapaian</b></button>
 </section>`};

@@ -46,10 +46,10 @@ function wzOpt(ix){const q=QZ.qs[QZ.i];if((QZ.bad[QZ.i]||[]).includes(ix))return
 /* topik tiap jilid (untuk "Tujuan Belajar") */
 const JTOPIC={1:"huruf bertanda fathah",2:"huruf bertanda kasrah dan dhammah",3:"bacaan panjang (mad)",4:"sukun dan tanwin",5:"tasydid",6:"gabungan semua tanda baca dan ujian"};
 /* lembar "Mulai Level" (referensi): tema dunia, nomor level, tujuan belajar, bintang yang sudah didapat, tombol Mulai Belajar */
-function lvSheet(p){const t=PMT[jl]||PMT[1],h=CVH[jl-1],st=pmQ(jl,p),M=$("#m");
+function lvSheet(p){const t=PMT[jl]||PMT[1],h=CVH[jl-1],st=pmQ(jl,p),M=$("#m");loadPg(jl,p);const km=krMateri(jl,p);
  mok=()=>wzStart(jl,p);mcb=null;
  M.innerHTML=`<div data-act="none" class="ls-w up" role="dialog" aria-modal="true" aria-label="Level ${p}, Iqro ${jl}"><div class="ls-h" style="background:linear-gradient(180deg,hsl(${h} 60% 62%),hsl(${h} 55% 42%))"><button data-act="mclose" class="ib ls-x" aria-label="Tutup">${ic("x")}</button><img class="ls-b" src="src/assets/iqro-badge/jilid-${jl}.png" alt="" draggable="false"></div>
-<section class="ls-c"><span class="ls-tag">Level ${p}</span><h3 class="text-xl font-black mt-1.5">Halaman ${p} · Iqro ${jl}</h3><div class="ls-st" aria-label="${st} dari 3 bintang">${[1,2,3].map(q=>`<span class="${q<=st?"on":""}">${ic("star","w-7 h-7")}</span>`).join("")}</div></section>
+<section class="ls-c"><span class="ls-tag">Level ${p}</span><h3 class="text-xl font-black mt-1.5">Halaman ${p} · Iqro ${jl}</h3>${km.huruf.length?`<p class="ls-hf">Huruf: <span dir="rtl" class="ar">${km.huruf.join(" ")}</span></p>`:""}${km.baris?`<p class="ls-mn">${ic("clock","w-4 h-4")}± ${km.menit} menit · ${km.baris} baris</p>`:""}<div class="ls-st" aria-label="${st} dari 3 bintang">${[1,2,3].map(q=>`<span class="${q<=st?"on":""}">${ic("star","w-7 h-7")}</span>`).join("")}</div></section>
 <div class="ls-g"><b>Hari ini kita belajar: ${JTOPIC[jl]}</b><ol>
 <li><span>${ic("book","w-5 h-5")}</span><div><b>Mengenal bacaan</b><p>Lihat huruf Arabnya dan dengarkan bunyinya. Tidak perlu bisa membaca dulu.</p></div></li>
 <li><span>${ic("vol","w-5 h-5")}</span><div><b>Berlatih</b><p>Dengar, cocokkan, dan susun. Salah? Boleh dengar lagi dan coba lagi.</p></div></li>
@@ -60,6 +60,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-cell]");if
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const d=t.dataset,a=d.act;
  if(a==="pmnode"){const p=+d.p;if(!pgOpen(jl,p))return lockPg(jl,p);
   return lvSheet(p)}
+ if(a==="hmgo"){if(!JL[jl]||!JL[jl].ok||!jOpen(jl))jl=1;go("books");lvSheet(pmCur(jl))}
  if(a==="wd"){const j=+d.w;if(!JL[j].ok)return toast("Iqro "+j+" segera hadir");if(!jOpen(j))return lockJ(j);jl=j;pn=iqLast[j]||1;render();pmScroll()}
  if(a==="pmread"){pn=pmCur(jl);go("reader")}
  if(a==="wzcont")wzStart(jl,pmCur(jl));

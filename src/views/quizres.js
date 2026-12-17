@@ -5,6 +5,7 @@ function lvDone(q){const n=q.stars,s3=Math.min(3,n),hasNx=q.pn<JL[q.jl].n&&pgOpe
 <p class="text-sm font-bold" style="color:#5B4A2A">${n===4?"Sempurna! Semua baris benar.":q.right+" dari "+q.qs.length+" jawaban benar"} · Iqro ${q.jl} · Level ${q.pn}</p>
 <div class="lc-r"><span>${coin("w-5 h-5")}+${coinsGot}</span><span style="color:#E8590C">${ic("flame","w-5 h-5")}${streakN()} hari</span></div>
 ${q.unlock?`<div class="flex items-center justify-center gap-2 bg-soft text-brand rounded-2xl p-3 mt-3 font-black text-sm">${ic("lock","w-5 h-5")}${q.unlock}</div>`:q.need?`<p class="text-xs font-bold mt-3" style="color:#8A5A00">${q.need}</p>`:""}
+${(()=>{const h=n>0?krHuruf(q.jl,q.pn):null;return h&&h.length?`<div class="lc-kn">${ic("book","w-6 h-6")}<p>Kamu sudah mengenal huruf <b dir="rtl" class="ar">${h.join(" ")}</b>!</p></div>`:""})()}
 ${q.fresh.length?`<div class="jx-bd">${ic("trophy","w-5 h-5")}Lencana baru: ${q.fresh.join(", ")}</div>`:""}</section>
 ${hasNx?`<button data-act="wznext" class="btn w-full mt-5">Lanjut ke Level ${q.pn+1}</button>`:`<button data-act="qzdone" class="btn w-full mt-5">Kembali ke Peta</button>`}
 ${hasNx?`<button data-act="qzdone" class="w-full mt-2 py-3 font-black text-brand">Kembali ke Peta</button>`:""}
