@@ -7,7 +7,7 @@ const PM_IMG="src/assets/img/iqro-map/";
 /* tema tiap jilid: a/b = tanah atas/bawah, pe = tepi jalan, pf = isi jalan */
 const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",b:"#3CA5E8",pe:"#12414A",pf:"#FCEFCB",nb:"#5BC8FB",nbd:"#0F3F4A",nn:"#0B3A4A",nr:"#E6F6FF",bb:"#1E88D8",sh:"rgba(0,70,140,.12)"},
  3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#FFB04A",b:"#FD9A2E",pe:"#7A3A12",pf:"#FCEBC8",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#E8590C",sh:"rgba(190,80,0,.12)"},
- 5:{a:"#FD7C26",b:"#FA6E1C",pe:"#6A2A14",pf:"#FDEACA",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#D63A1C",sh:"rgba(120,30,0,.14)"},6:{a:"#D9FBF7",b:"#7EDBD0",pe:"#2E8F8A",pf:"#EAFBFA"}};
+ 5:{a:"#FD7C26",b:"#FA6E1C",pe:"#6A2A14",pf:"#FDEACA",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#D63A1C",sh:"rgba(120,30,0,.14)"},6:{a:"#D6F1FC",b:"#9ED8F2",pe:"#6F4A2B",pf:"#FDEBC4",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#1E88D8",sh:"rgba(0,90,160,.12)"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];
@@ -65,6 +65,18 @@ function pathMap(j){
       if(i%5===2&&i>0&&i<N-2)deco+=dc(lmw[k]?(x>50?22:78):(x>50?13:87),y,lmk[k]());
       if(i%9===5&&i<N-3)deco+=dc(x>50?6:94,y+44,v("tebing",190));
       const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
+  }else if(j===6){
+    /* dunia es: pegunungan salju, iglu, pinus bersalju, kristal es, dataran es, air terjun; papan judul jilid di kiri atas */
+    const v=(n,w)=>pmImg("jilid6/"+n,w),
+      sign=`<span style="position:relative;display:block;width:150px">${v("papan",150)}<b style="position:absolute;left:38%;right:3%;top:65%;transform:translateY(-50%);text-align:center;color:#fff;font-size:20px;font-weight:900;line-height:1">Iqro ${j}</b></span>`;
+    const lmk=[()=>v("dataran-a",150),()=>v("iglu",92),()=>v("air-terjun",110),()=>v("pinus-a",62),()=>v("balok",110),()=>v("kristal-a",58),()=>v("kolam",112)],lmw=[1,0,1,0,1,0,1];
+    const small=[()=>v("pinus-b",40),()=>v("kristal-b",32),()=>v("bukit-kecil",56),()=>v("kepingan",24),()=>v("kubus",28),()=>v("pagar-a",58),()=>v("pinus-b",36),()=>v("bukit-salju",70)];
+    deco=dc(42,124,v("gunung",172))+dc(28,62,sign)+dc(74,30,v("awan-a",64))+dc(92,58,v("awan-b",40))+dc(84,92,v("iglu",100))+dc(66,104,v("pinus-a",62))
+      +dc(14,H-BOT+46,v("pinus-a",64))+dc(25,H-BOT+62,v("pinus-b",44))+dc(84,H-BOT+40,v("kristal-a",62))+dc(50,H-26,v("bukit-kecil",80))+dc(80,H-72,v("kubus",34))+dc(28,H-76,v("kepingan",26));
+    pts.forEach(([x,y],i)=>{const k=Math.floor(i/5)%lmk.length;
+      if(i%5===2&&i>0&&i<N-2)deco+=dc(lmw[k]?(x>50?22:78):(x>50?13:87),y,lmk[k]());
+      if(i%9===5&&i<N-3)deco+=dc(x>50?6:94,y+44,v("dataran-b",120));
+      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
   }else{
   deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
   pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?3:97,y,pmImg("tree",100));
@@ -78,7 +90,7 @@ function pathMap(j){
   /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
   const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
   const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:${HB-BOT+8}px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
-  return `<div class="pm pw pmv${j===3?" pmgx":j===4?" pmmp":j===5?" pmvk":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
+  return `<div class="pm pw pmv${j===3?" pmgx":j===4?" pmmp":j===5?" pmvk":j===6?" pmic":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
 }
 /* gulir ke level saat ini (dipanggil router, pemilih jilid, dan tombol melayang "Lanjut"); sm=true => halus */
 function pmScroll(sm){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:sm?"smooth":"auto"});setTimeout(pmGoUpd,sm?500:80)}

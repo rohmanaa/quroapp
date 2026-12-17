@@ -353,9 +353,9 @@ html.lite body::before{display:none}
 .lc-kn{display:flex;align-items:center;gap:.7rem;margin-top:.9rem;background:var(--card);border:2px solid #F0C75E;border-radius:18px;padding:.6rem .9rem;text-align:left;color:var(--brand)}
 .lc-kn p{color:var(--ink);font-weight:800;font-size:.9rem}.lc-kn .ar{font-size:1.5rem;margin-inline-start:.2rem}
 
-/* dunia maple (Iqro 4) dan vulkanik (Iqro 5): simpul krem, level selesai/saat ini oranye, garis cokelat tua */
-.pmmp .pmn,.pmvk .pmn{background:#FBEBCB;box-shadow:inset 0 0 0 3px #FFF6E2,0 5px 0 rgba(74,31,10,.38)}
-.pmmp .pmn:active,.pmvk .pmn:active{box-shadow:inset 0 0 0 3px #FFF6E2,0 1px 0 rgba(74,31,10,.38)}
-.pmmp .pmn.dn,.pmmp .pmn.cur,.pmvk .pmn.dn,.pmvk .pmn.cur{background:#FF9A1A}
-.pmmp .pmn.lk,.pmvk .pmn.lk{background:#F3DFBA;box-shadow:inset 0 0 0 3px #FBF0DB,0 5px 0 rgba(74,31,10,.38)}
-.pmmp .pmst,.pmvk .pmst{background:#FBF1DC}
+/* dunia maple (Iqro 4), vulkanik (Iqro 5), es (Iqro 6): simpul krem, level selesai/saat ini oranye, garis cokelat tua */
+.pmmp .pmn,.pmvk .pmn,.pmic .pmn{background:#FBEBCB;box-shadow:inset 0 0 0 3px #FFF6E2,0 5px 0 rgba(74,31,10,.38)}
+.pmmp .pmn:active,.pmvk .pmn:active,.pmic .pmn:active{box-shadow:inset 0 0 0 3px #FFF6E2,0 1px 0 rgba(74,31,10,.38)}
+.pmmp .pmn.dn,.pmmp .pmn.cur,.pmvk .pmn.dn,.pmvk .pmn.cur,.pmic .pmn.dn,.pmic .pmn.cur{background:#FF9A1A}
+.pmmp .pmn.lk,.pmvk .pmn.lk,.pmic .pmn.lk{background:#F3DFBA;box-shadow:inset 0 0 0 3px #FBF0DB,0 5px 0 rgba(74,31,10,.38)}
+.pmmp .pmst,.pmvk .pmst,.pmic .pmst{background:#FBF1DC}
