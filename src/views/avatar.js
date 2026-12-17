@@ -13,19 +13,19 @@ function avAct(a,d){
  if(a==="avundo"){if(!AVH.length)return;AVR.push(JSON.stringify(AV));AV=JSON.parse(AVH.pop());render();return}
  if(a==="avredo"){if(!AVR.length)return;AVH.push(JSON.stringify(AV));AV=JSON.parse(AVR.pop());render();return}
  if(a==="avrand"){avPush();const pick=g=>{const o=avOpts(g);return o[Math.floor(Math.random()*o.length)]},t=["l","p","j"][Math.floor(Math.random()*3)];
-  AV=avPreset(t);AV.e=pick("eye");AV.br=pick("brow");AV.m=pick("mouth");AV.b=pick("body");AV.bc=AVC[Math.floor(Math.random()*AVC.length)];AV.c=Math.random()<.6?"cheek_dot":"";
+  AV=avPreset(t);AV.e=pick("eye");AV.br=pick("brow");AV.m=pick("mouth");AV.b=pick("body");AV.sk=AVS[Math.floor(Math.random()*AVS.length)];AV.bc=AVC[Math.floor(Math.random()*AVC.length)];AV.c=Math.random()<.6?"cheek_dot":"";
   if(t==="j")AV.hj=pick("hijab");else AV.h=pick("hair");if(Math.random()<.35)AV.ac=pick("acc");render();return}
  if(a==="avsave"){try{localStorage.setItem("iqro_avatar",JSON.stringify(AV))}catch(e){}AV=null;AVH=[];AVR=[];toast("Avatar tersimpan!");go("profile")}
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(a&&a.slice(0,2)==="av"&&a!=="avail")avAct(a,b.dataset)});
 V.avatar=()=>{if(!AV){AV=avCfg()||avPreset(U&&U.g==="P"?"p":"l");AVH=[];AVR=[];AVT=0}
  const tile=(k,id,label)=>{const on=(AV[k]||"")===id;return `<button data-act="avpick" data-k="${k}" data-v="${id}" class="avo ${on?"on":""}" aria-label="${label}" aria-pressed="${on}">${id?(k==="b"?`<svg viewBox="100 930 1060 316" style="width:92%" aria-hidden="true">${avBody(id,AV.bc,"back")}${avBody(id,AV.bc,"front")}</svg>`:AVM[id][0].map(m=>`<img src="${avSrc(m[0])}" alt="" draggable="false">`).join("")):`<span class="avno">${avSvg("no","w-6 h-6")}</span>`}${on?`<span class="avck">${avSvg("ck","w-3.5 h-3.5")}</span>`:""}</button>`};
- const sw=`<div class="mb-1"><b class="text-sm block mb-1.5">Warna</b><div class="flex gap-2 overflow-x-auto pb-1">${AVC.map(h=>`<button data-act="avpick" data-k="bc" data-v="${h}" class="avsw ${AV.bc===h?"on":""}" style="background:${h}" aria-label="Warna ${h}" aria-pressed="${AV.bc===h}"></button>`).join("")}</div></div>`;
+ const swr=(lb,k,pal)=>`<div class="mb-1"><b class="text-sm block mb-1.5">${lb}</b><div class="flex gap-2 overflow-x-auto pb-1">${pal.map(h=>`<button data-act="avpick" data-k="${k}" data-v="${h}" class="avsw ${AV[k]===h?"on":""}" style="background:${h}" aria-label="${lb} ${h}" aria-pressed="${AV[k]===h}"></button>`).join("")}</div></div>`;
  const row=([k,lb,g,opt])=>`<div class="mb-3"><b class="text-sm block mb-1.5">${lb}</b><div class="flex gap-2 overflow-x-auto pb-1">${(opt?[tile(k,"","Tanpa "+lb.toLowerCase())]:[]).concat(avOpts(g).map((id,i)=>tile(k,id,lb+" "+(i+1)))).join("")}</div></div>`;
  const pre=[["l","Laki-laki"],["p","Perempuan"],["j","Berhijab"]];
  return `<div class="flex items-center justify-between mb-3"><div><h1 class="text-3xl font-black">Avatar</h1><p class="text-mute text-xs font-bold">Pilih gayamu, lalu simpan.</p></div><div class="flex gap-2">${[["avundo","undo",!AVH.length,"Urungkan"],["avredo","redo",!AVR.length,"Ulangi"],["avrand","rnd",0,"Acak"]].map(([a,i,dis,l])=>`<button data-act="${a}" class="avib" ${dis?"disabled":""} aria-label="${l}">${avSvg(i)}</button>`).join("")}</div></div>
 <div class="flex justify-center"><div class="avc avfit">${avHTML(AV,"w-full")}</div></div>
 <div class="avpre">${pre.map(([k,l])=>`<button data-act="avpre" data-v="${k}" class="avpb" aria-label="Gaya ${l}"><span class="avpc avfit">${avHTML(avPreset(k),"w-full")}</span><small>${l}</small></button>`).join("")}</div>
 <div class="avtabs" role="tablist">${AVTABS.map((t,i)=>`<button data-act="avtab" data-i="${i}" role="tab" aria-selected="${i===AVT}" class="${i===AVT?"on":""}">${t}</button>`).join("")}</div>
-<section class="${card} !p-3.5 mt-3">${AVROWS[AVT].map(row).join("")}${AVT===4?sw:""}</section>
+<section class="${card} !p-3.5 mt-3">${AVROWS[AVT].map(row).join("")}${AVT===4?swr("Warna","bc",AVC):""}${AVT===0?swr("Warna kulit","sk",AVS):""}</section>
 <button data-act="avsave" class="btn w-full mt-4">Simpan avatar</button><div style="height:96px"></div>`};
