@@ -51,7 +51,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="qzjilid")qzStart("j");
  if(a==="qztj")qzStart("t");
  if(a==="qzhear"&&QZ)say(QZ.qs[QZ.i].hear);
- if(a==="qzopt"&&QZ&&QZ.pick<0){const q=QZ.qs[QZ.i];QZ.pick=+d.i;(QZ.res=QZ.res||[])[QZ.i]=q.opts[QZ.pick]===q.ans;if(q.opts[QZ.pick]===q.ans){QZ.right++;if(QZ.w){coins+=1;QZ.got=(QZ.got||0)+1}}else QZ.lives=Math.max(0,(QZ.lives??3)-1);render()}
+ if(a==="qzopt"&&QZ&&QZ.pick<0){if(QZ.w){wzOpt(+d.i);return}const q=QZ.qs[QZ.i];QZ.pick=+d.i;(QZ.res=QZ.res||[])[QZ.i]=q.opts[QZ.pick]===q.ans;if(q.opts[QZ.pick]===q.ans){QZ.right++;if(QZ.w){coins+=1;QZ.got=(QZ.got||0)+1}}else QZ.lives=Math.max(0,(QZ.lives??3)-1);render()}
  if(a==="qznext"&&QZ&&QZ.pick>=0){if(QZ.i+1>=QZ.qs.length)qzFinish();else if(QZ.w&&QZ.ends&&QZ.ends.includes(QZ.i)){QZ.brk=true;scrollTo(0,0);render()}else{QZ.i++;QZ.pick=-1;if(QZ.w)QZ.ph=0;scrollTo(0,0);render()}}
  if(a==="qzagain"&&QZ)QZ.w?wzStart(QZ.jl,QZ.pn):qzStart(QZ.kind)
  if(a==="qzdone"&&QZ)go(QZ.w?"books":QZ.kind==="p"?"reader":QZ.kind==="j"?"bookdetail":"tajwid");

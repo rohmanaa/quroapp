@@ -280,20 +280,31 @@ async function boot(base,store={},opt={}){
  // wizard per halaman: peta -> dialog -> langkah per baris -> koin tiap benar -> bintang membuka halaman berikut
  e('iqDN={"1-1":1};iqQZ={};lockOn=true;jl=1;pn=1;coins=0;go("bookdetail")');
  L1.w.document.querySelector('[data-act="pmnode"][data-p="1"]').click();await sleep(60);
- ok("ketuk level saat ini langsung mulai (tanpa dialog)",e("S")==="wizard");
+ ok("ketuk level: lembar Mulai Level (tujuan belajar), belum masuk latihan",e("S")==="bookdetail"&&/Hari ini kita belajar/.test(L1.w.document.getElementById("m").innerHTML));
+ L1.w.document.querySelector('#m [data-act="mok"]').click();await sleep(60);
+ ok("tombol Mulai Belajar membuka wizard",e("S")==="wizard");
  ok("wizard terbuka (fase pelajari), tanpa menu bawah",e("S")==="wizard"&&e("QZ.w")===1&&e("QZ.ph")===0&&e("QZ.qs.length")>=1&&L1.w.document.querySelector("nav").style.display==="none");
  const wn=e("QZ.qs.length");let got=0;
  for(let i=0;i<wn;i++){for(let j=0,nc=L1.w.document.querySelectorAll('[data-cell]').length;j<nc;j++){L1.w.document.querySelectorAll('[data-cell]')[j].click();await sleep(5)}L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
-  const ans=e("QZ.qs[QZ.i].ans"),idx=e("QZ.qs[QZ.i].opts.indexOf(QZ.qs[QZ.i].ans)");
-  L1.w.document.querySelector('[data-act="qzopt"][data-i="'+idx+'"]').click();got++;await sleep(20);
+  const idx=e("QZ.qs[QZ.i].opts.indexOf(QZ.qs[QZ.i].ans)");
+  if(e("QZ.qs[QZ.i].type")==="susun"){const nt=e("QZ.qs[QZ.i].toks.length");for(let t=0;t<nt;t++){L1.w.document.querySelector('[data-act="wzt"][data-k="'+t+'"]').click();await sleep(5)}L1.w.document.querySelector('[data-act="wzchk"]').click()}
+  else L1.w.document.querySelector('[data-act="qzopt"][data-i="'+idx+'"]').click();got++;await sleep(20);
   L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30);if(e("QZ.brk"))L1.w.document.querySelector('[data-act="wzbrk"]').click();await sleep(20)}
  ok("semua benar: +1 koin per langkah",e("coins")>=wn&&got===wn);
  ok("selesai: bintang 4 tersimpan & Hal 2 terbuka",e("iqQZ['p1-1'].s")===4&&e("pgOpen(1,2)")===true&&e("S")==="quizres");
+ // jawaban salah pertama = dengar lagi & coba lagi (tidak langsung salah, nyawa tetap)
+ e('wzStart(1,2)');for(let j=0,nc=L1.w.document.querySelectorAll('[data-cell]').length;j<nc;j++){L1.w.document.querySelectorAll('[data-cell]')[j].click();await sleep(5)}L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
+ ok("soal pertama tingkat Belajar: pilih bacaan Arab yang sama",e("QZ.qs[0].tier")===0&&e("QZ.qs[0].type")==="same"&&/wz-o/.test(L1.w.document.getElementById("app").innerHTML));
+ {const bi=e("QZ.qs[0].opts.findIndex(o=>o!==QZ.qs[0].ans)");L1.w.document.querySelector('[data-act="qzopt"][data-i="'+bi+'"]').click();await sleep(20);
+  ok("salah pertama: boleh coba lagi (belum dinilai, nyawa tetap 3)",e("QZ.pick")===-1&&e("QZ.tried[0]")===1&&(e("QZ.lives")??3)===3&&/Hampir/.test(L1.w.document.getElementById("app").innerHTML));
+  L1.w.document.querySelector('[data-act="qzopt"][data-i="'+bi+'"]').click();await sleep(10);ok("pilihan salah yang sudah dicoba dinonaktifkan",e("QZ.pick")===-1);
+  const gi=e("QZ.qs[0].opts.indexOf(QZ.qs[0].ans)");L1.w.document.querySelector('[data-act="qzopt"][data-i="'+gi+'"]').click();await sleep(20);ok("benar di percobaan kedua dihitung benar",e("QZ.pick")===gi&&e("QZ.res[0]")===true)}
+ e('QZ=null');
  e('go("bookdetail")');ok("peta: Hal 1 selesai (emas), Hal 2 jadi MULAI",/data-p="1"[^>]*class="pmn dn"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="2"[^>]*class="pmn cur"/.test(L1.w.document.getElementById("app").innerHTML));
  e('go("books")');const BK_=L1.w.document.getElementById("app").innerHTML;
  ok("tab Iqro = peta dunia (bukan daftar kartu jilid)",/class="pm pw/.test(BK_)&&/iq-info/.test(BK_)&&/LOMPAT KE SINI/.test(BK_)&&!/Pilih jilid/.test(BK_)&&!/30 huruf hijaiyah/.test(BK_));
  ok("pill jilid membuka pemilih (drawer) lalu pilih jilid",(()=>{const d=L1.w.document;d.querySelector("[data-act=jpick-open]").click();const open=!!d.querySelector(".jd");d.querySelector("[data-act=jpick-x]").click();return open&&!d.querySelector(".jd")})());
- e('lvSheet(2)');ok("lembar Mulai Level: tujuan belajar + tombol mulai",/Tujuan Belajar/.test(L1.w.document.getElementById("m").innerHTML)&&/Mulai Belajar|Ulangi Belajar/.test(L1.w.document.getElementById("m").innerHTML));L1.w.document.getElementById("m").classList.add("hidden");
+ e('lvSheet(2)');ok("lembar Mulai Level: tujuan belajar + tombol mulai",/Hari ini kita belajar/.test(L1.w.document.getElementById("m").innerHTML)&&/Mulai Belajar|Ulangi Belajar/.test(L1.w.document.getElementById("m").innerHTML));L1.w.document.getElementById("m").classList.add("hidden");
  L1.w.document.querySelector('[data-act="wd"][data-w="2"]').click();await sleep(60);
  ok("dunia 2 bisa dibuka langsung",e("jl")===2);
  L1.w.document.querySelector('#m [data-act="mclose"].btn')&&L1.w.document.querySelector('#m [data-act="mclose"].btn').click();
