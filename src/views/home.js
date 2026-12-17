@@ -20,7 +20,6 @@ V.home=()=>{
   </div>
   <div class="hm-mas">${mas("w-full","senang")}</div>
 </section>
-<nav class="hm-sc" aria-label="Pintasan">${[["materi","book","Materi"],["record","mic","Latihan"],["badges","trophy","Pencapaian"],["games","play","Game"]].map(([g,i,t])=>`<button data-go="${g}" class="${card} hm-scb"><span>${ic(i,"w-6 h-6")}</span><b>${t}</b></button>`).join("")}</nav>
 <div class="hm-duo">
   <button data-go="target" class="${card} hm-tg">
     <span class="hm-tgh">${ic("target","w-4 h-4 shrink-0")}Target hari ini</span>
@@ -48,7 +47,8 @@ ${absen()}
 <div class="flex items-center justify-between mt-6 mb-3"><h2 class="hm-h">Jelajahi</h2><button data-go="games" class="text-brand text-sm font-black">Lihat semua</button></div>
 <section class="hm-tiles">${[0,1,3].map((i,k)=>`<button data-go="game" data-gm="${i}" class="hm-tile" style="--h:${HUE[k]}" aria-label="${MG[i][1]}">${fe(MG[i][3],"")}</button>`).join("")}</section>
 <h2 class="font-black text-sm text-mute mt-5 mb-2">Lainnya</h2>
-<section class="grid grid-cols-2 gap-2">
+<section class="grid grid-cols-3 gap-2">
+  <button data-go="materi" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center text-brand">${ic("book","w-8 h-8")}</span><b class="text-xs font-black mt-1">Materi</b></button>
   <button data-go="daily" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${hmGift("w-10 h-10")}</span><b class="text-xs font-black mt-1">Misi</b></button>
   <button data-go="shop" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${mas("w-12 !h-auto","senang")}</span><b class="text-xs font-black mt-1">Toko</b></button>
 </section>`};
