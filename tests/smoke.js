@@ -292,6 +292,8 @@ async function boot(base,store={},opt={}){
  e('go("bookdetail")');ok("peta: Hal 1 selesai (emas), Hal 2 jadi MULAI",/data-p="1"[^>]*class="pmn dn"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="2"[^>]*class="pmn cur"/.test(L1.w.document.getElementById("app").innerHTML));
  e('go("books")');const BK_=L1.w.document.getElementById("app").innerHTML;
  ok("tab Iqro = peta dunia (bukan daftar kartu jilid)",/class="pm pw/.test(BK_)&&/iq-info/.test(BK_)&&/LOMPAT KE SINI/.test(BK_)&&!/Pilih jilid/.test(BK_)&&!/30 huruf hijaiyah/.test(BK_));
+ ok("pill jilid membuka pemilih (drawer) lalu pilih jilid",(()=>{const d=L1.w.document;d.querySelector("[data-act=jpick-open]").click();const open=!!d.querySelector(".jd");d.querySelector("[data-act=jpick-x]").click();return open&&!d.querySelector(".jd")})());
+ e('lvSheet(2)');ok("lembar Mulai Level: tujuan belajar + tombol mulai",/Tujuan Belajar/.test(L1.w.document.getElementById("m").innerHTML)&&/Mulai Belajar|Ulangi Belajar/.test(L1.w.document.getElementById("m").innerHTML));L1.w.document.getElementById("m").classList.add("hidden");
  L1.w.document.querySelector('[data-act="wd"][data-w="2"]').click();await sleep(60);
  ok("dunia 2 bisa dibuka langsung",e("jl")===2);
  L1.w.document.querySelector('#m [data-act="mclose"].btn')&&L1.w.document.querySelector('#m [data-act="mclose"].btn').click();

@@ -34,10 +34,13 @@ function qzStart(kind){
   if(!qs||!qs.length)return toast(kind==="j"?"Buka dulu beberapa halaman Iqro "+jl+" ya":"Halaman belum dimuat");
   stopSeq();QZ={kind,jl,pn,qs,i:0,pick:-1,right:0,stars:0,fresh:[]};go("quiz");
 }
+/* hadiah selesai jilid: sekali per jilid, dicatat di localStorage */
+const JBONUS=20,jBonusGot=j=>{try{return !!(JSON.parse(localStorage.getItem("iqro_jbonus")||"{}"))[j]}catch(e){return false}},jBonusSet=j=>{try{const o=JSON.parse(localStorage.getItem("iqro_jbonus")||"{}");o[j]=1;localStorage.setItem("iqro_jbonus",JSON.stringify(o))}catch(e){}};
 function qzFinish(){
   const n=QZ.qs.length,r=QZ.right,f=r/n,ss=QZ.ends?QZ.ends.map((_,k)=>wzSec(QZ,k).pass).filter(Boolean).length:0,s=QZ.ends?(r===n?4:ss):(r===n?4:f>=.66?3:f>=.4?2:r>0?1:0),k=qzKey(),old=(iqQZ[k]||{}).s||0,before=BDG().filter(x=>x[2]).map(x=>x[0]);
   const was=qOk(k);QZ.stars=s;if(s>old){coins+=(s-old)*2;iqQZ[k]={s,r,n}}else if(!iqQZ[k])iqQZ[k]={s:0,r,n};
   QZ.unlock="";QZ.need="";if(lockOn){const now=qOk(k),nx=QZ.kind==="p"?(QZ.pn<JL[QZ.jl].n?"Halaman "+(QZ.pn+1):""):QZ.kind==="j"?(JL[QZ.jl+1]&&JL[QZ.jl+1].ok?"Iqro "+(QZ.jl+1):""):"";if(nx){if(now&&!was)QZ.unlock=nx+" terbuka! Alhamdulillah";else if(!now)QZ.need="Butuh minimal "+LOCK_MIN+" bintang untuk membuka "+nx}}
+  QZ.bonus=0;if(QZ.kind==="j"&&s>=LOCK_MIN&&!jBonusGot(QZ.jl)){QZ.bonus=JBONUS;coins+=JBONUS;jBonusSet(QZ.jl)}
   saveQZ();QZ.fresh=BDG().filter(x=>x[2]&&!before.includes(x[0])).map(x=>x[0]);QZ.gain=Math.max(0,s-old);go(QZ.kind==="j"&&s>=LOCK_MIN?"jdone":"quizres");
 }
 function postAch(o){if(!U)return;const t=o.text,i=t.indexOf("! ")+1;iqPosts.unshift({id:"u"+Date.now(),n:U.name,g:U.g||"L",ts:Date.now(),k:t.slice(0,i),s:t.slice(i).trim(),i:o.i,h:o.h,l:0,w:""});iqPosts=iqPosts.slice(0,30);savePosts();coins+=2;closeShare();toast("Terposting ke Komunitas. +2 koin");tabL=0;go("community")}

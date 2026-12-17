@@ -1,7 +1,7 @@
 /* Tab Iqro = peta belajar (dunia). Header: profil · progres jilid (ketuk = info jilid & sedang belajar apa) · koin.
    Kartu bisa dibalik: depan = sedang belajar, belakang = halaman terakhir. Di bawah: lompat ke jilid berikutnya. */
 /* baris pilihan jilid + info jilid di atas peta (referensi): chip Iqro 1-6, lalu nama dunia dan jumlah level/bintang */
-function iqStrip(dn,n){return `<div class="iq-info"><button data-act="jdet" class="iq-ij" aria-label="Detail Iqro ${jl}"><img src="src/assets/iqro-badge/jilid-${jl}.png" alt="" draggable="false"><div><b>Iqro ${jl}</b><small>Dunia ${JNAME[jl]}</small></div></button><div class="iq-lv"><span>${dn} / ${n} Level</span>${ic("star","w-4 h-4")}<span>${tot_(n)}</span></div></div>`}
+function iqStrip(dn,n){const t=PMT[jl]||PMT[1];return `<div class="iq-info"><button data-act="jpick-open" class="iq-ij" aria-label="Ganti jilid Iqro, sekarang Iqro ${jl}" aria-haspopup="dialog"><img src="src/assets/iqro-badge/jilid-${jl}.png" alt="" draggable="false"><div><b>Iqro ${jl}</b><small>${JNAME[jl]}</small></div><span class="iq-chev">${ic("cr","w-4 h-4")}</span></button><div class="iq-lv" style="background:${t.pe}"><span>${dn} / ${n} Level</span>${ic("star","w-4 h-4")}<span>${tot_(n)}</span></div><button data-act="jdet" class="iq-i" aria-label="Detail Iqro ${jl}">${ic("chart","w-5 h-5")}</button></div>`}
 /* jumlah bintang semua level di jilid ini */
 function tot_(n){let t=0;for(let p=1;p<=n;p++)t+=((iqQZ["p"+jl+"-"+p])||{}).s||0;return t}
 /* kartu "Selanjutnya" di luar peta: lompat ke jilid berikutnya */
