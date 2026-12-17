@@ -7,7 +7,7 @@ const PM_IMG="src/assets/img/iqro-map/";
 /* tema tiap jilid: a/b = tanah atas/bawah, pe = tepi jalan, pf = isi jalan */
 const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",b:"#3CA5E8",pe:"#12414A",pf:"#FCEFCB",nb:"#5BC8FB",nbd:"#0F3F4A",nn:"#0B3A4A",nr:"#E6F6FF",bb:"#1E88D8",sh:"rgba(0,70,140,.12)"},
  3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#FFB04A",b:"#FD9A2E",pe:"#7A3A12",pf:"#FCEBC8",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#E8590C",sh:"rgba(190,80,0,.12)"},
- 5:{a:"#FFB39B",b:"#E0533A",pe:"#7A2A1C",pf:"#FCE7D6"},6:{a:"#D9FBF7",b:"#7EDBD0",pe:"#2E8F8A",pf:"#EAFBFA"}};
+ 5:{a:"#FD7C26",b:"#FA6E1C",pe:"#6A2A14",pf:"#FDEACA",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#D63A1C",sh:"rgba(120,30,0,.14)"},6:{a:"#D9FBF7",b:"#7EDBD0",pe:"#2E8F8A",pf:"#EAFBFA"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];
@@ -53,6 +53,18 @@ function pathMap(j){
       +dc(10,H-BOT+40,m("pohon",110))+dc(88,H-BOT+62,m("torii",84))+dc(50,H-30,m("semak-a",90))+dc(30,H-70,m("daun-c",30))+dc(72,H-46,m("daun-a",26));
     pts.forEach(([x,y],i)=>{if(i%5===2&&i>0&&i<N-2)deco+=dc(x>50?14:86,y,lm[Math.floor(i/5)%lm.length]());
       const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
+  }else if(j===5){
+    /* dunia vulkanik: gunung berapi, pegunungan, dataran lava, kristal, batu, pagar tali; papan judul jilid di kiri atas */
+    const v=(n,w)=>pmImg("jilid5/"+n,w),
+      sign=`<span style="position:relative;display:block;width:150px">${v("papan",150)}<b style="position:absolute;left:0;right:0;top:69%;transform:translateY(-50%);text-align:center;color:#fff;font-size:21px;font-weight:900;line-height:1">Iqro ${j}</b></span>`;
+    const lmk=[w=>v("dataran",150),w=>v("kristal",54),w=>v("kolam-lava",124),w=>v("mesa",72),w=>v("pagar-b",70)],lmw=[1,0,1,0,0];
+    const small=[()=>v("batu-kecil",40),()=>v("semak-b",48),()=>v("genangan-a",40),()=>v("batu-a",44),()=>v("kristal",30),()=>v("semak-a",72),()=>v("batu-b",44),()=>v("genangan-b",38),()=>v("pagar-a",60)];
+    deco=dc(40,128,v("pegunungan",172))+dc(86,84,v("gunung-api",122))+dc(28,62,sign)+dc(62,30,v("awan",62))+dc(8,150,v("awan",44))
+      +dc(14,H-BOT+50,v("batu-c",110))+dc(84,H-BOT+40,v("kristal",56))+dc(50,H-24,v("semak-a",84))+dc(78,H-70,v("batu-a",50))+dc(26,H-34,v("genangan-a",44));
+    pts.forEach(([x,y],i)=>{const k=Math.floor(i/5)%lmk.length;
+      if(i%5===2&&i>0&&i<N-2)deco+=dc(lmw[k]?(x>50?22:78):(x>50?13:87),y,lmk[k]());
+      if(i%9===5&&i<N-3)deco+=dc(x>50?6:94,y+44,v("tebing",190));
+      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
   }else{
   deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
   pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?3:97,y,pmImg("tree",100));
@@ -66,7 +78,7 @@ function pathMap(j){
   /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
   const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
   const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:${HB-BOT+8}px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
-  return `<div class="pm pw pmv${j===3?" pmgx":j===4?" pmmp":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
+  return `<div class="pm pw pmv${j===3?" pmgx":j===4?" pmmp":j===5?" pmvk":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
 }
 /* gulir ke level saat ini (dipanggil router, pemilih jilid, dan tombol melayang "Lanjut"); sm=true => halus */
 function pmScroll(sm){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:sm?"smooth":"auto"});setTimeout(pmGoUpd,sm?500:80)}
