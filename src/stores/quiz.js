@@ -35,7 +35,7 @@ function qzStart(kind){
   stopSeq();QZ={kind,jl,pn,qs,i:0,pick:-1,right:0,stars:0,fresh:[]};go("quiz");
 }
 function qzFinish(){
-  const n=QZ.qs.length,r=QZ.right,f=r/n,s=r===n?4:f>=.66?3:f>=.4?2:r>0?1:0,k=qzKey(),old=(iqQZ[k]||{}).s||0,before=BDG().filter(x=>x[2]).map(x=>x[0]);
+  const n=QZ.qs.length,r=QZ.right,f=r/n,ss=QZ.ends?QZ.ends.map((_,k)=>wzSec(QZ,k).pass).filter(Boolean).length:0,s=QZ.ends?(r===n?4:ss):(r===n?4:f>=.66?3:f>=.4?2:r>0?1:0),k=qzKey(),old=(iqQZ[k]||{}).s||0,before=BDG().filter(x=>x[2]).map(x=>x[0]);
   const was=qOk(k);QZ.stars=s;if(s>old){coins+=(s-old)*2;iqQZ[k]={s,r,n}}else if(!iqQZ[k])iqQZ[k]={s:0,r,n};
   QZ.unlock="";QZ.need="";if(lockOn){const now=qOk(k),nx=QZ.kind==="p"?(QZ.pn<JL[QZ.jl].n?"Halaman "+(QZ.pn+1):""):QZ.kind==="j"?(JL[QZ.jl+1]&&JL[QZ.jl+1].ok?"Iqro "+(QZ.jl+1):""):"";if(nx){if(now&&!was)QZ.unlock=nx+" terbuka! Alhamdulillah";else if(!now)QZ.need="Butuh minimal "+LOCK_MIN+" bintang untuk membuka "+nx}}
   saveQZ();QZ.fresh=BDG().filter(x=>x[2]&&!before.includes(x[0])).map(x=>x[0]);QZ.gain=Math.max(0,s-old);go("quizres");
@@ -48,8 +48,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="qzjilid")qzStart("j");
  if(a==="qztj")qzStart("t");
  if(a==="qzhear"&&QZ)say(QZ.qs[QZ.i].hear);
- if(a==="qzopt"&&QZ&&QZ.pick<0){const q=QZ.qs[QZ.i];QZ.pick=+d.i;if(q.opts[QZ.pick]===q.ans){QZ.right++;if(QZ.w){coins+=1;QZ.got=(QZ.got||0)+1}}render()}
- if(a==="qznext"&&QZ&&QZ.pick>=0){if(QZ.i+1>=QZ.qs.length)qzFinish();else{QZ.i++;QZ.pick=-1;if(QZ.w)QZ.ph=0;scrollTo(0,0);render()}}
+ if(a==="qzopt"&&QZ&&QZ.pick<0){const q=QZ.qs[QZ.i];QZ.pick=+d.i;(QZ.res=QZ.res||[])[QZ.i]=q.opts[QZ.pick]===q.ans;if(q.opts[QZ.pick]===q.ans){QZ.right++;if(QZ.w){coins+=1;QZ.got=(QZ.got||0)+1}}render()}
+ if(a==="qznext"&&QZ&&QZ.pick>=0){if(QZ.i+1>=QZ.qs.length)qzFinish();else if(QZ.w&&QZ.ends&&QZ.ends.includes(QZ.i)){QZ.brk=true;scrollTo(0,0);render()}else{QZ.i++;QZ.pick=-1;if(QZ.w)QZ.ph=0;scrollTo(0,0);render()}}
  if(a==="qzagain"&&QZ)QZ.w?wzStart(QZ.jl,QZ.pn):qzStart(QZ.kind)
  if(a==="qzdone"&&QZ)go(QZ.w?"books":QZ.kind==="p"?"reader":QZ.kind==="j"?"bookdetail":"tajwid");
  if(a==="tjtab"){tjTab=+d.i;render()}

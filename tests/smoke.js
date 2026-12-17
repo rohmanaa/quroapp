@@ -283,15 +283,15 @@ async function boot(base,store={},opt={}){
  ok("ketuk level saat ini langsung mulai (tanpa dialog)",e("S")==="wizard");
  ok("wizard terbuka (fase pelajari), tanpa menu bawah",e("S")==="wizard"&&e("QZ.w")===1&&e("QZ.ph")===0&&e("QZ.qs.length")>=1&&L1.w.document.querySelector("nav").style.display==="none");
  const wn=e("QZ.qs.length");let got=0;
- for(let i=0;i<wn;i++){L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
+ for(let i=0;i<wn;i++){for(let j=0,nc=L1.w.document.querySelectorAll('[data-cell]').length;j<nc;j++){L1.w.document.querySelectorAll('[data-cell]')[j].click();await sleep(5)}L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
   const ans=e("QZ.qs[QZ.i].ans"),idx=e("QZ.qs[QZ.i].opts.indexOf(QZ.qs[QZ.i].ans)");
   L1.w.document.querySelector('[data-act="qzopt"][data-i="'+idx+'"]').click();got++;await sleep(20);
-  L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30)}
+  L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30);if(e("QZ.brk"))L1.w.document.querySelector('[data-act="wzbrk"]').click();await sleep(20)}
  ok("semua benar: +1 koin per langkah",e("coins")>=wn&&got===wn);
  ok("selesai: bintang 4 tersimpan & Hal 2 terbuka",e("iqQZ['p1-1'].s")===4&&e("pgOpen(1,2)")===true&&e("S")==="quizres");
  e('go("bookdetail")');ok("peta: Hal 1 selesai (emas), Hal 2 jadi MULAI",/data-p="1"[^>]*class="pmn dn"/.test(L1.w.document.getElementById("app").innerHTML)&&/data-p="2"[^>]*class="pmn cur"/.test(L1.w.document.getElementById("app").innerHTML));
  e('go("books")');const BK_=L1.w.document.getElementById("app").innerHTML;
- ok("tab Iqro = peta dunia (bukan daftar kartu jilid)",/class="pm pw/.test(BK_)&&/Dunia 1/.test(BK_)&&!/Pilih jilid/.test(BK_)&&!/30 huruf hijaiyah/.test(BK_));
+ ok("tab Iqro = peta dunia (bukan daftar kartu jilid)",/class="pm pw/.test(BK_)&&/iq-bar/.test(BK_)&&/Sedang belajar/.test(BK_)&&/LOMPAT KE SINI/.test(BK_)&&!/Pilih jilid/.test(BK_)&&!/30 huruf hijaiyah/.test(BK_));
  L1.w.document.querySelector('[data-act="wd"][data-w="2"]').click();await sleep(60);
  ok("dunia 2 bisa dibuka langsung",e("jl")===2);
  L1.w.document.querySelector('#m [data-act="mclose"].btn')&&L1.w.document.querySelector('#m [data-act="mclose"].btn').click();

@@ -1,16 +1,24 @@
-/* Tab Iqro = peta belajar (dunia). Tiap jilid = satu "dunia", tiap halaman = satu level. Materi dasar ada di layar "materi". */
+/* Tab Iqro = peta belajar (dunia). Header: profil · progres jilid (ketuk = info jilid & sedang belajar apa) · koin.
+   Kartu bisa dibalik: depan = sedang belajar, belakang = halaman terakhir. Di bawah: lompat ke jilid berikutnya. */
+let iqFlip=false;
+const iqStars=p=>((iqQZ["p"+jl+"-"+p])||{}).s||0;
+const iqStarRow=s=>[1,2,3,4].map(i=>`<span class="${i<=s?"on":""}">${ic("star","w-5 h-5")}</span>`).join("");
 V.books=()=>{if(!JL[jl]||!JL[jl].ok||!jOpen(jl)){jl=1;pn=iqLast[1]||1}
- const o=JL[jl],h=CVH[jl-1],pct=jp(jl),cur=pmCur(jl),matOk=(()=>{try{return localStorage.getItem("iqro_materi_ok")==="1"}catch(e){return false}})();
- const nxt=(!matOk&&jl===1)?`<button data-go="materi" class="${card} w-full flex items-center gap-3 text-left mt-4 !p-3.5"><span class="w-10 h-10 rounded-xl bg-soft grid place-items-center shrink-0 text-brand">${ic("book","w-5 h-5")}</span><div class="flex-1"><b class="block">Mulai dari materi dasar</b><small class="text-mute text-xs">Kenali huruf dan harakat dulu sebelum Iqro 1</small></div><span class="text-brand">${ic("cr")}</span></button>`:"";
- const lanjut=!qOk("p"+jl+"-"+cur)?`<div id="pmgo" class="pmgo-w" data-dir="down"><div class="pmgo-i"><button data-act="pmgo" class="btn pmgo" aria-label="Lanjut ke halaman ${cur}" title="Lanjut: Halaman ${cur}">${ic("ar","w-6 h-6")}</button></div></div>`:"";
- const dn=Array.from({length:o.n},(_,i)=>qOk("p"+jl+"-"+(i+1))).filter(Boolean).length;
+ const o=JL[jl],pct=jp(jl),cur=pmCur(jl),last=Math.max(1,maxOpen(jl)),
+  matOk=(()=>{try{return localStorage.getItem("iqro_materi_ok")==="1"}catch(e){return false}})(),
+  nxt=(!matOk&&jl===1)?`<button data-go="materi" class="${card} w-full flex items-center gap-3 text-left mt-4 !p-3.5"><span class="w-10 h-10 rounded-xl bg-soft grid place-items-center shrink-0 text-brand">${ic("book","w-5 h-5")}</span><div class="flex-1"><b class="block">Mulai dari materi dasar</b><small class="text-mute text-xs">Kenali huruf dan harakat dulu sebelum Iqro 1</small></div><span class="text-brand">${ic("cr")}</span></button>`:"",
+  lanjut=!qOk("p"+jl+"-"+cur)?`<div id="pmgo" class="pmgo-w" data-dir="down"><div class="pmgo-i"><button data-act="pmgo" class="btn pmgo" aria-label="Lanjut ke halaman ${cur}" title="Lanjut: Halaman ${cur}">${ic("ar","w-6 h-6")}</button></div></div>`:"",
+  dn=Array.from({length:o.n},(_,i)=>qOk("p"+jl+"-"+(i+1))).filter(Boolean).length,
+  nj=(jl<6&&JL[jl+1]&&JL[jl+1].ok)?`<section class="iq-jump"><small>SELANJUTNYA</small><b>Iqro ${jl+1}</b><p>${JL[jl+1].n} halaman menunggumu. Yuk lanjut!</p><button data-act="wd" data-w="${jl+1}" class="iq-jbtn">LOMPAT KE SINI?</button></section>`:"";
  setTimeout(()=>{if(typeof pmGoUpd=="function")pmGoUpd()},60);
- return `<section class="cv iq-hd" style="background:linear-gradient(145deg,hsl(${h} 62% 58%),hsl(${h} 62% 36%))">
-<svg class="iq-sky" viewBox="0 0 240 100" aria-hidden="true"><g fill="#fff" opacity=".16"><path d="M88 100V66C88 44 104 34 120 18C136 34 152 44 152 66V100z"/><rect x="70" y="44" width="10" height="56"/><path d="M75 28l7 16H68z"/><rect x="160" y="44" width="10" height="56"/><path d="M165 28l7 16h-14z"/><rect x="40" y="70" width="22" height="30" rx="3"/><rect x="178" y="70" width="22" height="30" rx="3"/></g><g fill="#fff" opacity=".2"><circle cx="30" cy="22" r="8"/><circle cx="42" cy="18" r="11"/><circle cx="55" cy="24" r="8"/></g></svg>
-<div class="iq-top"><span class="iq-tag">Dunia ${jl}</span><button data-go="materi" class="iq-mat">${ic("book","w-5 h-5")}Materi</button></div>
-<h1 class="iq-t">Iqro ${jl}</h1>
-<p class="iq-p">Progress ${pct}% • ${dn} / ${o.n} Level</p>
-<img class="iq-mas" src="src/assets/img/ui/mascot-baca.webp" alt="" draggable="false">
-<div class="iq-jl">${[1,2,3,4,5,6].map(j=>{const lk=!JL[j].ok||!jOpen(j),on=j===jl,pr=jp(j);return `<button data-act="wd" data-w="${j}" class="relative min-w-0 flex flex-col items-center" style="${on?"transform:scale(1.1);z-index:1":""}${lk&&!on?";filter:grayscale(1);opacity:.55":""}" aria-label="Iqro ${j}, progres ${pr}%${lk?", terkunci":""}${on?", dipilih":""}"><span class="relative w-full" style="aspect-ratio:5/6"><img src="src/assets/iqro-badge/jilid-${j}.png" alt="" class="w-full h-full object-contain" draggable="false">${lk&&!on?`<span class="absolute top-0 -right-0.5 bg-white text-ink rounded-full p-0.5 shadow">${ic("lock","w-3 h-3")}</span>`:""}</span><span class="iq-seg"><span style="width:${Math.max(pr,on?4:0)}%"></span></span></button>`}).join("")}</div></section>
-<div class="iq-hint"><svg class="iq-hs" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l4 8.6 9.4 1.1-7 6.4 1.9 9.3L16 23.2 7.700 27.900l1.900-9.300-7-6.400 9.400-1.100z" fill="#FFC933" stroke="#F0A500" stroke-width="1.5" stroke-linejoin="round"/></svg><p>Selesaikan tiap level (minimal <b>★${LOCK_MIN}</b>) untuk membuka level berikutnya.</p><svg class="iq-hills" viewBox="0 0 160 60" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#fff" opacity=".85"><circle cx="118" cy="14" r="7"/><circle cx="130" cy="11" r="9"/><circle cx="143" cy="15" r="6"/></g><path d="M20 60C30 36 62 30 90 44C110 34 140 36 160 50V60z" fill="#8ED35B"/><path d="M60 60C75 46 100 44 118 54V60z" fill="#5FB944"/><circle cx="42" cy="44" r="9" fill="#5FB944"/><circle cx="52" cy="46" r="7" fill="#7BCB52"/></svg></div>
-${nxt}${pathMap(jl)}<div style="height:120px" aria-hidden="true"></div>${lanjut}`};
+ return `<div class="iq-bar"><button data-go="profil" class="iq-av" aria-label="Profil">${ic("user","w-6 h-6")}</button><button data-act="iqinfo" class="iq-pill" aria-label="Iqro ${jl}, ${pct} persen selesai">${ic("book","w-5 h-5")}<b>Iqro ${jl}</b><small>${pct}%</small></button><span class="iq-coin" aria-label="${coins} koin">${coin("w-6 h-6")}<b>${coins}</b></span></div>
+<div class="iq-flipw"><div class="iq-flip ${iqFlip?"on":""}">
+ <button data-act="iqflip" class="iq-face iq-front" aria-label="Lihat halaman terakhir"><small>Sedang belajar</small><b>Iqro ${jl} · Halaman ${cur}</b><i class="bar"><span style="width:${pct}%"></span></i><em>Ketuk untuk halaman terakhir</em></button>
+ <button data-act="iqflip" class="iq-face iq-back" aria-label="Kembali ke sedang belajar"><small>Halaman terakhir</small><b>Iqro ${jl} · Halaman ${last}</b><span class="iq-st">${iqStarRow(iqStars(last))}</span><em>Ketuk untuk kembali</em></button>
+</div></div>
+${nxt}${pathMap(jl)}${nj}<div style="height:120px" aria-hidden="true"></div>${lanjut}`};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act=iqflip],[data-act=iqinfo]");if(!t)return;
+ if(t.dataset.act==="iqflip"){iqFlip=!iqFlip;render();return}
+ const cur=pmCur(jl);
+ modal({t:"Iqro "+jl+" · "+jp(jl)+"%",p:"Kamu sedang belajar Halaman "+cur+". Lanjut dari sini?",b:"Nanti",y:"Lanjut belajar",ok:()=>wzStart(jl,cur)});
+});

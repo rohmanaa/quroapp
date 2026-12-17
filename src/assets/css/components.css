@@ -216,3 +216,29 @@ html.lite body::before{display:none}
 .pmgx .pmn:active{box-shadow:inset 0 0 0 3px var(--nr),0 1px 0 rgba(8,4,40,.5)}
 .pmgx .pmn.lk{background:#CBC9D8;box-shadow:inset 0 0 0 3px #F1F0F8,0 5px 0 rgba(8,4,40,.5)}
 .pmgx .pmlk img{filter:brightness(0)}
+
+/* Iqro (tab): header profil · progres jilid · koin, kartu bisa dibalik, lompat ke jilid berikutnya */
+body.iq-tab header.mb-5{display:none}
+.iq-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+.iq-av{width:2.9rem;height:2.9rem;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--brand);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);flex:none}
+.iq-pill{display:flex;align-items:center;gap:.4rem;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.45rem .9rem;box-shadow:0 3px 0 var(--line);font-weight:900;color:var(--ink);white-space:nowrap}
+.iq-pill small{color:var(--brand);font-weight:900}
+.iq-coin{display:flex;align-items:center;gap:.3rem;border-radius:99px;padding:.4rem .75rem;background:#FFF4D1;color:#8A5A00;box-shadow:0 3px 0 #F0C75E;font-weight:900;flex:none}
+.iq-flipw{perspective:1000px;margin-bottom:.5rem}
+.iq-flip{position:relative;width:100%;min-height:9.5rem;transition:transform .5s;transform-style:preserve-3d}
+.iq-flip.on{transform:rotateY(180deg)}
+.iq-face{position:absolute;inset:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:1.1rem 1.2rem;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
+.iq-front{background:var(--brand);color:var(--on);box-shadow:0 6px 0 var(--bd)}
+.iq-back{transform:rotateY(180deg);background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.iq-flip.on .iq-front{pointer-events:none}.iq-flip:not(.on) .iq-back{pointer-events:none}
+.iq-face small{font-size:.75rem;font-weight:900;opacity:.9;text-transform:none}
+.iq-face b{font-size:1.35rem;font-weight:900;line-height:1.2}
+.iq-face em{font-style:normal;font-size:.75rem;font-weight:800;opacity:.85}
+.iq-face .bar{display:block;height:.6rem;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
+.iq-face .bar span{display:block;height:100%;background:#fff;border-radius:99px}
+.iq-st{display:flex;gap:.2rem}.iq-st span{color:var(--line)}.iq-st span.on{color:#FFC933}
+.iq-jump{margin-top:1.5rem;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:1rem;box-shadow:0 5px 0 var(--line);text-align:center}
+.iq-jump small{display:inline-block;background:var(--soft);color:var(--mute);border-radius:99px;padding:.2rem .7rem;font-weight:900;font-size:.72rem}
+.iq-jump b{display:block;margin-top:.5rem;font-size:1.3rem;font-weight:900}
+.iq-jump p{color:var(--mute);font-weight:700;font-size:.85rem;margin-top:.2rem}
+.iq-jbtn{display:block;width:100%;margin-top:.8rem;border-radius:18px;border:2px solid var(--line);padding:.8rem;font-weight:900;color:#1CB0F6;background:var(--card);box-shadow:0 4px 0 var(--line)}
