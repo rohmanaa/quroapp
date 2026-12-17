@@ -9,6 +9,7 @@ V.home=()=>{
   const HUE=[132,205,34];
   return `
 <section class="hero hm-hero">
+  <div class="hm-bush" aria-hidden="true"><img class="b1" src="src/assets/img/ui/semak-besar.webp" alt="" draggable="false"><img class="b2" src="src/assets/img/ui/semak-kecil.webp" alt="" draggable="false"><img class="b3" src="src/assets/img/ui/semak-bunga.webp" alt="" draggable="false"></div>
   <div class="hm-hl">
     <p class="hm-hi">Assalamu’alaikum,</p>
     <h1 class="hm-nm">Ahlan, ${esc(U.name)}!</h1>
@@ -37,7 +38,7 @@ V.home=()=>{
 <section class="hm-cheer">
   <div class="hm-cm">${mas("w-full","senang")}</div>
   <p>${n>0?esc(streakTxt(n)):"Yuk, mulai belajar hari ini!"}</p>
-  <span class="hm-leaf" aria-hidden="true"><i></i><i></i></span>
+  <img class="hm-leaf" src="src/assets/img/ui/semak-bunga.webp" alt="" draggable="false">
 </section>
 ${absen()}
 <h2 class="hm-h mt-6 mb-3">Aktivitas terakhir</h2>
