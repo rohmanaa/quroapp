@@ -19,7 +19,6 @@ V.home=()=>{
       <b class="hm-pc">${pj}%</b>
       <div class="hm-bar" role="progressbar" aria-valuenow="${pj}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pj}%"></span></div>
     </div>
-    <button data-act="wzcont" class="btn btn-w hm-cta">Lanjut belajar ${ic("ar","w-4 h-4")}</button>
   </div>
   <div class="hm-mas">${mas("w-full","senang")}</div>
 </section>

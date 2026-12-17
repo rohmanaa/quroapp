@@ -69,7 +69,6 @@ html.lite body::before{display:none}
 .hm-dv{width:1px;align-self:stretch;background:#D6E8D0;margin:.1rem 0}
 .hm-pc{font-size:1.25rem;font-weight:900;color:var(--brand);line-height:1}
 .hm-bar{grid-column:1/-1;height:.6rem;border-radius:99px;background:#DCEFD5;overflow:hidden}.hm-bar span{display:block;height:100%;min-width:.6rem;border-radius:99px;background:var(--brand)}
-.hm-cta{margin-top:.8rem;width:100%;padding:.7rem 1rem!important;white-space:nowrap}
 .hm-mas{position:absolute!important;right:.4rem;bottom:2.6rem;width:33%;pointer-events:none}
 .hm-mas img{width:100%;height:auto}
 .hm-tg{position:relative;display:flex;flex-direction:column;padding:.9rem!important}
