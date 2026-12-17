@@ -6,7 +6,7 @@ const pmCur=j=>{const n=JL[j].n;for(let p=1;p<=n;p++)if(pgOpen(j,p)&&!qOk("p"+j+
 const PM_IMG="src/assets/img/iqro-map/";
 /* tema tiap jilid: a/b = tanah atas/bawah, pe = tepi jalan, pf = isi jalan */
 const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",b:"#3CA5E8",pe:"#12414A",pf:"#FCEFCB",nb:"#5BC8FB",nbd:"#0F3F4A",nn:"#0B3A4A",nr:"#E6F6FF",bb:"#1E88D8",sh:"rgba(0,70,140,.12)"},
- 3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#FFD59A",b:"#F59A3A",pe:"#A4531A",pf:"#FFF0CB"},
+ 3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#FFB04A",b:"#FD9A2E",pe:"#7A3A12",pf:"#FCEBC8",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#E8590C",sh:"rgba(190,80,0,.12)"},
  5:{a:"#FFB39B",b:"#E0533A",pe:"#7A2A1C",pf:"#FCE7D6"},6:{a:"#D9FBF7",b:"#7EDBD0",pe:"#2E8F8A",pf:"#EAFBFA"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
 function pathMap(j){
@@ -44,6 +44,15 @@ function pathMap(j){
       +dc(8,H-6,g("awan-a",132))+dc(92,H-4,lite(150))+dc(21,H-BOT+42,g("roket",116))+dc(85,H-BOT+52,g("galaksi",96));
     pts.forEach(([x,y],i)=>{if(i%5===2&&i>3&&i<N-4)deco+=dc(x>50?14:86,y,g(isl[Math.floor(i/5)%3],100));
       const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
+  }else if(j===4){
+    /* dunia maple (musim gugur Jepang): gunung, bukit, kuil, pohon maple, gerbang torii, jembatan + kolam, semak, daun gugur */
+    const m=(n,w)=>pmImg("jilid4/"+n,w),lm=[()=>m("torii",84),()=>m("jembatan-kolam",132),()=>m("kuil",92),()=>m("pohon",112)];
+    const small=[()=>m("daun-a",28),()=>m("daun-b",26),()=>m("semak-c",52),()=>m("daun-c",30),()=>m("semak-b",54),()=>m("daun-b",24),()=>m("semak-a",84),()=>m("daun-a",24)];
+    deco=dc(27,118,m("bukit",160))+dc(64,112,m("gunung",118))+dc(44,30,m("awan",72))+dc(86,22,m("awan",52))
+      +dc(20,84,m("kuil",98))+dc(90,72,m("pohon",116))
+      +dc(10,H-BOT+40,m("pohon",110))+dc(88,H-BOT+62,m("torii",84))+dc(50,H-30,m("semak-a",90))+dc(30,H-70,m("daun-c",30))+dc(72,H-46,m("daun-a",26));
+    pts.forEach(([x,y],i)=>{if(i%5===2&&i>0&&i<N-2)deco+=dc(x>50?14:86,y,lm[Math.floor(i/5)%lm.length]());
+      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
   }else{
   deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
   pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?3:97,y,pmImg("tree",100));
@@ -57,7 +66,7 @@ function pathMap(j){
   /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
   const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
   const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:${HB-BOT+8}px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
-  return `<div class="pm pw pmv${j===3?" pmgx":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
+  return `<div class="pm pw pmv${j===3?" pmgx":j===4?" pmmp":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
 }
 /* gulir ke level saat ini (dipanggil router, pemilih jilid, dan tombol melayang "Lanjut"); sm=true => halus */
 function pmScroll(sm){const el=document.querySelector(".pmn.cur");if(el&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:sm?"smooth":"auto"});setTimeout(pmGoUpd,sm?500:80)}
