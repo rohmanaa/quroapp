@@ -1,9 +1,11 @@
 /* Tab Iqro = peta belajar (dunia). Header: profil · progres jilid (ketuk = info jilid & sedang belajar apa) · koin.
    Kartu bisa dibalik: depan = sedang belajar, belakang = halaman terakhir. Di bawah: lompat ke jilid berikutnya. */
 /* baris pilihan jilid + info jilid di atas peta (referensi): chip Iqro 1-6, lalu nama dunia dan jumlah level/bintang */
-function iqStrip(dn,n){let tot=0;for(let p=1;p<=n;p++)tot+=((iqQZ["p"+jl+"-"+p])||{}).s||0;
- return `<div class="iq-strip" role="tablist" aria-label="Daftar jilid Iqro">${[1,2,3,4,5,6].map(j=>`<button data-act="wd" data-w="${j}" class="iq-chip ${j===jl?"on":""}" style="background:${PMT[j].a};color:${j===3?"#fff":"#3A2A10"}" aria-label="Iqro ${j}"${j===jl?' aria-selected="true"':""}><img src="src/assets/iqro-badge/jilid-${j}.png" alt="" draggable="false"><b>Iqro ${j}</b></button>`).join("")}</div>
- <div class="iq-info"><div class="iq-ij"><img src="src/assets/iqro-badge/jilid-${jl}.png" alt="" draggable="false"><div><b>Iqro ${jl}</b><small>Dunia ${JNAME[jl]}</small></div></div><div class="iq-lv"><span>${dn} / ${n} Level</span>${ic("star","w-4 h-4")}<span>${tot}</span></div></div>`}
+function iqStrip(dn,n){return `<div class="iq-info"><button data-act="jdet" class="iq-ij" aria-label="Detail Iqro ${jl}"><img src="src/assets/iqro-badge/jilid-${jl}.png" alt="" draggable="false"><div><b>Iqro ${jl}</b><small>Dunia ${JNAME[jl]}</small></div></button><div class="iq-lv"><span>${dn} / ${n} Level</span>${ic("star","w-4 h-4")}<span>${tot_(n)}</span></div></div>`}
+/* jumlah bintang semua level di jilid ini */
+function tot_(n){let t=0;for(let p=1;p<=n;p++)t+=((iqQZ["p"+jl+"-"+p])||{}).s||0;return t}
+/* kartu "Selanjutnya" di luar peta: lompat ke jilid berikutnya */
+function iqNext(){return (jl<6&&JL[jl+1]&&JL[jl+1].ok)?`<section class="iq-jump"><small>SELANJUTNYA</small><b>Lanjut ke Iqro ${jl+1}</b><button data-act="wd" data-w="${jl+1}" class="iq-jbtn">LOMPAT KE SINI?</button></section>`:""}
 V.books=()=>{if(!JL[jl]||!JL[jl].ok||!jOpen(jl)){jl=1;pn=iqLast[1]||1}
  const o=JL[jl],pct=jp(jl),cur=pmCur(jl),
   matOk=(()=>{try{return localStorage.getItem("iqro_materi_ok")==="1"}catch(e){return false}})(),
@@ -13,8 +15,9 @@ V.books=()=>{if(!JL[jl]||!JL[jl].ok||!jOpen(jl)){jl=1;pn=iqLast[1]||1}
 
  setTimeout(()=>{if(typeof pmGoUpd=="function")pmGoUpd()},60);
  return `${iqPick?jpickHTML():""}
-${iqStrip(dn,o.n)}${nxt}${pathMap(jl)}<div style="height:120px" aria-hidden="true"></div>${lanjut}`};
-document.addEventListener("click",e=>{const j=e.target.closest("[data-act=jpick-sel]"),dn=e.target.closest("[data-act=jdone]"),op=e.target.closest("[data-act=jpick-open]"),cl=e.target.closest("[data-act=jpick-x]");
+${iqStrip(dn,o.n)}${nxt}${pathMap(jl)}${iqNext()}<div style="height:120px" aria-hidden="true"></div>${lanjut}`};
+document.addEventListener("click",e=>{const jd=e.target.closest("[data-act=jdet]");if(jd){go("jdetail");return}
+ const j=e.target.closest("[data-act=jpick-sel]"),dn=e.target.closest("[data-act=jdone]"),op=e.target.closest("[data-act=jpick-open]"),cl=e.target.closest("[data-act=jpick-x]");
  if(op){iqPick=true;render();return}
  if(cl){iqPick=false;render();return}
  if(j){jl=+j.dataset.w;pn=iqLast[jl]||1;iqPick=false;render();pmScroll();return}
