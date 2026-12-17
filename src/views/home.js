@@ -1,7 +1,7 @@
-/* Beranda: tata letak mengikuti referensi (hero ringkas, streak, absen, aktivitas terakhir, Jelajahi). Header (logo, koin, lonceng) ada di shell index.html. */
+/* Beranda: tata letak mengikuti referensi (hero, target + streak, semangat, absen, aktivitas terakhir, Jelajahi). Header (logo, koin, lonceng) ada di shell index.html. */
 V.home=()=>{
   const n=streakN(),fl=aiPick(n,0).fl;
-  const pj=jp(jl),last=Math.max(1,maxOpen(jl));
+  const pj=jp(jl),last=Math.max(1,maxOpen(jl)),mn=todayMin(),sisa=Math.max(0,goal-mn);
   const ts=+localStorage.getItem("iqro_lastts")||0,mnt=ts?Math.max(0,Math.floor((Date.now()-ts)/60000)):-1;
   const ago=mnt<0?"":mnt<1?"baru saja":mnt<60?mnt+" menit yang lalu":mnt<1440?Math.floor(mnt/60)+" jam yang lalu":Math.floor(mnt/1440)+" hari yang lalu";
   const actTxt=maxOpen(jl)>0?(ago?"Selesai "+ago:"Terakhir dibuka"):"Belum ada aktivitas";
@@ -12,23 +12,32 @@ V.home=()=>{
   <div class="hm-hl">
     <p class="hm-hi">Assalamu’alaikum,</p>
     <h1 class="hm-nm">Ahlan, ${esc(U.name)}!</h1>
-    <div class="hm-prog">
+    <button data-go="reader" class="hm-prog" aria-label="Lanjutkan Iqro ${jl} halaman ${pn}, progres ${pj} persen">
       <span class="hm-bk">${ic("book","w-7 h-7")}</span>
-      <div class="hm-pt"><b>Iqro ${jl}</b><small>Halaman ${pn}</small></div>
+      <span class="hm-pt"><b>Iqro ${jl}</b><small>Halaman ${pn}</small></span>
       <i class="hm-dv"></i>
       <b class="hm-pc">${pj}%</b>
-      <div class="hm-bar" role="progressbar" aria-valuenow="${pj}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pj}%"></span></div>
-    </div>
+      ${ic("cr","w-4 h-4 shrink-0")}
+    </button>
   </div>
   <div class="hm-mas">${mas("w-full","senang")}</div>
 </section>
-<section class="${card} hm-sk mt-3">
-  ${fire}
-  <div class="min-w-0 flex-1">
-    <div class="hm-skr"><b class="hm-skn">${n} hari</b><small class="hm-skl">Streak</small></div>
-    <small class="block text-xs font-bold ${n>0?"text-brand":"text-mute"} leading-snug">${n>0?esc(streakTxt(n)):"Mulai belajar hari ini"}</small>
-  </div>
-  ${fzOwned()?`<span class="hm-fz">${ic("snow","w-3.5 h-3.5")}Pembeku <b>${fzOwned()}</b></span>`:""}
+<div class="hm-duo">
+  <button data-go="target" class="${card} hm-tg">
+    <span class="hm-tgh">${ic("target","w-4 h-4 shrink-0")}Target hari ini</span>
+    <span class="hm-tgm"><span class="hm-tgn">${mn} <small>/ ${goal} menit</small></span>${hmGift("hm-tgg")}</span>
+    <small class="hm-tgs">${ic(sisa?"clock":"check","w-3.5 h-3.5 shrink-0")}${sisa?`Sisa ${sisa} menit`:"Tercapai!"}</small>
+  </button>
+  <button data-go="progress" class="${card} hm-sk">
+    ${fire}
+    <span class="min-w-0"><b class="hm-skn">${n} hari</b><small class="hm-skl">Streak</small>
+    ${fzOwned()?`<span class="hm-fz">${ic("snow","w-3 h-3")}Pembeku <span>${fzOwned()}</span></span>`:""}</span>
+  </button>
+</div>
+<section class="hm-cheer">
+  <div class="hm-cm">${mas("w-full","senang")}</div>
+  <p>${n>0?esc(streakTxt(n)):"Yuk, mulai belajar hari ini!"}</p>
+  <span class="hm-leaf" aria-hidden="true"><i></i><i></i></span>
 </section>
 ${absen()}
 <h2 class="hm-h mt-6 mb-3">Aktivitas terakhir</h2>
