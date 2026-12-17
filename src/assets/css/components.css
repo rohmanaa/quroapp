@@ -250,3 +250,12 @@ body.iq-tab header.mb-5{display:none}
 .pmj small{font-size:.66rem;font-weight:900;color:var(--mute)}
 .pmj b{font-size:1rem;font-weight:900}
 .pmj span{font-size:.75rem;font-weight:900;color:#1CB0F6}
+/* Pemilih jilid (drawer turun dari atas) */
+.jd-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+.jd{position:fixed;top:0;left:0;right:0;z-index:61;background:var(--card);border-radius:0 0 32px 32px;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem 1.25rem;box-shadow:0 8px 0 var(--line);max-height:85dvh;overflow:auto;animation:jdIn .25s ease-out}
+@keyframes jdIn{from{transform:translateY(-100%)}to{transform:none}}
+.jd-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.jd-g{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;max-width:28rem;margin:0 auto}
+.jd-c{border-radius:22px;padding:.8rem .5rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;border:3px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.jd-c.on{border-color:#FFB72B}
+.jd-c img{width:4.5rem;height:4.5rem;object-fit:contain}
