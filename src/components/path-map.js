@@ -6,8 +6,8 @@ const pmCur=j=>{const n=JL[j].n;for(let p=1;p<=n;p++)if(pgOpen(j,p)&&!qOk("p"+j+
 const PM_IMG="src/assets/img/iqro-map/";
 /* tema tiap jilid: a/b = tanah atas/bawah, pe = tepi jalan, pf = isi jalan */
 const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",b:"#3CA5E8",pe:"#12414A",pf:"#FCEFCB",nb:"#5BC8FB",nbd:"#0F3F4A",nn:"#0B3A4A",nr:"#E6F6FF",bb:"#1E88D8",sh:"rgba(0,70,140,.12)"},
- 3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#CFE8FF",b:"#9CCBF3",pe:"#8DBBE0",pf:"#FFFFFF"},
- 5:{a:"#A9DB8F",b:"#4E9E68",pe:"#8F7448",pf:"#EBD8A8"},6:{a:"#EEF3F9",b:"#B5C4D8",pe:"#93A3BA",pf:"#FFFFFF"}};
+ 3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#FFD59A",b:"#F59A3A",pe:"#A4531A",pf:"#FFF0CB"},
+ 5:{a:"#FFB39B",b:"#E0533A",pe:"#7A2A1C",pf:"#FCE7D6"},6:{a:"#D9FBF7",b:"#7EDBD0",pe:"#2E8F8A",pf:"#EAFBFA"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];

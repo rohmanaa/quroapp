@@ -8,9 +8,12 @@ V.books=()=>{if(!JL[jl]||!JL[jl].ok||!jOpen(jl)){jl=1;pn=iqLast[1]||1}
   dn=Array.from({length:o.n},(_,i)=>qOk("p"+jl+"-"+(i+1))).filter(Boolean).length;
 
  setTimeout(()=>{if(typeof pmGoUpd=="function")pmGoUpd()},60);
- return `<div class="iq-bar"><button data-go="profil" class="iq-av" aria-label="Profil">${ic("user","w-6 h-6")}</button><button data-act="iqinfo" class="iq-pill" aria-label="Iqro ${jl}, ${pct} persen selesai">${ic("book","w-5 h-5")}<b>Iqro ${jl}</b><small>${pct}%</small></button><span class="iq-coin" aria-label="${coins} koin">${coin("w-6 h-6")}<b>${coins}</b></span></div>
+ return `<div class="iq-bar"><button data-go="profil" class="iq-av" aria-label="Profil">${ic("user","w-6 h-6")}</button><button data-go="jpick" class="iq-pill" aria-label="Iqro ${jl}, ${pct} persen selesai">${ic("book","w-5 h-5")}<b>Iqro ${jl}</b><small>${pct}%</small></button><span class="iq-coin" aria-label="${coins} koin">${coin("w-6 h-6")}<b>${coins}</b></span></div>
 ${nxt}${pathMap(jl)}<div style="height:120px" aria-hidden="true"></div>${lanjut}`};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-act=iqinfo]");if(!t)return;
+document.addEventListener("click",e=>{const j=e.target.closest("[data-act=jpick]"),dn=e.target.closest("[data-act=jdone]");
+ if(j){jl=+j.dataset.w;pn=iqLast[jl]||1;go("jdetail");return}
+ if(dn){const nx=+dn.dataset.next;if(nx){jl=nx;pn=1;QZ=null;go("books")}else{QZ=null;go("books")}return}
+ const t=e.target.closest("[data-act=iqinfo]");if(!t)return;
  const cur=pmCur(jl);
  modal({t:"Iqro "+jl+" · "+jp(jl)+"%",p:"Kamu sedang belajar Halaman "+cur+". Lanjut dari sini?",b:"Nanti",y:"Lanjut belajar",ok:()=>wzStart(jl,cur)});
 });
