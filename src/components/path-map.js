@@ -9,6 +9,18 @@ const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",
  3:{a:"#3A2399",b:"#1C1360",pe:"#120B3F",pf:"#FFF0CB",nb:"#27A5F5",nbd:"#140D45",nn:"#0C1033",nr:"#FFFFFF",bb:"#5B35D5",sh:"rgba(150,120,255,.14)"},4:{a:"#FFB04A",b:"#FD9A2E",pe:"#7A3A12",pf:"#FCEBC8",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#E8590C",sh:"rgba(190,80,0,.12)"},
  5:{a:"#FD7C26",b:"#FA6E1C",pe:"#6A2A14",pf:"#FDEACA",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#D63A1C",sh:"rgba(120,30,0,.14)"},6:{a:"#D6F1FC",b:"#9ED8F2",pe:"#6F4A2B",pf:"#FDEBC4",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#1E88D8",sh:"rgba(0,90,160,.12)"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
+/* dekor dunia bertema: top [x%,y,aset,lebar] (tetap di atas y=140 supaya tidak menabrak gelembung MULAI), bot [x%,y dari dasar,aset,lebar], lm = landmark (lebar <=104), sm = serakan kecil */
+const PMW={
+  4:{top:[[27,100,"bukit",150],[62,96,"gunung",110],[45,26,"awan",70],[84,22,"awan",52],[20,70,"kuil",92],[88,64,"pohon",108]],
+    bot:[[12,-110,"pohon",104],[88,-90,"torii",80],[50,-30,"semak-a",84],[30,-70,"daun-c",28]],
+    lm:[["torii",84],["jembatan-kolam",104],["kuil",92],["pohon",104]],sm:[["daun-a",26],["daun-b",24],["semak-c",50],["daun-c",28]]},
+  5:{top:[[38,98,"pegunungan",168],[86,76,"gunung-api",118],[60,28,"awan",60],[10,60,"awan",44]],
+    bot:[[14,-110,"batu-c",100],[86,-100,"kristal",56],[50,-28,"semak-a",80],[28,-34,"genangan-a",40]],
+    lm:[["kristal",58],["mesa",72],["kolam-lava",100],["dataran",104],["pagar-b",70]],sm:[["batu-kecil",38],["semak-b",46],["batu-a",42],["genangan-a",38]]},
+  6:{top:[[40,100,"gunung",150],[68,30,"awan-a",64],[14,44,"awan-b",44],[10,92,"pinus-a",54],[85,88,"iglu",96]],
+    bot:[[14,-110,"pinus-a",60],[25,-94,"pinus-b",42],[86,-104,"kristal-a",58],[50,-28,"bukit-kecil",76]],
+    lm:[["iglu",92],["pinus-a",62],["air-terjun",96],["kristal-a",58],["balok",96],["kolam",100]],sm:[["pinus-b",38],["kristal-b",30],["bukit-kecil",52],["kepingan",22]]}
+};
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];
   for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
@@ -44,39 +56,14 @@ function pathMap(j){
       +dc(8,H-6,g("awan-a",132))+dc(92,H-4,lite(150))+dc(21,H-BOT+42,g("roket",116))+dc(85,H-BOT+52,g("galaksi",96));
     pts.forEach(([x,y],i)=>{if(i%5===2&&i>3&&i<N-4)deco+=dc(x>50?14:86,y,g(isl[Math.floor(i/5)%3],100));
       const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
-  }else if(j===4){
-    /* dunia maple (musim gugur Jepang): gunung, bukit, kuil, pohon maple, gerbang torii, jembatan + kolam, semak, daun gugur */
-    const m=(n,w)=>pmImg("jilid4/"+n,w),lm=[()=>m("torii",84),()=>m("jembatan-kolam",132),()=>m("kuil",92),()=>m("pohon",112)];
-    const small=[()=>m("daun-a",28),()=>m("daun-b",26),()=>m("semak-c",52),()=>m("daun-c",30),()=>m("semak-b",54),()=>m("daun-b",24),()=>m("semak-a",84),()=>m("daun-a",24)];
-    deco=dc(27,118,m("bukit",160))+dc(64,112,m("gunung",118))+dc(44,30,m("awan",72))+dc(86,22,m("awan",52))
-      +dc(20,84,m("kuil",98))+dc(90,72,m("pohon",116))
-      +dc(10,H-BOT+40,m("pohon",110))+dc(88,H-BOT+62,m("torii",84))+dc(50,H-30,m("semak-a",90))+dc(30,H-70,m("daun-c",30))+dc(72,H-46,m("daun-a",26));
-    pts.forEach(([x,y],i)=>{if(i%5===2&&i>0&&i<N-2)deco+=dc(x>50?14:86,y,lm[Math.floor(i/5)%lm.length]());
-      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
-  }else if(j===5){
-    /* dunia vulkanik: gunung berapi, pegunungan, dataran lava, kristal, batu, pagar tali; papan judul jilid di kiri atas */
-    const v=(n,w)=>pmImg("jilid5/"+n,w),
-      sign=`<span style="position:relative;display:block;width:150px">${v("papan",150)}<b style="position:absolute;left:0;right:0;top:69%;transform:translateY(-50%);text-align:center;color:#fff;font-size:21px;font-weight:900;line-height:1">Iqro ${j}</b></span>`;
-    const lmk=[w=>v("dataran",150),w=>v("kristal",54),w=>v("kolam-lava",124),w=>v("mesa",72),w=>v("pagar-b",70)],lmw=[1,0,1,0,0];
-    const small=[()=>v("batu-kecil",40),()=>v("semak-b",48),()=>v("genangan-a",40),()=>v("batu-a",44),()=>v("kristal",30),()=>v("semak-a",72),()=>v("batu-b",44),()=>v("genangan-b",38),()=>v("pagar-a",60)];
-    deco=dc(40,128,v("pegunungan",172))+dc(86,84,v("gunung-api",122))+dc(28,62,sign)+dc(62,30,v("awan",62))+dc(8,150,v("awan",44))
-      +dc(14,H-BOT+50,v("batu-c",110))+dc(84,H-BOT+40,v("kristal",56))+dc(50,H-24,v("semak-a",84))+dc(78,H-70,v("batu-a",50))+dc(26,H-34,v("genangan-a",44));
-    pts.forEach(([x,y],i)=>{const k=Math.floor(i/5)%lmk.length;
-      if(i%5===2&&i>0&&i<N-2)deco+=dc(lmw[k]?(x>50?22:78):(x>50?13:87),y,lmk[k]());
-      if(i%9===5&&i<N-3)deco+=dc(x>50?6:94,y+44,v("tebing",190));
-      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
-  }else if(j===6){
-    /* dunia es: pegunungan salju, iglu, pinus bersalju, kristal es, dataran es, air terjun; papan judul jilid di kiri atas */
-    const v=(n,w)=>pmImg("jilid6/"+n,w),
-      sign=`<span style="position:relative;display:block;width:150px">${v("papan",150)}<b style="position:absolute;left:38%;right:3%;top:65%;transform:translateY(-50%);text-align:center;color:#fff;font-size:20px;font-weight:900;line-height:1">Iqro ${j}</b></span>`;
-    const lmk=[()=>v("dataran-a",150),()=>v("iglu",92),()=>v("air-terjun",110),()=>v("pinus-a",62),()=>v("balok",110),()=>v("kristal-a",58),()=>v("kolam",112)],lmw=[1,0,1,0,1,0,1];
-    const small=[()=>v("pinus-b",40),()=>v("kristal-b",32),()=>v("bukit-kecil",56),()=>v("kepingan",24),()=>v("kubus",28),()=>v("pagar-a",58),()=>v("pinus-b",36),()=>v("bukit-salju",70)];
-    deco=dc(42,124,v("gunung",172))+dc(28,62,sign)+dc(74,30,v("awan-a",64))+dc(92,58,v("awan-b",40))+dc(84,92,v("iglu",100))+dc(66,104,v("pinus-a",62))
-      +dc(14,H-BOT+46,v("pinus-a",64))+dc(25,H-BOT+62,v("pinus-b",44))+dc(84,H-BOT+40,v("kristal-a",62))+dc(50,H-26,v("bukit-kecil",80))+dc(80,H-72,v("kubus",34))+dc(28,H-76,v("kepingan",26));
-    pts.forEach(([x,y],i)=>{const k=Math.floor(i/5)%lmk.length;
-      if(i%5===2&&i>0&&i<N-2)deco+=dc(lmw[k]?(x>50?22:78):(x>50?13:87),y,lmk[k]());
-      if(i%9===5&&i<N-3)deco+=dc(x>50?6:94,y+44,v("dataran-b",120));
-      const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
+  }else if(PMW[j]){
+    /* dunia bertema (Iqro 4-6): latar atas, satu landmark tiap 5 level di sisi seberang simpul, serakan kecil teratur di tepi, hiasan bawah */
+    const W=PMW[j],im=(n,w)=>pmImg("jilid"+j+"/"+n,w);
+    deco=W.top.map(([x,y,n,w])=>dc(x,y,im(n,w))).join("")+W.bot.map(([x,dy,n,w])=>dc(x,H+dy,im(n,w))).join("");
+    pts.forEach(([x,y],i)=>{
+      if(i%5===2&&i>0&&i<N-2){const[n,w]=W.lm[Math.floor(i/5)%W.lm.length];deco+=dc(x>50?17:83,y,im(n,w))}
+      else if(i%2===1&&i<N-1){const[n,w]=W.sm[(i>>1)%W.sm.length];deco+=dc((x>50?8+rnd()*5:87+rnd()*5).toFixed(1),(y+(rnd()-.5)*20).toFixed(0),im(n,w))}
+    });
   }else{
   deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
   pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?3:97,y,pmImg("tree",100));
