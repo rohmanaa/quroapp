@@ -176,6 +176,7 @@ html.lite body::before{display:none}
 .pmm{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-50%)}
 .pmc{position:absolute;z-index:3;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:20px;display:grid;place-items:center;padding:0;cursor:pointer;background:#FFE9A8;border:3.5px solid #D98A00;box-shadow:0 5px 0 #D98A00}
 .pmc:active{transform:translateY(4px);box-shadow:0 1px 0 #D98A00}
+.pmc img{object-fit:contain}
 .pmc.lk{background:#E8E4DA;border-color:#B7C3B1;box-shadow:0 5px 0 #AEBBA8;filter:grayscale(1);opacity:.9}
 .pmc.op{background:#EFE9D2;border-color:#CFC7A6;box-shadow:0 5px 0 #BDB58F;color:#8F8760;opacity:.8}
 .pmc.rd{animation:pmw 1.3s infinite}
