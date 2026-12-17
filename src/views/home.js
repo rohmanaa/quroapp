@@ -1,7 +1,7 @@
-/* Beranda: tata letak mengikuti referensi (hero, target, streak, absen, aktivitas terakhir, Jelajahi). Header (logo, koin, lonceng) ada di shell index.html. */
+/* Beranda: tata letak mengikuti referensi (hero ringkas, streak, absen, aktivitas terakhir, Jelajahi). Header (logo, koin, lonceng) ada di shell index.html. */
 V.home=()=>{
   const n=streakN(),fl=aiPick(n,0).fl;
-  const pj=jp(jl),last=Math.max(1,maxOpen(jl)),sisa=Math.max(0,goal-todayMin());
+  const pj=jp(jl),last=Math.max(1,maxOpen(jl));
   const ts=+localStorage.getItem("iqro_lastts")||0,mnt=ts?Math.max(0,Math.floor((Date.now()-ts)/60000)):-1;
   const ago=mnt<0?"":mnt<1?"baru saja":mnt<60?mnt+" menit yang lalu":mnt<1440?Math.floor(mnt/60)+" jam yang lalu":Math.floor(mnt/1440)+" hari yang lalu";
   const actTxt=maxOpen(jl)>0?(ago?"Selesai "+ago:"Terakhir dibuka"):"Belum ada aktivitas";
@@ -22,23 +22,13 @@ V.home=()=>{
   </div>
   <div class="hm-mas">${mas("w-full","senang")}</div>
 </section>
-<section class="grid grid-cols-2 gap-3 mt-4">
-  <div class="${card} hm-tg">
-    <div class="hm-tgh">${ic("target","w-4 h-4 shrink-0")}<span>Target hari ini</span></div>
-    <p class="hm-tgn">${todayMin()} <small>/ ${goal} menit</small></p>
-    <small class="hm-tgs">${ic("clock","w-3.5 h-3.5")}Sisa ${sisa} menit</small>
-    ${hmGift("hm-tgg")}
-    <div class="hm-gb"><i role="progressbar" aria-valuenow="${goalPct()}" aria-valuemin="0" aria-valuemax="100"><span style="width:${goalPct()}%"></span></i></div>
+<section class="${card} hm-sk mt-3">
+  ${fire}
+  <div class="min-w-0 flex-1">
+    <div class="hm-skr"><b class="hm-skn">${n} hari</b><small class="hm-skl">Streak</small></div>
+    <small class="block text-xs font-bold ${n>0?"text-brand":"text-mute"} leading-snug">${n>0?esc(streakTxt(n)):"Mulai belajar hari ini"}</small>
   </div>
-  <div class="${card} hm-sk">
-    ${fire}
-    <div class="min-w-0">
-      <b class="hm-skn">${n} hari</b>
-      <small class="block text-xs font-bold text-mute">Streak</small>
-      <small class="block text-xs font-bold ${n>0?"text-brand":"text-mute"} leading-snug mt-0.5">${n>0?esc(streakTxt(n)):"Mulai belajar hari ini"}</small>
-      ${fzOwned()?`<span class="inline-flex items-center gap-0.5 mt-1 text-[10px] font-black" style="color:#3AA8E8">${ic("snow","w-3 h-3")}Pembeku <span>${fzOwned()}</span></span>`:""}
-    </div>
-  </div>
+  ${fzOwned()?`<span class="hm-fz">${ic("snow","w-3.5 h-3.5")}Pembeku <b>${fzOwned()}</b></span>`:""}
 </section>
 ${absen()}
 <h2 class="hm-h mt-6 mb-3">Aktivitas terakhir</h2>
