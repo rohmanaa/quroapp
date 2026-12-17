@@ -110,3 +110,74 @@ Folder `games/` (10 game) sudah berupa aplikasi terpisah yang dimuat lewat `game
 Setelah Anda menjawab bagian 8, saya bisa:
 1. Membuat cabang `migrasi-react` dan fase 0 (baseline tangkapan layar, daftar fitur, rencana tes Playwright).
 2. Menyiapkan kerangka Vite + React + TS di cabang itu tanpa menyentuh `main`.
+
+---
+
+## 10. Lampiran: Paket 12 prompt (rencana fitur belajar)
+
+Teks lengkap ke-12 prompt dan README-nya disimpan apa adanya di `docs/prompt-pack-12/`. Paket ini bukan bagian migrasi React: isinya rencana fitur belajar yang bertahap dan universal (bisa dipakai untuk Iqro, doa, atau materi lain). Bagian ini merangkum isinya, membandingkannya dengan QURO sekarang, dan menjelaskan hubungannya dengan migrasi.
+
+### 10.1 Ringkasan 12 tahap
+
+| # | Tahap | Inti | Berkas |
+|---|---|---|---|
+| 1 | Tandai sebagai Hafalan | Tombol tandai/batal di halaman detail yang sudah ada, disimpan di `localStorage`, jadi sumber review | `01_tandai_sebagai_hafalan.md` |
+| 2 | Struktur 10 Level | 10 level, **1 level = 1 pertanyaan = 1 game**, level 1 terbuka, sisanya terkunci berurutan | `02_struktur_10_level.md` |
+| 3 | Map / Journey | Pakai map yang sudah ada, tampilkan Open/Locked/Completed dari data nyata, jangan redesign | `03_map_progression.md` |
+| 4 | XP + Bintang | Dari hasil level nyata, tanpa reward ganda, audit sistem yang sudah ada | `04_xp_bintang.md` |
+| 5 | Streak Harian | Hanya berubah saat minimal 1 level selesai, tanggal lokal `YYYY-MM-DD` | `05_streak_harian.md` |
+| 6 | Badge / Pencapaian | 6 badge dari progres nyata, counter `n/6`, umpan balik sekali | `06_badge_pencapaian.md` |
+| 7 | Gameplay 10 Level | Susun, tebak, pilihan ganda, cocokkan, lengkapi, ulang dengan pertanyaan berbeda, memory; tanpa game over permanen | `07_gameplay_10_level.md` |
+| 8 | Reward & Feedback | Hasil level yang jujur: bintang, XP, level terbuka, badge, streak hanya jika benar-benar berubah | `08_reward_feedback.md` |
+| 9 | Progress & Statistik | Completed, persen, total bintang, XP, streak, badge, dari data nyata | `09_progress_statistik.md` |
+| 10 | Review / Latihan Ulang | Latihan dari materi bertanda, bukan Level 11, tanpa XP/streak/badge agar tidak bisa farming | `10_review_latihan_ulang.md` |
+| 11 | Final Polish UI/UX | Konsistensi, mobile (360/390/412/768), tema terang/gelap, storage aman, performa | `11_final_polish_ui_ux.md` |
+| 12 | Final QA & Release | Audit 14 area, prioritas bug P0-P3, uji alur pengguna baru, status `READY FOR RELEASE` | `12_final_qa_release.md` |
+
+Prinsip dari README paket: jalankan satu prompt per tahap, uji dulu sebelum lanjut, pertahankan arsitektur, data, navigasi, dan UI yang sudah bagus, dan jangan merombak seluruh aplikasi untuk satu fitur. Tahap 12 tidak boleh dipakai untuk menambah fitur.
+
+### 10.2 Perbandingan dengan QURO sekarang
+
+Hasil pemeriksaan kode (perlu dikonfirmasi oleh Anda sebelum dijadikan keputusan):
+
+| Tahap | Kondisi di QURO | Selisih |
+|---|---|---|
+| 1 Tandai Hafalan | Ada penanda halaman (`iqBM`, kunci `jilid-halaman`) di pembaca | Belum ada "hafalan" sebagai sumber latihan; penanda yang ada hanya penanda baca |
+| 2 Struktur 10 Level | Satu level = satu halaman Iqro; jumlah level mengikuti `JL[j].n` per jilid, plus peti hadiah tiap 5 level dan kuis jilid di puncak | **Bertabrakan:** QURO bukan 10 level tetap, dan satu level berisi langkah per baris, bukan satu pertanyaan satu game |
+| 3 Map | Peta Iqro per jilid dengan status terkunci/saat ini/selesai; sedang dirombak (lihat rencana peta) | Sudah sesuai arahnya; tinggal menjaga satu sumber data progres |
+| 4 XP + Bintang | Bintang dari kuis per halaman dan syarat lulus `LOCK_MIN`; koin +1 per jawaban benar | **XP tidak ditemukan.** Bintang dan koin sudah ada |
+| 5 Streak | `streakN()` menghitung hari dengan waktu belajar minimal 60 detik, ditambah pembeku streak | Aturannya berbeda (waktu belajar, bukan level selesai), dan pembeku streak adalah fitur tambahan di luar paket |
+| 6 Badge | Halaman Lencana dengan daftar `BDG` yang sudah ada | Daftar dan pemicunya berbeda dari 6 badge di paket |
+| 7 Gameplay | Folder `games/` berisi cari-huruf, dengar-pilih, lanjutkan-huruf, memory-huruf, susun-huruf, tebak-huruf, telusuri | Bagian tipenya mirip (susun, tebak, memory), tetapi tidak terikat ke level seperti di paket |
+| 8 Reward | Hasil kuis dan wizard sudah ada | Perlu diaudit agar jujur dan tanpa reward ganda |
+| 9 Statistik | Ada di Profil, Target, dan Lencana | Perlu diaudit terhadap rumus di tahap 9 |
+| 10 Review | Belum ditemukan latihan ulang dari materi bertanda | Fitur baru |
+| 11 Polish | Tema terang/gelap ada (`theme.js`) | Audit ulang |
+| 12 QA | Tes: `smoke.js` (jsdom) dan `test-data.js` | Bisa dipakai sebagai dasar, ditambah uji alur pengguna baru dari tahap 12 |
+
+### 10.3 Titik bentrok yang perlu diputuskan
+
+1. **"10 level" vs peta per halaman.** README paket menegaskan agar konsep inti 1 level = 1 pertanyaan = 1 game tidak diubah. Peta QURO memakai satu halaman Iqro sebagai satu level dengan jumlah level yang berbeda tiap jilid. Pilihan:
+   - **A (disarankan):** pertahankan struktur QURO. Pakai paket hanya untuk tahap yang tidak bergantung pada angka 10: 1 (hafalan), 4 (XP), 8, 9, 10, 11, 12.
+   - **B:** tambahkan jalur 10 level sebagai mode terpisah (mis. "Tantangan 10 Level") di samping peta halaman. Ini fitur baru, bukan penggantian.
+   - **C:** ganti struktur peta menjadi 10 level tetap. Ini perubahan besar dan memengaruhi progres pengguna yang sudah ada.
+2. **XP:** belum ada. Tambahkan sebagai sistem baru (tahap 4) atau cukup bintang dan koin yang sudah ada?
+3. **Streak:** pertahankan aturan sekarang (60 detik belajar dan pembeku streak) atau ikuti paket (hanya dari level selesai)? Mengubahnya akan mengubah angka streak pengguna lama.
+4. **Badge:** pertahankan daftar `BDG` sekarang atau ganti ke 6 badge paket?
+5. **Review (tahap 10):** sumbernya "materi bertanda". Apakah penanda baca yang ada dipakai ulang atau dibuat penanda hafalan terpisah?
+
+### 10.4 Hubungan dengan migrasi React
+
+- Rencana bagian 2 menyatakan fitur baru tidak ditambah selama migrasi. Paket ini berisi fitur baru, jadi urutannya:
+  - **Disarankan:** kerjakan paket **setelah** Fase 4 migrasi (React stabil). Tahap 1, 4, 10 adalah fitur baru dan lebih mudah ditulis sebagai komponen dan store React daripada pada string HTML lama.
+  - **Alternatif:** kerjakan lebih dulu tahap yang hanya mengaudit (8, 9, 11, 12) pada kode sekarang, tetapi hasilnya ikut tertulis ulang saat migrasi.
+- **Tahap 12 dipakai ulang sebagai penerimaan migrasi.** Daftar 14 area audit, prioritas bug P0 sampai P3, dan uji alur pengguna baru dipakai di akhir Fase 4 untuk membuktikan tidak ada regresi, termasuk keamanan data `localStorage` (data kosong atau rusak, tidak ada reward ganda).
+- **Aturan paket yang berlaku untuk semua fitur baru:** jangan reward palsu, jangan reward ganda, jangan hapus progres tanpa alasan, tidak ada Level 11, review tidak mengubah progres utama.
+- **Cara pakai paket:** satu prompt per tahap, uji, lalu lanjut. Jangan memberi AI coding beberapa tahap sekaligus.
+
+### 10.5 Keputusan tambahan (lanjutan bagian 8)
+
+7. Struktur level: A, B, atau C (bagian 10.3 nomor 1)?
+8. Apakah XP dibuat sebagai sistem baru?
+9. Aturan streak dan daftar badge: pertahankan yang sekarang atau ikuti paket?
+10. Paket dikerjakan setelah migrasi (disarankan) atau sebagian lebih dulu?
