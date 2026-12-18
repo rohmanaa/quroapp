@@ -10,28 +10,32 @@ const PMT={1:{a:"#A6E57A",b:"#7ACB55",pe:"#3C9B3D",pf:"#FBEFCB"},2:{a:"#9BE0FB",
  5:{a:"#FD7C26",b:"#FA6E1C",pe:"#6A2A14",pf:"#FDEACA",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#D63A1C",sh:"rgba(120,30,0,.14)"},6:{a:"#D6F1FC",b:"#9ED8F2",pe:"#6F4A2B",pf:"#FDEBC4",nb:"#FBEBCB",nbd:"#4A1F0A",nn:"#3A1706",nr:"#FFF6E2",bb:"#1E88D8",sh:"rgba(0,90,160,.12)"}};
 const pmImg=(n,w)=>`<img src="${PM_IMG}${n}.webp" width="${w}" alt="" draggable="false" decoding="async">`;
 /* dekor dunia bertema: top [x%,y,aset,lebar] (tetap di atas y=140 supaya tidak menabrak gelembung MULAI), bot [x%,y dari dasar,aset,lebar], lm = landmark (lebar <=104), sm = serakan kecil */
+const PMH={4:{"awan":0.487,"bukit":0.327,"daun-a":0.984,"daun-b":1.017,"daun-c":0.931,"gunung":0.425,"jembatan-kolam":0.57,"kuil":1.035,"pohon":0.943,"semak-a":0.435,"semak-c":0.594,"torii":0.859},5:{"awan":0.473,"batu-a":0.533,"batu-c":0.521,"batu-kecil":0.524,"dataran":0.477,"genangan-a":0.429,"gunung-api":1.142,"kolam-lava":0.373,"kristal":0.913,"mesa":0.671,"pagar-b":0.557,"pegunungan":0.318,"semak-a":0.606,"semak-b":0.604},6:{"air-terjun":0.805,"awan-a":0.529,"awan-b":0.544,"balok":0.591,"bukit-kecil":0.708,"gunung":0.444,"iglu":0.66,"kepingan":1.1,"kolam":0.555,"kristal-a":0.95,"kristal-b":1.069,"pinus-a":1.427,"pinus-b":1.409}};
+const PM_W=300;   /* lebar acuan (px) untuk uji tabrakan dekor; HP 320px+ aman */
+const PMSP=(()=>{const a=[];for(let x=-70;x<=70;x+=10)for(let y=-70;y<=70;y+=10)a.push([x,y]);return a.sort((p,q)=>p[0]*p[0]+p[1]*p[1]-q[0]*q[0]-q[1]*q[1])})();
 const PMW={
-  4:{top:[[27,100,"bukit",150],[62,96,"gunung",110],[45,26,"awan",70],[84,22,"awan",52],[20,70,"kuil",92],[88,64,"pohon",108]],
+  4:{top:[[20,118,"kuil",92],[84,108,"pohon",96],[52,150,"gunung",100],[40,56,"bukit",130],[15,26,"awan",60],[80,30,"awan",52]],
     bot:[[12,-110,"pohon",104],[88,-90,"torii",80],[50,-30,"semak-a",84],[30,-70,"daun-c",28]],
     lm:[["torii",84],["jembatan-kolam",104],["kuil",92],["pohon",104]],sm:[["daun-a",26],["daun-b",24],["semak-c",50],["daun-c",28]]},
-  5:{top:[[38,98,"pegunungan",168],[86,76,"gunung-api",118],[60,28,"awan",60],[10,60,"awan",44]],
+  5:{top:[[82,100,"gunung-api",110],[34,140,"pegunungan",150],[30,40,"awan",60],[60,28,"awan",56],[12,84,"awan",44]],
     bot:[[14,-110,"batu-c",100],[86,-100,"kristal",56],[50,-28,"semak-a",80],[28,-34,"genangan-a",40]],
     lm:[["kristal",58],["mesa",72],["kolam-lava",100],["dataran",104],["pagar-b",70]],sm:[["batu-kecil",38],["semak-b",46],["batu-a",42],["genangan-a",38]]},
-  6:{top:[[40,100,"gunung",150],[68,30,"awan-a",64],[14,44,"awan-b",44],[10,92,"pinus-a",54],[85,88,"iglu",96]],
+  6:{top:[[18,140,"iglu",90],[60,128,"gunung",130],[90,118,"pinus-a",54],[28,40,"awan-a",64],[78,34,"awan-b",44],[12,84,"awan-b",40]],
     bot:[[14,-110,"pinus-a",60],[25,-94,"pinus-b",42],[86,-104,"kristal-a",58],[50,-28,"bukit-kecil",76]],
     lm:[["iglu",92],["pinus-a",62],["air-terjun",96],["kristal-a",58],["balok",96],["kolam",100]],sm:[["pinus-b",38],["kristal-b",30],["bukit-kecil",52],["kepingan",22]]}
 };
 function pathMap(j){
   const n=JL[j].n,cur=pmCur(j),ch=chList(j),t=PMT[j]||PMT[1],items=[];
   for(let p=1;p<=n;p++){items.push({p});if(ch.includes(p))items.push({m:p})}   /* level + peti hadiah tiap CH_EVERY level */
-  const N=items.length,RH=120,TOP=150,BOT=150,HB=TOP+N*RH+BOT,H=HB+20;
+  const N=items.length,RH=120,TOP=PMW[j]?210:150,BOT=150,HB=TOP+N*RH+BOT,H=HB+20;
   /* titik tengah tiap simpul: bergantian kiri-kanan (24-76% lebar), y makin kecil ke atas */
   const pts=items.map((_,i)=>[Math.min(76,Math.max(24,50+26*Math.sin(i*.86+.4))),TOP+i*RH+RH/2]);
+  const qx=pts[N-1][0]>50?36:64;   /* ikon Kuis Jilid: sisi berlawanan level terakhir */
   /* jalan: spline Catmull-Rom, dirapatkan jadi titik bulat (lapis luar = tepi, lapis dalam = isi) */
-  const cr=(a,b,c,d,u)=>.5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u),dots=[];
+  const cr=(a,b,c,d,u)=>.5*(2*b+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u),dots=[],rdp=[];
   for(let i=1;i<N;i++){const p0=pts[Math.max(i-2,0)],p1=pts[i-1],p2=pts[i],p3=pts[Math.min(i+1,N-1)],
     len=Math.hypot((p2[0]-p1[0])*3.8,p2[1]-p1[1])*1.15,k=Math.max(8,Math.ceil(len/7));
-    for(let q=i===1?0:1;q<=k;q++){const u=q/k;dots.push(`<i style="left:${cr(p0[0],p1[0],p2[0],p3[0],u).toFixed(2)}%;top:${cr(p0[1],p1[1],p2[1],p3[1],u).toFixed(1)}px"></i>`)}}
+    for(let q=i===1?0:1;q<=k;q++){const u=q/k,X=cr(p0[0],p1[0],p2[0],p3[0],u),Y=cr(p0[1],p1[1],p2[1],p3[1],u);rdp.push([X,Y]);dots.push(`<i style="left:${X.toFixed(2)}%;top:${Y.toFixed(1)}px"></i>`)}}
   const rd=dots.join("");
   /* dekor: pohon/semak di tepi atas & bawah, papan buku dekat level 1; di sisi jalan hanya rumput, bunga, batu kecil, semak */
   let r=j*7919+13;const rnd=()=>(r=(r*1103515245+12345)&2147483647)/2147483647;
@@ -57,13 +61,27 @@ function pathMap(j){
     pts.forEach(([x,y],i)=>{if(i%5===2&&i>3&&i<N-4)deco+=dc(x>50?14:86,y,g(isl[Math.floor(i/5)%3],100));
       const left=x>50,px=left?7+rnd()*9:84+rnd()*9;deco+=dc(px.toFixed(1),(y+(rnd()-.5)*50).toFixed(0),small[Math.floor(rnd()*small.length)]())});
   }else if(PMW[j]){
-    /* dunia bertema (Iqro 4-6): latar atas, satu landmark tiap 5 level di sisi seberang simpul, serakan kecil teratur di tepi, hiasan bawah */
-    const W=PMW[j],im=(n,w)=>pmImg("jilid"+j+"/"+n,w);
-    deco=W.top.map(([x,y,n,w])=>dc(x,y,im(n,w))).join("")+W.bot.map(([x,dy,n,w])=>dc(x,H+dy,im(n,w))).join("");
-    pts.forEach(([x,y],i)=>{
-      if(i%5===2&&i>0&&i<N-2){const[n,w]=W.lm[Math.floor(i/5)%W.lm.length];deco+=dc(x>50?17:83,y,im(n,w))}
-      else if(i%2===1&&i<N-1){const[n,w]=W.sm[(i>>1)%W.sm.length];deco+=dc((x>50?8+rnd()*5:87+rnd()*5).toFixed(1),(y+(rnd()-.5)*20).toFixed(0),im(n,w))}
-    });
+    /* dunia bertema (Iqro 4-6): penempatan TANPA tumpukan. Tiap aset diuji tabrakan (lebar acuan PM_W px; di layar lebih lebar jarak hanya makin longgar)
+       terhadap simpul, gelembung MULAI, maskot, jalan, ikon kuis, tepi peta, dan aset yang sudah terpasang; bila tidak muat digeser, bila tetap tidak muat dilewati. */
+    const W=PMW[j],R=PMH[j],PW=PM_W,im=(n,w)=>pmImg("jilid"+j+"/"+n,w),blk=[],put=[];
+    pts.forEach(([x,y],i)=>{const X=x*PW/100,it=items[i];
+      if(it.m)blk.push({l:X-36,r:X+36,t:y-78,b:y+40});
+      else{blk.push({l:X-46,r:X+46,t:y-(it.p===cur?86:60),b:y+52});
+        if(it.p===cur){const mx=(x>50?x-27:x+27)*PW/100;blk.push({l:mx-36,r:mx+36,t:y-40,b:y+40})}}});
+    rdp.forEach(([x,y],k)=>{if(k%3===0){const X=x*PW/100;blk.push({l:X-25,r:X+25,t:y-25,b:y+25})}});
+    {const X=qx*PW/100,Y=HB-BOT+8;blk.push({l:X-46,r:X+46,t:Y-60,b:Y+56})}
+    const hit=(a,b,g)=>a.l<b.r+g&&a.r+g>b.l&&a.t<b.b+g&&a.b+g>b.t;
+    const place=(n,w,cands)=>{const h=Math.round(w*R[n]);
+      for(const[cx,cy]of cands){const b={l:cx-w/2,r:cx+w/2,t:cy-h/2,b:cy+h/2};
+        if(b.l<10||b.r>PW-10||b.t<10||b.b>H-10||blk.some(o=>hit(b,o,4))||put.some(o=>hit(b,o,8)))continue;
+        put.push(b);deco+=dc((cx/PW*100).toFixed(2),cy.toFixed(0),im(n,w));return 1}return 0};
+    const near=(x,y)=>PMSP.map(([dx,dy])=>[x*PW/100+dx,y+dy]);                /* sekitar posisi yang diinginkan */
+    const edge=(pref,w,y,dys)=>{const c=[];for(const dy of dys)for(const sd of[pref,-pref])for(let k=0;k<14;k++)c.push([sd<0?w/2+10+k*8:PW-w/2-10-k*8,y+dy]);return c};  /* menempel tepi, sisi pilihan dulu */
+    deco="";
+    W.top.forEach(([x,y,n,w])=>place(n,w,near(x,y)));
+    pts.forEach(([x,y],i)=>{if(i%5===2&&i>0&&i<N-2){const[n,w]=W.lm[Math.floor(i/5)%W.lm.length];place(n,w,edge(x>50?-1:1,w,y,[0,-14,14,-28,28,-42,42,-56,56,-70,70,-84,84]))}});
+    W.bot.forEach(([x,dy,n,w])=>place(n,w,near(x,H+dy)));
+    pts.forEach(([x,y],i)=>{if(i%5!==2&&i<N-1){const[n,w]=W.sm[i%W.sm.length];place(n,w,edge(x>50?-1:1,w,y,[0,-12,12,-24,24,-36,36]))}});
   }else{
   deco=dc(6,56,pmImg("tree",120))+dc(94,44,pmImg("bush-a",90))+dc(7,H-BOT+34,pmImg("tree",112))+dc(93,H-74,pmImg("bush-b",82))+dc(23,H-60,pmImg("sign",88));
   pts.forEach(([x,y],i)=>{if(i%5===2)deco+=dc(x>50?3:97,y,pmImg("tree",100));
@@ -75,7 +93,7 @@ function pathMap(j){
     const stars=`<span class="pmst" aria-hidden="true">${[1,2,3].map(q=>pmImg(q<=s?"star-on":"star-off",15)).join("")}</span>`;
     return `<button data-act="pmnode" data-p="${p}" class="pmn ${k}" style="left:${X};top:${Y}" aria-label="Halaman ${p}${s?", "+s+" bintang":""}${k==="lk"?", terkunci":""}">${k==="lk"?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}<b class="pmnum">${p}</b>${stars}${c?'<span class="pmb">MULAI</span>':""}</button>${c?`<div class="pmm" style="left:${x>50?(x-27).toFixed(1):(x+27).toFixed(1)}%;top:${y.toFixed(1)}px">${mas("w-16","semangat")}</div>`:""}`}).join("");
   /* ikon Kuis Jilid: terpisah dari jalan & angka level, di ujung atas peta (sisi berlawanan level terakhir) */
-  const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j),qx=(pts[N-1][0]>50?36:64);
+  const qk=iqQZ["j"+j],qsr=Math.min(3,(qk||{}).s||0),qlk=lockOn&&!jqOpen(j);
   const quiz=`<button data-act="qzjilid" class="pmq ${qlk?"lk":qk?"dn":"op"}" style="left:${qx}%;top:${HB-BOT+8}px" aria-label="Kuis Jilid ${j}${qk?", "+qsr+" bintang":""}${qlk?", terkunci":""}">${qlk?`<span class="pmlk">${pmImg("lock",18)}</span>`:""}${ic("trophy","w-8 h-8")}<span class="pmst pmq-l">${qk?[1,2,3].map(q=>pmImg(q<=qsr?"star-on":"star-off",15)).join(""):"KUIS"}</span></button>`;
   return `<div class="pm pw pmv${j===3?" pmgx":j===4?" pmmp":j===5?" pmvk":j===6?" pmic":""}" style="--pe:${t.pe};--pf:${t.pf};--ga:${t.a};--gb:${t.b}${t.nb?`;--nb:${t.nb};--nbd:${t.nbd};--nn:${t.nn};--nr:${t.nr};--bb:${t.bb};--sh:${t.sh}`:""};height:${H}px"><div class="pmr"><div class="pmro">${rd}</div><div class="pmrf">${rd}</div></div>${deco}${nodes}${quiz}</div>`;
 }
