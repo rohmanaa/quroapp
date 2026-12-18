@@ -15,9 +15,14 @@ function askSave(){if(!U||!U.guest||!cloudOn()||!QZ||!QZ.stars)return false;
   try{if(localStorage.getItem("iqro_asked"))return false;localStorage.setItem("iqro_asked","1")}catch(e){return false}
   QZ=null;go("save");return true}
 const obStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
-function obShow(){render();scrollTo(0,0)}
+/* Animasi pindah langkah (hanya saat berpindah, bukan saat memilih jawaban): geser sesuai arah, maskot melompat, gelembung muncul, pilihan masuk bergantian, bar progres meluncur dari nilai sebelumnya. Kelas dilepas setelah selesai supaya animasi maskot biasa jalan lagi. */
+let OBP=0,obT=0;
+function obEnter(dir){if(trans==="off")return;const r=document.querySelector("#app .ob");if(!r)return;
+  r.querySelectorAll(".ob-body>*,.ob-row,.ob-opt").forEach((e,i)=>e.style.setProperty("--i",i));
+  r.classList.add("ob-in",dir<0?"ob-in-b":"ob-in-f");clearTimeout(obT);obT=setTimeout(()=>r.classList.remove("ob-in","ob-in-b","ob-in-f"),1100)}
+function obShow(dir){render();scrollTo(0,0);obEnter(dir||1)}
 function obNext(){OB.i++;if(obStep()==="install"&&obStandalone())OB.i++;obShow()}
-function obBack(){if(OB.test){OB.test=null;return obShow()}if(OB.i<=0)return go("welcome");OB.i--;if(obStep()==="install"&&obStandalone())OB.i--;obShow()}
+function obBack(){if(OB.test){OB.test=null;return obShow(-1)}if(OB.i<=0)return go("welcome");OB.i--;if(obStep()==="install"&&obStandalone())OB.i--;obShow(-1)}
 /* ---- tes penempatan: 2 soal per jilid; jilid pertama yang tidak benar semua = titik mulai ---- */
 function obQs(j){const cells=[],n=JL[j].n;[Math.ceil(n*.6),n-2].forEach(p=>{loadPg(j,p);const pg=IQ[j+"-"+p];if(pg&&pg.content)cells.push(...cellsOf(pg))});
   const pool=cells.map(c=>String(c.latin).trim());return shuf(cells).slice(0,2).map(c=>mkQ(c,pool))}

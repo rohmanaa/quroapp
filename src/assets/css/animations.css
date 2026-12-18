@@ -34,3 +34,19 @@ body.nomb .eye,body.nomb img.mas{animation:none}
 /* preferensi "kurangi gerakan": semua animasi/transisi dipadatkan jadi sekejap (tetap memicu animationend) dan scroll tanpa efek halus; hanya indikator muat tetap berputar pelan */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 .ptr.spin svg{animation-duration:2.4s!important;animation-iteration-count:infinite!important}}
+
+/* Onboarding: animasi pindah langkah (stores/onboard.js obEnter). Dimatikan otomatis oleh aturan kurangi-gerakan di atas. */
+@keyframes obPop{0%{opacity:0;transform:translateY(18px) scale(.55)}55%{opacity:1;transform:translateY(-4px) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes obBub{0%{opacity:0;transform:scale(.8)}70%{transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes obBar{from{width:var(--from,0%)}}
+.ob-in-f{animation:trSlide .38s cubic-bezier(.2,.8,.2,1)}
+.ob-in-b{animation:trSlideB .38s cubic-bezier(.2,.8,.2,1)}
+.ob-in .mas{animation:obPop .6s cubic-bezier(.2,.9,.3,1.2) .08s both}
+.ob-in .ob-bub{transform-origin:left center;animation:obBub .42s cubic-bezier(.2,.9,.3,1.2) .28s both}
+.ob-in .ob-bub.down{transform-origin:center bottom}
+.ob-in .ob-bar i{animation:obBar .55s cubic-bezier(.2,.8,.2,1)}
+.ob-in .ob-logo,.ob-in .ob-tag,.ob-in .ob-ar,.ob-in .ob-load,.ob-in .ob-phone{animation:trUp .45s cubic-bezier(.2,.8,.2,1) .25s both}
+.ob-in .ob-tag{animation-delay:.38s}
+.ob-in .ob-body>*,.ob-in .ob-row,.ob-in .ob-opt{animation:trUp .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i,0)*70ms)}
+.ob-in .ob-foot{animation:trUp .42s cubic-bezier(.2,.8,.2,1) .5s both}
+@media (prefers-reduced-motion:reduce){.ob-in-f,.ob-in-b,.ob-in .mas,.ob-in .ob-bub,.ob-in .ob-bar i,.ob-in .ob-logo,.ob-in .ob-tag,.ob-in .ob-ar,.ob-in .ob-load,.ob-in .ob-phone,.ob-in .ob-body>*,.ob-in .ob-row,.ob-in .ob-opt,.ob-in .ob-foot{animation:none!important}}

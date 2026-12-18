@@ -1,7 +1,7 @@
 /* Alur pertanyaan sebelum pelajaran pertama (logika di stores/onboard.js) */
 V.onboard=()=>{const s=obStep(),T=OB.test;
   const back=`<button data-act="obback" class="ob-back" aria-label="Kembali">${ic("al","w-7 h-7")}</button>`;
-  const bar=p=>`<div class="ob-top">${back}<div class="ob-bar"><i style="width:${p}%"></i></div></div>`;
+  const bar=p=>{const f=OBP;OBP=p;return `<div class="ob-top">${back}<div class="ob-bar"><i style="width:${p}%;--from:${f}%"></i></div></div>`};
   const btn=(t="Lanjutkan",on=true,act="obnext",extra="")=>`<div class="ob-foot"><button data-act="${act}" class="ob-btn" ${on?"":"disabled"}>${t}</button>${extra}</div>`;
   const hello=(t,m)=>`<div class="ob"><div class="ob-top">${back}</div><div class="ob-mid"><div class="ob-bub down">${t}</div>${mas("w-36",m)}</div>${btn()}</div>`;
   const ask=(text,body,foot,p)=>`<div class="ob">${bar(p)}<div class="ob-q">${mas("w-24","semangat")}<div class="ob-bub left">${text}</div></div><div class="ob-body">${body}</div>${foot}</div>`;
