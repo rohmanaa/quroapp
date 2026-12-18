@@ -1,5 +1,7 @@
 /* Mulai aplikasi: logo, splash, render pertama */
-$("#logo").innerHTML='<img src="icons/icon-192.png" alt="" draggable="false" style="display:block;width:100%;height:100%;border-radius:16px">';$("#bell").innerHTML=ic("bell");
+/* logo hanya di aplikasi terpasang (Android/PWA); di browser (web) disembunyikan */
+const APP=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(APP)$("#logo").innerHTML='<img src="icons/icon-192.png" alt="" draggable="false" style="display:block;width:100%;height:100%;border-radius:16px">';else $("#logo").style.display="none";$("#bell").innerHTML=ic("bell");
 setInterval(()=>{li=(li+1)%LV.length;const e=$("#lv");if(e)e.textContent=LV[li]},3500);
 $("#spm").innerHTML=mas("w-44","melambai");setTimeout(()=>{const e=$("#sp");if(e)$("#sp [data-act=sp]").click()},1200);
 /* pengguna baru: layar sambutan langsung tampil, tanpa splash */
