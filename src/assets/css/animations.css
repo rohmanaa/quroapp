@@ -31,3 +31,6 @@ body.nomb .eye,body.nomb img.mas{animation:none}
 .btn{transition:transform .12s ease,box-shadow .12s ease}
 .btn:active{transform:translateY(3px)}
 @media (prefers-reduced-motion:reduce){.fx-ok,.fx-no,.st.fx-star,.fx-conf i,.fx-bump{animation:none}}
+/* preferensi "kurangi gerakan": semua animasi/transisi dipadatkan jadi sekejap (tetap memicu animationend) dan scroll tanpa efek halus; hanya indikator muat tetap berputar pelan */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.ptr.spin svg{animation-duration:2.4s!important;animation-iteration-count:infinite!important}}

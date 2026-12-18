@@ -68,7 +68,7 @@ html.lite body::before{display:none}
 .hm-prog{margin-top:.9rem;width:100%;text-align:left;background:#fff;color:#2B8F39;border-radius:1.2rem;padding:.8rem .7rem .8rem .8rem;display:flex;align-items:center;gap:.5rem;box-shadow:0 4px 0 rgba(0,0,0,.1);transition:transform .1s}
 .hm-prog:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.1)}
 .hm-bk{display:grid;place-items:center;flex:none}
-.hm-pt{flex:1;min-width:0;line-height:1.2}.hm-pt b{display:block;font-size:1.05rem;font-weight:900;color:#12301F;white-space:nowrap}.hm-pt small{display:block;font-size:.76rem;font-weight:700;color:#6F8A7A;white-space:nowrap}
+.hm-pt{flex:1;min-width:0;line-height:1.2}.hm-pt b{display:block;font-size:1.05rem;font-weight:900;color:#12301F;white-space:nowrap}.hm-pt small{display:block;font-size:.76rem;font-weight:700;color:var(--mute);white-space:nowrap}
 .hm-dv{width:1px;align-self:stretch;background:#D6E8D0}
 .hm-pc{font-size:1.25rem;font-weight:900;line-height:1}
 .hm-mas{position:absolute!important;right:.2rem;bottom:.7rem;width:34%;pointer-events:none}
@@ -401,3 +401,4 @@ body.ob-on>div:first-of-type{padding-bottom:16px}
 .ob-note{color:var(--mute);font-weight:700;font-size:.85rem;text-align:center}
 .ob-ar{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px}
 .ob-load{font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-size:1.3rem}
+.pmgx :focus-visible{outline-color:#fff}
