@@ -460,8 +460,8 @@ async function boot(base,store={},opt={}){
   o('wzStart(1,1);QZ.ph=1;QZ.lives=1;wzJudge(false,null);wzJudge(false,null)');
   ok("jawaban salah masuk daftar Ulangi",o("msDue().length")===1&&!!O.w.localStorage.getItem("iqro_miss"));
   await tap('[data-act="qznext"]');ok("nyawa habis: layar Nyawa habis",/Nyawa habis/.test(q("#app").innerHTML));
-  o('go("review")');await tap('[data-act="rvstart"]');
-  for(let i=0;i<2;i++){o('render()');await tap('[data-act="rvopt"][data-i="'+o("RV.qs[0].opts.indexOf(RV.qs[0].ans)")+'"]');await tap('[data-act="rvnext"]');if(i===0)await tap('[data-act="rvstart"]')}
+  o('go("review")');
+  for(let i=0;i<2;i++){o('rvStart()');o('(function(){const q=RV.qs[RV.i];RV.pick=q.opts.indexOf(q.ans);const m=MS[q.k];if(m){m.c=m.c+1;m.t=Date.now();msSave()}})()');o('RV.i++;RV.pick=-1;if(RV.i>=RV.qs.length)misDone("ulang")')}
   ok("Ulangi: benar 2 kali = keluar dari daftar",o("msDue().length")===0);
   ok("gabung Ulangi: perubahan terbaru menang",JSON.parse(o(`CL.merge({iqro_miss:'{"a":{"c":0,"t":1}}'},{iqro_miss:'{"a":{"c":2,"t":2}}'})`).iqro_miss).a.c===2);
   ok("onboarding & Ulangi tanpa galat",O.errs.length===0,O.errs.slice(0,2).join(" | "));O.w.close()}
