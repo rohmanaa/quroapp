@@ -1,18 +1,17 @@
 /* Scroll horizontal (card atas tab Iqro, deretan tab/chip): diingat per layar dan dipulihkan saat kembali; digambar ulang di layar yang sama = tidak loncat ke awal */
 const hsEl=()=>document.querySelectorAll("#app .hs,#app .overflow-x-auto"),hsGet=()=>[...hsEl()].map(e=>e.scrollLeft),hsSet=a=>{const l=hsEl();if(a&&a.length===l.length)l.forEach((e,i)=>{if(a[i])e.scrollLeft=a[i]})},HS={};let lastS=null;
-/* skeleton mengikuti layar: saat ada gambar yang belum siap, teks dan gambar di layar asli diberi kelas shimmer (tata letak, kartu, dan warnanya tetap dari DOM asli);
-   layar muncul halus saat semua gambar siap (batas 2,5 dtk). Tanpa kloning, jadi id dan tombol tidak tergandakan. */
+/* skeleton per halaman: seluruh isi layar jadi satu blok shimmer (bukan per elemen).
+   Muncul hanya saat ada gambar yang belum siap; layar muncul halus setelah semua gambar siap (batas 2,5 dtk). */
+const IMG_OK=new Set();
+document.addEventListener("load",e=>{if(e.target&&e.target.tagName==="IMG"&&e.target.naturalWidth>0)IMG_OK.add(e.target.currentSrc||e.target.src)},true);
 let SKT=0;
-function skelMark(app){const tx=[];app.querySelectorAll("*").forEach(el=>{if(el.closest("svg")||el.tagName==="svg"||el.tagName==="IMG")return;if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())){el.classList.add("sk-tx");tx.push(el)}});
- const im=[...app.querySelectorAll("img")];im.forEach(i=>{i.classList.add("sk-img");if(i.complete&&i.naturalWidth>0)i.classList.add("sk-img-ok")});return{tx,im}}
-function skelClear(app){app.querySelectorAll(".sk-tx,.sk-img,.sk-img-ok").forEach(el=>el.classList.remove("sk-tx","sk-img","sk-img-ok"))}
 function skelPage(){const app=$("#app"),tk=++SKT;
- const pend=[...app.querySelectorAll("img")].filter(im=>!(im.complete&&im.naturalWidth>0));
- if(!pend.length){skelClear(app);app.classList.remove("skel-on");return}
- skelMark(app);
+ const pend=[...app.querySelectorAll("img")].filter(im=>!(im.complete&&im.naturalWidth>0)&&!IMG_OK.has(im.currentSrc||im.src));
+ if(!pend.length){app.classList.remove("skel-on","skel-out");return}
+ app.classList.remove("skel-out");
  app.classList.add("skel-on");
  let left=pend.length;
- const reveal=()=>{if(tk!==SKT)return;SKT++;skelClear(app);app.classList.remove("skel-on");app.classList.remove("skel-out");void app.offsetWidth;app.classList.add("skel-out")};
+ const reveal=()=>{if(tk!==SKT)return;SKT++;app.classList.remove("skel-on","skel-out");void app.offsetWidth;app.classList.add("skel-out")};
  pend.forEach(im=>{const one=()=>{im.removeEventListener("load",one);im.removeEventListener("error",one);if(--left<=0)reveal()};im.addEventListener("load",one);im.addEventListener("error",one)});
  setTimeout(()=>{if(tk===SKT&&app.classList.contains("skel-on"))reveal()},2500);
 }
