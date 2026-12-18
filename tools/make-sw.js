@@ -19,6 +19,10 @@ if(!files.includes("src/version.js"))files.push("src/version.js"),files.sort();
 /* 2) versi cache service worker: hash seluruh file (termasuk src/version.js yang baru) */
 const h=crypto.createHash("sha1");files.forEach(f=>{h.update(f);h.update(fs.readFileSync(path.join(root,f)))});
 const version="quro-"+h.digest("hex").slice(0,10);
-const shell=["./"].concat(files);
-fs.writeFileSync(path.join(root,"sw.js"),fs.readFileSync(path.join(__dirname,"sw.template.js"),"utf8").replace("__VERSION__",version).replace("__SHELL__",JSON.stringify(shell)));
+/* 3) cache gambar terpisah: namanya hanya dari isi gambar, jadi rilis kode tidak mengunduh ulang gambar */
+const isImg=f=>/\.(webp|png|jpe?g|svg)$/i.test(f);
+const ih=crypto.createHash("sha1");files.filter(isImg).forEach(f=>{ih.update(f);ih.update(fs.readFileSync(path.join(root,f)))});
+const imgCache="quro-img-"+ih.digest("hex").slice(0,10);
+const shell=["./"].concat(files.filter(f=>!isImg(f)||f.indexOf("icons/")===0));/* ikon kecil ikut dipasang offline */
+fs.writeFileSync(path.join(root,"sw.js"),fs.readFileSync(path.join(__dirname,"sw.template.js"),"utf8").replace("__VERSION__",version).replace("__IMG__",imgCache).replace("__SHELL__",JSON.stringify(shell)));
 console.log("sw.js dibuat:",version,"-",shell.length,"file | versi app v"+vj.major+"."+vj.build+" ("+vj.date+")");
