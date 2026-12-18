@@ -11,7 +11,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
   if(a==="regdone"){const n=v("fn");if(!n)return toast("Isi nama panggilan dulu");const p=chk();if(!p)return;U={name:n,g:G,phone:p};try{localStorage.setItem("iqro_acc",JSON.stringify(U))}catch(e){}ses(1);otpC="";go("home");modal({center:1,t:"Yay Barakallah, "+esc(n)+"!",p:"Yey Alhamdulillah, akunmu sudah jadi! Yuk Bismillah, kita belajar huruf hijaiyah.",stars:3,b:"Bismillah siap!"})}
   if(a==="guest")go("welcome");
   if(a==="out")modal({t:"Yakin mau keluar?",p:"Kamu bisa masuk lagi kapan saja, yuk lanjut belajar nanti!",b:"Batal",y:"Ya, keluar",ok:()=>{if(cloudOn()&&CL.signedIn())return CL.doLogout();U=null;ses(0);G="";RS=1;go("login")}});
-  if(a==="bmgo"){const[j,q]=d.k.split("-");jl=+j;pn=+q;go("reader")}if(a==="off")offDl();if(a==="spd"){rs=rs<.5?.6:rs<.7?.85:.42;render()}if(a==="emo"){const k="p:"+d.id;if(RX[k]===d.e){delete RX[k];try{localStorage.setItem("iqro_react",JSON.stringify(RX))}catch(x){}}else rxSet(k,d.e);emoP=null;render()}if(a==="emopick"){emoP=emoP===d.id?null:d.id;render()}if(a==="scroll"){const el=document.getElementById(String(d.to||"").replace("#",""));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+  if(a==="bmgo"){const[j,q]=d.k.split("-");jl=+j;pn=+q;go("reader")}if(a==="off")offDl();if(a==="spd"){rs=rs<.5?.6:rs<.7?.85:.42;saveSet();render()}if(a==="emo"){const k="p:"+d.id;if(RX[k]===d.e){delete RX[k];try{localStorage.setItem("iqro_react",JSON.stringify(RX))}catch(x){}}else rxSet(k,d.e);emoP=null;render()}if(a==="emopick"){emoP=emoP===d.id?null:d.id;render()}if(a==="scroll"){const el=document.getElementById(String(d.to||"").replace("#",""));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
   
 });
 document.addEventListener("click",e=>{
@@ -35,8 +35,8 @@ document.addEventListener("click",e=>{
   if(a==="tl"){tabL=+d.i;render()}
   if(a==="th"){setTheme(d.m);render()}
   if(a==="settarget"){goal=+d.v;saveGoal();render();toast("Target "+d.v+" menit dipilih. Bismillah!")}
-  if(a==="speed")toast("Kecepatan "+d.v+" dipilih");
-  if(a==="toggleauto"||a==="privacy")toast("Pengaturan diperbarui");
+  if(a==="speed"){rs=+d.v;saveSet();render();say("بَ تَ ثَ")}
+  if(a==="toggleauto"){autoSay=!autoSay;saveSet();render()}if(a==="privacy")toast("Pengaturan diperbarui");
   if(a==="follow")toast("Yuk belajar bareng "+d.n+"!");
   if(a==="tf"){tabF=+d.i;render()}
   if(a==="fo"){if(fol[d.n])modal({t:"Berhenti mengikuti?",p:"Kamu tidak akan melihat kabar "+esc(d.n)+" lagi di daftar ikutanmu.",b:"Batal",y:"Ya, berhenti",ok:()=>{fol[d.n]=false;render()}});else{fol[d.n]=true;render()}}
@@ -45,5 +45,5 @@ document.addEventListener("click",e=>{
   if(a==="shp"&&typeof openShareProfileModal==="function"){openShareProfileModal();return}
   if(a==="sh"){const m="Yuk Bismillah, belajar Iqro bareng aku di QURO!",u=encodeURIComponent(location.href);if(d.k==="wa")window.open("https://wa.me/?text="+encodeURIComponent(m)+"%20"+u,"_blank","noopener,noreferrer");else if(d.k==="tg")window.open("https://t.me/share/url?url="+u+"&text="+encodeURIComponent(m),"_blank","noopener,noreferrer");else shr(m)}
   if(a==="bm"){const k=jl+"-"+pn;if(iqBM[k])modal({t:"Hapus penanda?",p:"Halaman ini akan dihapus dari daftar penandamu.",b:"Batal",y:"Ya, hapus",ok:()=>{delete iqBM[k];saveBM();render();toast("Penanda dihapus")}});else{iqBM[k]=1;saveBM();render();toast("Halaman ditandai")}}
-  if(a==="bell")modal({t:"Yah, belum ada kabar nih",p:"Belum ada notifikasi baru. Yuk belajar dulu hari ini!",b:"Yuk Bismillah"});
+  if(a==="bell")go("notifications");
 });

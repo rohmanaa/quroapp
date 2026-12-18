@@ -37,6 +37,7 @@ function qzStart(kind){
 /* hadiah selesai jilid: sekali per jilid, dicatat di localStorage */
 const JBONUS=20,jBonusGot=j=>{try{return !!(JSON.parse(localStorage.getItem("iqro_jbonus")||"{}"))[j]}catch(e){return false}},jBonusSet=j=>{try{const o=JSON.parse(localStorage.getItem("iqro_jbonus")||"{}");o[j]=1;localStorage.setItem("iqro_jbonus",JSON.stringify(o))}catch(e){}};
 function qzFinish(){
+  if(QZ.kind!=="t")misDone("baca");
   const n=QZ.qs.length,r=QZ.right,f=r/n,ss=QZ.ends?QZ.ends.map((_,k)=>wzSec(QZ,k).pass).filter(Boolean).length:0,s=QZ.ends?(r===n?4:ss):(r===n?4:f>=.66?3:f>=.4?2:r>0?1:0),k=qzKey(),old=(iqQZ[k]||{}).s||0,before=BDG().filter(x=>x[2]).map(x=>x[0]);
   const was=qOk(k);QZ.stars=s;if(s>old){coins+=(s-old)*2;iqQZ[k]={s,r,n}}else if(!iqQZ[k])iqQZ[k]={s:0,r,n};
   QZ.unlock="";QZ.need="";if(lockOn){const now=qOk(k),nx=QZ.kind==="p"?(QZ.pn<JL[QZ.jl].n?"Halaman "+(QZ.pn+1):""):QZ.kind==="j"?(JL[QZ.jl+1]&&JL[QZ.jl+1].ok?"Iqro "+(QZ.jl+1):""):"";if(nx){if(now&&!was)QZ.unlock=nx+" terbuka! Alhamdulillah";else if(!now)QZ.need="Butuh minimal "+LOCK_MIN+" bintang untuk membuka "+nx}}

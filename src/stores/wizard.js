@@ -67,7 +67,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="wzcont")wzStart(jl,pmCur(jl));
  if(a==="pmgo")pmScroll(true);
  if(a==="wznext"&&QZ&&!askSave())wzStart(QZ.jl,QZ.pn+1);
- if(a==="wzgo"&&QZ&&QZ.w&&wzHeardAll()){QZ.ph=1;QZ.msg="";render();say(QZ.qs[QZ.i].hear)}
+ if(a==="wzgo"&&QZ&&QZ.w&&wzHeardAll()){QZ.ph=1;QZ.msg="";render();if(autoSay)say(QZ.qs[QZ.i].hear)}
  if(a==="wzhint"&&QZ&&QZ.w){QZ.hint[QZ.i]=1;render()}
  if(a==="wzt"&&QZ&&QZ.w&&QZ.pick<0){const i=QZ.i,sx=QZ.sus[i]=QZ.sus[i]||[],k=+d.k,p=sx.indexOf(k);p>=0?sx.splice(p,1):sx.push(k);render()}
  if(a==="wzchk"&&QZ&&QZ.w&&QZ.pick<0){const q=QZ.qs[QZ.i],sx=QZ.sus[QZ.i]||[];if(sx.length<q.toks.length)return;wzJudge(sx.every((v,j)=>v===j),null,()=>{QZ.sus[QZ.i]=[]})}

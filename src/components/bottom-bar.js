@@ -1,5 +1,5 @@
 /* Inti: navigasi (go), render, bar bawah, modal, toast, suara */
-const B={avatar:"profile",badges:"profile",game:"home",leaderboard:"community",games:"home",about:"profile",theme:"profile",daily:"home",shop:"home",huruf:"books",harakat:"books",bookdetail:"books",reader:"books",share:"profile",friends:"profile",progress:"profile",target:"profile",notifications:"profile",audio:"profile",privacy:"profile",welcome:"login",onboard:"welcome",save:"home",quiz:"books",wizard:"books",materi:"home",quizres:"books",tajwid:"books"};
+const B={account:"profile",avatar:"profile",badges:"profile",game:"home",leaderboard:"community",games:"home",about:"profile",theme:"profile",daily:"home",shop:"home",huruf:"books",harakat:"books",bookdetail:"books",reader:"books",share:"profile",friends:"profile",progress:"profile",target:"profile",notifications:"profile",audio:"profile",privacy:"profile",welcome:"login",onboard:"welcome",save:"home",quiz:"books",wizard:"books",materi:"home",quizres:"books",tajwid:"books"};
 /* Urutan tab: Iqro sengaja di tengah (indeks 2) */
 const TABS=[["home","Home","home"],["review","Ulangi","target"],["books","Iqro","book"],["community","Komunitas","users"],["profile","Profil","user"]];
 function bar(){

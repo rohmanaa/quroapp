@@ -465,6 +465,17 @@ async function boot(base,store={},opt={}){
   ok("Ulangi: benar 2 kali = keluar dari daftar",o("msDue().length")===0);
   ok("gabung Ulangi: perubahan terbaru menang",JSON.parse(o(`CL.merge({iqro_miss:'{"a":{"c":0,"t":1}}'},{iqro_miss:'{"a":{"c":2,"t":2}}'})`).iqro_miss).a.c===2);
   ok("onboarding & Ulangi tanpa galat",O.errs.length===0,O.errs.slice(0,2).join(" | "));O.w.close()}
+ console.log("15. Profil, misi, notifikasi, audio");
+ {const P=await boot(base),x=c=>P.w.eval(c),q=c=>P.w.document.querySelector(c),tap=async c=>{q(c).click();await sleep(100)},html=()=>q("#app").innerHTML;
+  x('go("account")');await sleep(150);q("#acn").value="Aisyah";await tap('[data-act="acg"][data-g="P"]');ok("ganti panggilan: nama yang diketik tidak hilang",q("#acn").value==="Aisyah");await tap('[data-act="acsave"]');
+  ok("nama & Akhwat tersimpan",x("U.name")==="Aisyah"&&x("U.g")==="P"&&JSON.parse(P.w.localStorage.getItem("iqro_acc")).g==="P");
+  x('go("daily")');await sleep(150);ok("misi: awalnya belum ada yang selesai",!/>Selesai</.test(html())&&!q('[data-act="misclaim"]'));
+  x('coins=0;misDone("baca");render()');await tap('[data-act="misclaim"]');x('misClaim("baca")');ok("misi: koin diberikan sekali",x("coins")===10&&/>Selesai</.test(html()));
+  x('go("notifications")');await sleep(150);ok("notifikasi: tanpa data contoh",!/Iqro 2/.test(html())&&!/jam lalu/.test(html())&&/Hadiah harian/.test(html()));
+  x('go("audio")');await sleep(150);await tap('[data-act="speed"][data-v="0.45"]');await tap('[data-act="toggleauto"]');
+  const s=JSON.parse(P.w.localStorage.getItem("iqro_set"));ok("audio: kecepatan & putar otomatis tersimpan",s.r===.45&&s.a===false);
+  const R=await boot(base,{iqro_set:JSON.stringify(s)});ok("audio: dipulihkan saat dibuka lagi",R.w.eval("rs")===.45&&R.w.eval("autoSay")===false);R.w.close();
+  ok("tanpa galat",P.errs.length===0,P.errs.slice(0,2).join(" | "));P.w.close()}
  w.close();srv.close();
  console.log("\n"+(fail?"GAGAL: ":"LOLOS: ")+pass+" lulus, "+fail+" gagal");process.exit(fail?1:0)
 })().catch(e=>{console.error(e);process.exit(1)});

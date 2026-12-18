@@ -6,7 +6,7 @@
    Menambah layar lazy: berkas src/views/<nama>.js (plus komponen/store-nya), daftarkan di LAZY, JANGAN tulis <script>-nya di index.html. */
 const LAZY={
  pengaturan:{js:["target","notifications","audio","privacy","theme"].map(n=>"src/views/"+n+".js"),screens:["audio","notifications","privacy","target","theme"]},
- profil:{js:["progress","profile","daily","share","badges","about","_versi","avatar"].map(n=>"src/views/"+n+".js").concat("src/components/share-profile.js","src/components/avatar.js"),css:["src/assets/css/share.css"],screens:["about","avatar","badges","daily","profile","progress","share"]}};
+ profil:{js:["progress","profile","daily","share","badges","about","_versi","avatar","account"].map(n=>"src/views/"+n+".js").concat("src/components/share-profile.js","src/components/avatar.js"),css:["src/assets/css/share.css"],screens:["about","account","avatar","badges","daily","profile","progress","share"]}};
 const featDone={},featP={},featHooks={};
 const featOf=s=>{for(const k in LAZY)if(LAZY[k].screens.includes(s))return k;return null};
 function onFeature(k,fn){if(featDone[k])fn();else(featHooks[k]=featHooks[k]||[]).push(fn)}

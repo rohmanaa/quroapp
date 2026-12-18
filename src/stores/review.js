@@ -15,6 +15,6 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
   if(!RV)return;
   if(a==="rvhear")say(RV.qs[RV.i].hear);
   if(a==="rvopt"&&RV.pick<0){const q=RV.qs[RV.i],m=MS[q.k];RV.pick=+d.i;const ok=q.opts[RV.pick]===q.ans;if(ok)RV.right++;if(m){m.c=ok?m.c+1:0;m.t=Date.now();msSave()}render()}
-  if(a==="rvnext"&&RV.pick>=0){RV.i++;RV.pick=-1;render();scrollTo(0,0)}
+  if(a==="rvnext"&&RV.pick>=0){RV.i++;RV.pick=-1;if(RV.i>=RV.qs.length)misDone("ulang");render();scrollTo(0,0)}
   if(a==="rvx"){RV=null;render()}
 });

@@ -31,7 +31,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-pk]");if(!
  if(v[0]==="j"){const j=+v.slice(1);if(!JL[j].ok)return toast("Iqro "+j+" segera hadir");if(!jOpen(j)){closePick();return lockJ(j)}pj=j;return showPick()}
  if(v[0]==="p"){const p=+v.slice(1);if(!pgOpen(pj,p)){closePick();return lockPg(pj,p)}jl=pj;pn=p;closePick();go("reader")}});
 function stopSeq(){seq++;play=false;hi=0;try{speechSynthesis.cancel()}catch(e){}}
-function sayCb(t,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=rs;u.onend=cb;u.onerror=cb;speechSynthesis.speak(u)}catch(e){cb()}}
+function sayCb(t,cb){if(typeof misDone==="function")misDone("dengar");try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=rs;u.onend=cb;u.onerror=cb;speechSynthesis.speak(u)}catch(e){cb()}}
 function playSeq(p){const cs=p.content.slice().sort((a,b)=>a.position.row-b.position.row||a.position.col-b.position.col),tk=++seq;let i=0;play=true;
  const nx=()=>{if(tk!==seq)return;if(i>=cs.length){play=false;hi=0;render();return}const c=cs[i++];hi=c.order_id;render();sayCb(cl(c.arabic),nx)};nx()}
 function turn(d){stopSeq();if(d<0){if(pn>1)pn--;else return toast("Ini halaman pertama")}else{const nk=IQ[jl+"-"+(pn+1)];if((nk&&nk.s===404)||pn>=JL[jl].n)return toast("Ini halaman terakhir yang tersedia");if(!pgOpen(jl,pn+1))return lockPg(jl,pn+1);pn++}scrollTo(0,0);render();anim(d>0?-1:1)}
