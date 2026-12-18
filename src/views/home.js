@@ -18,7 +18,7 @@ V.home=()=>{
       <span class="hm-play">${ic("play","w-7 h-7")}</span>
     </button>
   </div>
-  <div class="hm-mas">${mas("w-full","senang")}</div>
+  <div class="hm-mas">${rxImg("berhasil","w-full")}</div>
 </section>
 ${U.guest&&cloudOn()?`<button data-go="reg" class="${card} !p-3 mt-3 w-full flex items-center gap-3 text-left"><span class="text-brand">${ic("user","w-6 h-6")}</span><span class="flex-1"><b class="block text-sm">Simpan progresmu</b><small class="block text-mute text-xs font-bold">Buat akun gratis</small></span>${ic("cr","w-5 h-5")}</button>`:""}
 <div class="hm-duo">
@@ -34,7 +34,7 @@ ${U.guest&&cloudOn()?`<button data-go="reg" class="${card} !p-3 mt-3 w-full flex
   </button>
 </div>
 <section class="hm-cheer">
-  <div class="hm-cm">${mas("w-full","senang")}</div>
+  <div class="hm-cm">${rxImg("sukses","w-full")}</div>
   <p>${n>0?esc(streakTxt(n)):"Yuk, mulai belajar hari ini!"}</p>
   <img class="hm-leaf" src="src/assets/img/ui/semak-bunga.webp" alt="" draggable="false">
 </section>
@@ -51,5 +51,4 @@ ${absen()}
 <section class="grid grid-cols-3 gap-2">
   <button data-go="materi" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center text-brand">${ic("book","w-8 h-8")}</span><b class="text-xs font-black mt-1">Materi</b></button>
   <button data-go="daily" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${hmGift("w-10 h-10")}</span><b class="text-xs font-black mt-1">Misi</b></button>
-  <button data-go="shop" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${mas("w-12 !h-auto","senang")}</span><b class="text-xs font-black mt-1">Toko</b></button>
 </section>`};

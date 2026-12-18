@@ -1,5 +1,5 @@
 V.shop=()=>`<h1 class="text-3xl font-black">Toko Reaksi</h1>
-<p class="text-mute text-sm mb-3">Beli reaksi dengan koin. Reaksi yang sudah dimiliki bisa dipakai di Komunitas dan Ranking.</p>
+<p class="text-mute text-sm mb-3">Reaksi gratis untuk dipakai di web (Komunitas dan Ranking). Tidak dijual.</p>
 <div class="flex justify-end mb-3"><span class="px-3 py-1.5 rounded-full font-black text-sm flex items-center gap-1.5" style="background:#FFC933;color:#7A4500">${coin()}${coins}</span></div>
 <div class="grid grid-cols-2 gap-3">${SHOP.map(it=>{const h=shopHas(it.id);return `<div class="${card} !p-3 text-center flex flex-col items-center">
 <img src="src/assets/reaksi/${it.id}.webp" alt="" class="w-24 h-24" draggable="false" style="height:6rem;object-fit:contain">

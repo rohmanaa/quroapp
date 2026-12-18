@@ -95,12 +95,12 @@ async function boot(base,store={},opt={}){
   ok("toko: awalnya 4 reaksi gratis dimiliki",sp.w.eval("SH.own.join()")==="berhasil,benar,salah,info");
   ok("toko: tidak ada lagi tombol 'Pakai di Home'",!/Pakai di Home/.test(A()));
   sp.w.eval("coins=100;shopBuy('bintang')");
-  ok("toko: beli memotong koin dan memberi barang",sp.w.eval("coins")===80&&sp.w.eval("shopHas('bintang')"));
-  ok("toko: pembelian tersimpan (iqro_shop dan koin)",sp.w.localStorage.getItem("iqro_coins")==="80"&&JSON.parse(sp.w.localStorage.getItem("iqro_shop")).spent===20&&JSON.parse(sp.w.localStorage.getItem("iqro_shop")).own.includes("bintang"));
+  ok("reaksi gratis: ambil tanpa memotong koin",sp.w.eval("coins")===100&&sp.w.eval("shopHas('bintang')"));
+  ok("reaksi gratis: tersimpan di iqro_shop tanpa biaya",JSON.parse(sp.w.localStorage.getItem("iqro_shop")).spent===0&&JSON.parse(sp.w.localStorage.getItem("iqro_shop")).own.includes("bintang"));
   sp.w.eval("coins=5;shopBuy('tidur')");
-  ok("toko: koin kurang = tidak jadi beli",sp.w.eval("coins")===5&&!sp.w.eval("shopHas('tidur')"));
-  sp.w.eval("coins=80;shopBuy('bintang')");
-  ok("toko: tidak bisa beli dua kali",sp.w.eval("coins")===80);
+  ok("reaksi gratis: koin sedikit tetap bisa diambil",sp.w.eval("coins")===5&&sp.w.eval("shopHas('tidur')"));
+  sp.w.eval("coins=100;shopBuy('bintang')");
+  ok("reaksi gratis: tidak ada biaya saat diulang",sp.w.eval("coins")===100);
   ok("toko: tanpa galat",sp.errs.length===0,sp.errs.slice(0,2).join(" | "));sp.w.close();
   const rl=await boot(base,{iqro_coins:"80",iqro_shop:JSON.stringify({own:["berhasil","bintang","hacker"],spent:20})});
   ok("toko: dipulihkan saat dibuka lagi (id tak dikenal dibuang)",rl.w.eval("SH.own.join()")==="berhasil,benar,salah,info,bintang"&&rl.w.eval("SH.spent")===20);rl.w.close();
