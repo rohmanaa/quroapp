@@ -24,12 +24,16 @@ for(const j of[1,2,3,4,5,6]){const d=IMG+(j===1?"":"jilid"+j+"/");
 /* 2) tabrakan */
 const hit=(a,b,g)=>a.l<b.r+g&&a.r+g>b.l&&a.t<b.b+g&&a.b+g>b.t;
 function parse(html){
-  const H=+html.match(/height:(\d+)px"><div class="pmr"/)[1];
+  const H=+html.match(/height:(\d+)px"><svg class="pmr"/)[1];
   const dec=html.split('<span class="pmdec"').slice(1).map(c=>{const m=c.match(/^ data-fp="([^"]+)" style="left:([\d.]+)%;top:(-?\d+)px">[\s\S]*?<img src="([^"]+)"/);const[l,t,r,b]=m[1].split(",").map(Number);
     return{x:+m[2],y:+m[3],l,t,r,b,src:m[4]}});
   const nodes=[...html.matchAll(/class="pm[nc] ([a-z]+)" style="left:([\d.]+)%;top:([\d.]+)px"/g)].map(m=>({k:m[1],x:+m[2],y:+m[3]}));
-  const ro=html.split('<div class="pmro">')[1].split("</div>")[0];
-  const road=[...ro.matchAll(/<i style="left:([\d.]+)%;top:([\d.]+)px"><\/i>/g)].map(m=>({x:+m[1],y:+m[2]}));
+  /* jalan = 1 path SVG (M x y, lalu C x1 y1 x2 y2 x y berulang); dicuplik tiap ~6px untuk uji tabrakan */
+  const nums=html.match(/<path class="pmro" d="([^"]+)"/)[1].match(/-?[\d.]+/g).map(Number);
+  let px=nums[0],py=nums[1];const road=[{x:px,y:py}];
+  for(let k=2;k<nums.length;k+=6){const[x1,y1,x2,y2,x3,y3]=nums.slice(k,k+6);
+    for(let t=.05;t<1.0001;t+=.05){const m=1-t;road.push({x:m*m*m*px+3*m*m*t*x1+3*m*t*t*x2+t*t*t*x3,y:m*m*m*py+3*m*m*t*y1+3*m*t*t*y2+t*t*t*y3})}px=x3;py=y3}
+  if(html.includes('<i style="left:'))fail("jalan masih memakai titik <i>, harus SVG path");
   const mas=[...html.matchAll(/class="pmm" style="left:([\d.]+)%;top:([\d.]+)px"/g)].map(m=>({x:+m[1],y:+m[2]}));
   const q=html.match(/class="pmq [a-z]+" style="left:(\d+)%;top:(\d+)px"/);
   return{H,dec,nodes,road,mas,q:{x:+q[1],y:+q[2]}}}

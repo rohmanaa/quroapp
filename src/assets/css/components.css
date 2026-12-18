@@ -168,11 +168,10 @@ html.lite body::before{display:none}
 .pm{position:relative;margin:6px 0 24px}.pm img{max-width:none;-webkit-user-drag:none;user-select:none}
 .pw{border-radius:32px;overflow:hidden}
 .pmv{background:radial-gradient(ellipse 60% 22% at 18% 30%,var(--sh,rgba(0,100,0,.10)),transparent 72%) 0 0/100% 720px repeat-y,radial-gradient(ellipse 58% 20% at 84% 60%,var(--sh,rgba(0,100,0,.09)),transparent 72%) 0 260px/100% 620px repeat-y,linear-gradient(180deg,var(--ga),var(--gb))}
-.pmr{position:absolute;inset:0;z-index:1;pointer-events:none;--rw:34px;--rb:5px}
-.pmr>div{position:absolute;inset:0}
-.pmr i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
-.pmro i{width:calc(var(--rw) + var(--rb)*2);height:calc(var(--rw) + var(--rb)*2);background:var(--pe)}
-.pmrf i{width:var(--rw);height:var(--rw);background:var(--pf)}
+.pmr{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;--rw:34px;--rb:5px}
+.pmr path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pmro{stroke:var(--pe);stroke-width:calc(var(--rw) + var(--rb)*2)}
+.pmrf{stroke:var(--pf);stroke-width:var(--rw)}
 .pmdec{position:absolute;z-index:0;pointer-events:none;transform:translate(-50%,-50%)}
 .pmn{position:absolute;z-index:3;width:80px;height:70px;margin:-35px 0 0 -40px;padding:0;display:block;font-family:inherit;cursor:pointer;border:3.5px solid var(--nbd,#0F6B3B);border-radius:38px 38px 26px 26px;background:var(--nb,#BDE56B);box-shadow:inset 0 0 0 3px var(--nr,#F2F8D8),0 5px 0 rgba(10,80,40,.28);transition:transform .12s}
 .pmn:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--nr,#F2F8D8),0 1px 0 rgba(10,80,40,.28)}
