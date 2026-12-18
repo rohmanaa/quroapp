@@ -1,2 +1,2 @@
 /* Dibuat otomatis oleh tools/make-sw.js, jangan diedit. */
-const APP_VERSION="1.186",APP_DATE="18 Des 2026";
+const APP_VERSION="1.189",APP_DATE="18 Des 2026";
