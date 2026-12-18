@@ -1,8 +1,19 @@
 /* Scroll horizontal (card atas tab Iqro, deretan tab/chip): diingat per layar dan dipulihkan saat kembali; digambar ulang di layar yang sama = tidak loncat ke awal */
 const hsEl=()=>document.querySelectorAll("#app .hs,#app .overflow-x-auto"),hsGet=()=>[...hsEl()].map(e=>e.scrollLeft),hsSet=a=>{const l=hsEl();if(a&&a.length===l.length)l.forEach((e,i)=>{if(a[i])e.scrollLeft=a[i]})},HS={};let lastS=null;
-/* skeleton gambar: gambar yang belum selesai dimuat tampil sebagai kotak shimmer (tanpa loader), lalu kembali normal saat siap */
-function skelImgs(){$("#app").querySelectorAll("img").forEach(im=>{if(im.complete&&im.naturalWidth>0)return;im.classList.add("sk-img");const done=()=>{im.classList.remove("sk-img");im.removeEventListener("load",done);im.removeEventListener("error",done)};im.addEventListener("load",done);im.addEventListener("error",done)})}
-function render(){const keep=lastS===S?hsGet():null;document.body.classList.toggle("ob-on",S==="welcome"||S==="onboard");const g=S==="games"||S==="game";document.body.classList.toggle("gm",g);document.body.classList.toggle("bg-home",S==="home");document.body.classList.toggle("iq-tab",S==="books");if(g)$("#app").classList.remove("tr-slide","tr-slideb","tr-fade","tr-zoom","tr-up");$("#app").innerHTML=V[S]();skelImgs();if((S==="welcome"||S==="onboard")&&lastS!==S)obEnter(navDir<0?-1:1);bar();$("#hcoin").innerHTML=coinPill();if(S==="reader"){fitRows();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S==="reader")fitRows()})}if(keep)hsSet(keep);if(S==="books"&&lastS!==S&&typeof pmScroll==="function")pmScroll();lastS=S}
+/* skeleton satu layar: saat ada gambar yang belum siap, seluruh layar ditampilkan sebagai kerangka (teks, gambar, kartu jadi placeholder shimmer di tata letak aslinya), lalu layar asli muncul halus saat semua gambar siap (batas 2,5 dtk) */
+let SKT=0;
+function skelPage(){const app=$("#app"),tk=++SKT;
+ const pend=[...app.querySelectorAll("img")].filter(im=>!(im.complete&&im.naturalWidth>0));
+ if(!pend.length){app.classList.remove("skel-on");return}
+ app.querySelectorAll("*").forEach(el=>{if(el.closest("svg"))return;if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))el.classList.add("sk-tx")});
+ app.querySelectorAll("img").forEach(im=>im.classList.add("sk-img"));
+ app.classList.add("skel-on");
+ let left=pend.length;
+ const reveal=()=>{if(tk!==SKT)return;SKT++;app.classList.remove("skel-on");app.querySelectorAll(".sk-tx,.sk-img").forEach(el=>el.classList.remove("sk-tx","sk-img"));app.classList.remove("skel-out");void app.offsetWidth;app.classList.add("skel-out")};
+ pend.forEach(im=>{const one=()=>{im.removeEventListener("load",one);im.removeEventListener("error",one);if(--left<=0)reveal()};im.addEventListener("load",one);im.addEventListener("error",one)});
+ setTimeout(()=>{if(tk===SKT&&app.classList.contains("skel-on"))reveal()},2500);
+}
+function render(){const keep=lastS===S?hsGet():null;document.body.classList.toggle("ob-on",S==="welcome"||S==="onboard");const g=S==="games"||S==="game";document.body.classList.toggle("gm",g);document.body.classList.toggle("bg-home",S==="home");document.body.classList.toggle("iq-tab",S==="books");if(g)$("#app").classList.remove("tr-slide","tr-slideb","tr-fade","tr-zoom","tr-up");$("#app").innerHTML=V[S]();skelPage();if((S==="welcome"||S==="onboard")&&lastS!==S)obEnter(navDir<0?-1:1);bar();$("#hcoin").innerHTML=coinPill();if(S==="reader"){fitRows();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S==="reader")fitRows()})}if(keep)hsSet(keep);if(S==="books"&&lastS!==S&&typeof pmScroll==="function")pmScroll();lastS=S}
 /* Posisi scroll tiap layar: disimpan saat pergi, dipulihkan saat kembali (tombol kembali / HP back) */
 const SC={};
 /* registri layar (views): tiap layar mendaftar sebagai V.<nama>=()=>html di src/views/<nama>.js */

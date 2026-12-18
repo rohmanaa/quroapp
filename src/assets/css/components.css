@@ -402,7 +402,13 @@ body.ob-on>div:first-of-type{padding-bottom:16px}
 .ob-ar{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px}
 .ob-load{font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-size:1.3rem}
 .pmgx :focus-visible{outline-color:#fff}
-/* Skeleton gambar: kotak shimmer di ukuran gambar sampai gambar siap (ganti loader) */
-.sk-img{background:linear-gradient(90deg,var(--soft) 25%,var(--card) 50%,var(--soft) 75%) !important;background-size:200% 100%;animation:sk-shim 1.2s ease-in-out infinite;border-radius:14px}
+/* Skeleton satu layar (router skelPage): saat gambar layar belum siap, teks, gambar, dan ikon jadi placeholder shimmer di tata letak aslinya */
+.skel-on{pointer-events:none}
+.skel-on .sk-tx{background:linear-gradient(90deg,var(--soft) 25%,var(--card) 50%,var(--soft) 75%) !important;background-size:200% 100%;animation:sk-shim 1.2s ease-in-out infinite;color:transparent !important;border-radius:8px;box-shadow:none !important;text-shadow:none !important}
+.skel-on .sk-img{background:linear-gradient(90deg,var(--soft) 25%,var(--card) 50%,var(--soft) 75%) !important;background-size:200% 100%;animation:sk-shim 1.2s ease-in-out infinite;border-radius:16px;visibility:hidden}
+.skel-on svg{visibility:hidden}
+.skel-on .sk-tx>.sk-tx{background:none !important;animation:none}
+.skel-out{animation:sk-fade .3s ease-out}
 @keyframes sk-shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk-img{animation:none}}
+@keyframes sk-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.skel-on .sk-tx,.skel-on .sk-img{animation:none}}
