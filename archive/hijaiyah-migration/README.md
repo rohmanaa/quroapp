@@ -44,3 +44,14 @@ Status: **Pending migration**. Tidak ada yang dihapus permanen. Salinan kode mat
 
 - `manifest.json`: daftar file per kelompok, lengkap dengan ukuran dan hash.
 - `copy/`: salinan kode materi dan game Hijaiyah. Salinan ini tidak dipakai aplikasi.
+
+## Verifikasi (langkah 3)
+
+- Semua salinan di `copy/` cocok dengan hash di `manifest.json` (tidak ada yang hilang atau berubah).
+- `src/data/hijaiyah/letters.js` dan `harakat.js` identik dengan sumber asli sebelum dipindah.
+- `tajwid.js` tetap di `src/data/` karena kuis Iqro (`stores/quiz.js`) memakainya. Keputusan "Pindahkan" untuk tanda baca lanjutan ditunda sampai kuis tanda baca punya tempat sendiri.
+
+## Keputusan yang masih menunggu Anda
+
+1. Tanda baca lanjutan: ikut pindah beserta kuisnya, atau tetap di Iqro.
+2. Navigasi Hijaiyah: dihapus setelah aplikasi Hijaiyah siap, bukan sebelumnya.
