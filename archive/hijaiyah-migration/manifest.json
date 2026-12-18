@@ -235,5 +235,17 @@
    "bytes": 979,
    "sha1": "672e7362d954"
   }
+ ],
+ "moved-kuis-tanda-baca": [
+  {
+   "path": "archive/hijaiyah-migration/moved/views/tajwid.js",
+   "bytes": 2284,
+   "sha1": "359421419409"
+  },
+  {
+   "path": "archive/hijaiyah-migration/moved/data/tajwid.js",
+   "bytes": 1421,
+   "sha1": "8dbc58c6f240"
+  }
  ]
 }

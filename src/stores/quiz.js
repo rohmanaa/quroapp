@@ -22,8 +22,7 @@ const mkQ=(c,pool)=>{const ans=String(c.latin).trim();return{ar:c.arabic,ans,hea
 function qzBuild(kind){
   if(kind==="p"){const p=curPg();if(!p)return null;const cs=cellsOf(p),pool=cs.map(c=>String(c.latin).trim());if(!cs.length)return null;return shuf(cs).slice(0,3).map(c=>mkQ(c,pool))}
   if(kind==="j"){const ps=Object.keys(iqDN).filter(k=>k.indexOf(jl+"-")===0).map(pageOf).filter(Boolean);if(ps.length<2)return null;const cs=[].concat(...ps.map(cellsOf)),pool=[...new Set(cs.map(c=>String(c.latin).trim()))];if(pool.length<2)return null;const seen={};return shuf(cs).filter(c=>{const l=String(c.latin).trim();return seen[l]?0:seen[l]=1}).slice(0,5).map(c=>mkQ(c,pool))}
-  const all=[];TJ.forEach(t=>t.ex.forEach(([w,l])=>all.push({w,l,a:t.t})));TJN.forEach(([w,l])=>all.push({w,l,a:"Tidak ada"}));
-  return shuf(all).slice(0,5).map(x=>({ar:x.w,ans:x.a,hear:x.w,tj:1,opts:["Tanwin","Tasydid","Mad","Tidak ada"]}));
+  return null; /* kuis tanda baca dipindah ke arsip migrasi Hijaiyah */
 }
 const qzKey=()=>QZ.kind==="p"?"p"+QZ.jl+"-"+QZ.pn:QZ.kind==="j"?"j"+QZ.jl:"tj";
 const qzTitle=()=>QZ.kind==="p"?"Kuis Iqro "+QZ.jl+" · Hal "+QZ.pn:QZ.kind==="j"?"Kuis Jilid Iqro "+QZ.jl:"Kuis tanda baca";
@@ -55,9 +54,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="qzopt"&&QZ&&QZ.pick<0){if(QZ.w){wzOpt(+d.i);return}const q=QZ.qs[QZ.i];QZ.pick=+d.i;if(!q.tj&&q.opts[QZ.pick]!==q.ans)msAdd(QZ.jl,QZ.pn,q.ar,q.ans);(QZ.res=QZ.res||[])[QZ.i]=q.opts[QZ.pick]===q.ans;if(q.opts[QZ.pick]===q.ans){QZ.right++;if(QZ.w){coins+=1;QZ.got=(QZ.got||0)+1}}else QZ.lives=Math.max(0,(QZ.lives??3)-1);render()}
  if(a==="qznext"&&QZ&&QZ.pick>=0){if(QZ.i+1>=QZ.qs.length)qzFinish();else if(QZ.w&&QZ.lives===0){QZ.dead=true;scrollTo(0,0);render()}else if(QZ.w&&QZ.ends&&QZ.ends.includes(QZ.i)){QZ.brk=true;scrollTo(0,0);render()}else{QZ.i++;QZ.pick=-1;if(QZ.w)QZ.ph=0;scrollTo(0,0);render()}}
  if(a==="qzagain"&&QZ)QZ.w?wzStart(QZ.jl,QZ.pn):qzStart(QZ.kind)
- if(a==="qzdone"&&QZ&&!askSave())go(QZ.w?"books":QZ.kind==="p"?"reader":QZ.kind==="j"?"bookdetail":"tajwid");
- if(a==="tjtab"){tjTab=+d.i;render()}
- if(a==="tjhear")say(TJ[tjTab].ex[+d.w][0]);
+ if(a==="qzdone"&&QZ&&!askSave())go(QZ.w?"books":QZ.kind==="p"?"reader":QZ.kind==="j"?"bookdetail":"books");
  if(a==="settj"){useTj=!useTj;saveSet();render();if(document.getElementById("stw"))showSt()}
  if(a==="shareres"){const k=d.k;let n,i,h;
   if(k==="quiz"){n=QZ?QZ.stars:0;i=QZ&&QZ.kind==="j"?"trophy":"glowing-star";h=QZ&&QZ.kind==="j"?40:140}else{n=qzStars();i="glowing-star";h=140}

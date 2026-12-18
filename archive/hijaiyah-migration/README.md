@@ -55,3 +55,10 @@ Status: **Pending migration**. Tidak ada yang dihapus permanen. Salinan kode mat
 
 1. Tanda baca lanjutan: ikut pindah beserta kuisnya, atau tetap di Iqro.
 2. Navigasi Hijaiyah: dihapus setelah aplikasi Hijaiyah siap, bukan sebelumnya.
+
+## Pembaruan: langkah 1 dan 2 dikerjakan
+
+1. **Akses Hijaiyah disembunyikan dari navigasi Iqro** lewat flag `HIJ_NAV` di `src/data/hijaiyah/nav.js` (nilai `false`). Yang disembunyikan: kartu "Mulai dari materi dasar" di Iqro 1, tile Materi dan blok Jelajahi di Home, dan grid game di Ulangi (diganti "Segera hadir"). Kode dan data tetap ada. Untuk mengembalikan, ubah flag ke `true`.
+2. **Kuis tanda baca dipindah ke arsip.** `src/views/tajwid.js` dan `src/data/tajwid.js` dipindah ke `moved/`. Di Iqro, kartu tanda baca di Materi dan kartu di `quiz-cards.js` sudah dihapus, dan `quiz.js` tidak lagi membuat soal tanda baca. `src/utils/tajwid.js` tetap di Iqro karena dipakai pewarnaan tajwid di pembaca Iqro.
+
+Tes tetap lolos (209/209).

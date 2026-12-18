@@ -61,7 +61,7 @@ async function boot(base,store={},opt={}){
  let {w,errs}=await boot(base);const app=()=>w.document.getElementById("app");
  ok("masuk ke home",w.eval("S")==="home");
  ok("Absen 7 hari ada di home",/Absen 7 hari/.test(app().innerHTML));
- ok("Lihat semua + 3 kartu game",/Lihat semua/.test(app().innerHTML)&&app().querySelectorAll('[data-go="game"]').length===3);
+ ok("akses Hijaiyah disembunyikan dari Home (HIJ_NAV=false): tanpa Jelajahi dan tanpa Materi",!/Jelajahi/.test(app().innerHTML)&&!/data-go="materi"/.test(app().innerHTML));
  ok("tanpa galat saat memuat",errs.length===0,errs.slice(0,2).join(" | "));
 
  console.log("2. Absen 7 hari (tersimpan)");
@@ -149,11 +149,6 @@ async function boot(base,store={},opt={}){
   const f=w.document.getElementById("gf"),doc=f&&f.contentWindow&&f.contentWindow.document;
   ok("game "+slug+": iframe memuat folder games/"+slug+"/",!!f&&f.getAttribute("src").includes("games/"+slug+"/"));
   ok("game "+slug+": halaman game menggambar isi",!!doc&&doc.getElementById("app")&&doc.getElementById("app").innerHTML.length>80)}
-
- console.log("5. Tanda baca: contoh tidak menumpuk (regresi grid)");
- for(const t of [0,1,2]){w.eval(`tjTab=${t};go("tajwid")`);await sleep(80);
-  const ex=[...w.document.querySelectorAll('[data-act="tjhear"] > .ar')];
-  ok("tab "+t+": 6 contoh, satu anak langsung per sel",ex.length===6&&ex.every(e=>e.children.length===1))}
 
  console.log("6. Semua halaman Iqro dirender tanpa galat");
  w.eval("lockOn=false");await w.eval("loadBook26()"); const jl=w.eval("JSON.stringify(Object.keys(JL).filter(j=>JL[j].ok).map(j=>[+j,JL[j].n]))");let pages=0,e0=errs.length;

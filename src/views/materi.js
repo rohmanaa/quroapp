@@ -8,5 +8,5 @@ V.materi=()=>{try{localStorage.setItem("iqro_materi_ok","1")}catch(e){}return `
 <button data-go="harakat" class="${card} w-full flex items-center gap-4 text-left">
   <div dir="ltr" class="grid grid-cols-3 gap-1 shrink-0">${[0,1,2,3,6,7].map(k=>`<span class="tile ar rounded-lg w-9 h-9 grid place-items-center text-2xl" style="--h:${k*45+20}">${"\u0628"+HK[k][1]}</span>`).join("")}</div>
   <div class="flex-1"><b>Harakat</b><p class="text-mute text-xs">Fathah, kasrah, dhammah, tanwin, sukun, dan tasydid.</p></div><span class="text-brand">${ic("cr")}</span></button>
-${tjCard().replace("!w-[88%] shrink-0","w-full")}</div>
+</div>
 ${bmList()}`}
