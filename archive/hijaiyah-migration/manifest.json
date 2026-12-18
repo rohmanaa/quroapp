@@ -1,0 +1,239 @@
+{
+ "materi": [
+  {
+   "path": "src/data/letters.js",
+   "bytes": 918,
+   "sha1": "a5c59ffcf3a3"
+  },
+  {
+   "path": "src/data/harakat.js",
+   "bytes": 775,
+   "sha1": "b4255c78d0ce"
+  },
+  {
+   "path": "src/views/huruf.js",
+   "bytes": 465,
+   "sha1": "91a761843c8b"
+  },
+  {
+   "path": "src/views/harakat.js",
+   "bytes": 1305,
+   "sha1": "598c4aede37f"
+  },
+  {
+   "path": "src/views/materi.js",
+   "bytes": 1454,
+   "sha1": "7666750b38f7"
+  }
+ ],
+ "game": [
+  {
+   "path": "games/susun-huruf/game.js",
+   "bytes": 1636,
+   "sha1": "b68a01fc2421"
+  },
+  {
+   "path": "games/susun-huruf/index.html",
+   "bytes": 1440,
+   "sha1": "dd20e5480b42"
+  },
+  {
+   "path": "games/memory-huruf/game.js",
+   "bytes": 2416,
+   "sha1": "561c46e63f88"
+  },
+  {
+   "path": "games/memory-huruf/index.html",
+   "bytes": 1482,
+   "sha1": "e6877f2da5df"
+  },
+  {
+   "path": "games/memory-huruf/style.css",
+   "bytes": 729,
+   "sha1": "108404437858"
+  },
+  {
+   "path": "games/tebak-huruf/game.js",
+   "bytes": 602,
+   "sha1": "63c31699a462"
+  },
+  {
+   "path": "games/tebak-huruf/index.html",
+   "bytes": 1440,
+   "sha1": "6e31d99faf73"
+  },
+  {
+   "path": "games/telusuri/game.js",
+   "bytes": 2182,
+   "sha1": "182b88765938"
+  },
+  {
+   "path": "games/telusuri/index.html",
+   "bytes": 1437,
+   "sha1": "2c70719fb9b5"
+  },
+  {
+   "path": "games/dengar-pilih/game.js",
+   "bytes": 820,
+   "sha1": "7ffc39ca1370"
+  },
+  {
+   "path": "games/dengar-pilih/index.html",
+   "bytes": 1443,
+   "sha1": "f9cc2f32c6c7"
+  },
+  {
+   "path": "games/cari-huruf/game.js",
+   "bytes": 648,
+   "sha1": "bdfe08c4499a"
+  },
+  {
+   "path": "games/cari-huruf/index.html",
+   "bytes": 1439,
+   "sha1": "6166fdac4fe7"
+  },
+  {
+   "path": "games/lanjutkan-huruf/game.js",
+   "bytes": 1084,
+   "sha1": "2a8b8bb3d3aa"
+  },
+  {
+   "path": "games/lanjutkan-huruf/index.html",
+   "bytes": 1444,
+   "sha1": "88a8f6b68220"
+  }
+ ],
+ "data-game": [
+  {
+   "path": "src/data/games.js",
+   "bytes": 859,
+   "sha1": "79faf119bc42"
+  }
+ ],
+ "shared-tetap-di-iqro": [
+  {
+   "path": "games/_shared/kit.css",
+   "bytes": 1438,
+   "sha1": "a266875cacb3"
+  },
+  {
+   "path": "games/_shared/kit.js",
+   "bytes": 5343,
+   "sha1": "05835210b102"
+  },
+  {
+   "path": "games/_shared/theme.js",
+   "bytes": 320,
+   "sha1": "52e57faca151"
+  },
+  {
+   "path": "games/lobby.js",
+   "bytes": 2415,
+   "sha1": "265f28dda751"
+  },
+  {
+   "path": "games/index.html",
+   "bytes": 1388,
+   "sha1": "3c8919962bbe"
+  },
+  {
+   "path": "src/assets/emoji.js",
+   "bytes": 12001,
+   "sha1": "ca4177c20d41"
+  },
+  {
+   "path": "src/stores/reader.js",
+   "bytes": 7140,
+   "sha1": "532d29755c8e"
+  },
+  {
+   "path": "src/stores/quiz.js",
+   "bytes": 6463,
+   "sha1": "da0860b4e1bc"
+  },
+  {
+   "path": "src/stores/wizard.js",
+   "bytes": 8028,
+   "sha1": "396135d31c72"
+  },
+  {
+   "path": "src/utils/helpers.js",
+   "bytes": 6495,
+   "sha1": "208472aeb741"
+  }
+ ],
+ "navigasi": [
+  {
+   "path": "src/views/books.js",
+   "bytes": 3412,
+   "sha1": "e7db4825e516"
+  },
+  {
+   "path": "src/views/home.js",
+   "bytes": 4473,
+   "sha1": "6ab7a5e9c46f"
+  },
+  {
+   "path": "src/views/review.js",
+   "bytes": 772,
+   "sha1": "1694e49d6f00"
+  },
+  {
+   "path": "src/components/games-home.js",
+   "bytes": 607,
+   "sha1": "9716a177b8a6"
+  },
+  {
+   "path": "src/components/bottom-bar.js",
+   "bytes": 2965,
+   "sha1": "5e71bd54f1c5"
+  },
+  {
+   "path": "src/events.js",
+   "bytes": 6799,
+   "sha1": "0fd4af8b0d28"
+  },
+  {
+   "path": "src/components/absen-card.js",
+   "bytes": 878,
+   "sha1": "a599e47d767a"
+  }
+ ],
+ "iqro-inti-tidak-disentuh": [
+  {
+   "path": "src/data/iqro1-buku.js",
+   "bytes": 55130,
+   "sha1": "4d27de057e5a"
+  },
+  {
+   "path": "src/data/iqro2-6-buku.js",
+   "bytes": 346798,
+   "sha1": "1d635d3c981a"
+  },
+  {
+   "path": "src/data/iqro-lazy.js",
+   "bytes": 1528,
+   "sha1": "4a78412b9ea8"
+  },
+  {
+   "path": "src/data/kurikulum.js",
+   "bytes": 1274,
+   "sha1": "757ba065ac89"
+  },
+  {
+   "path": "src/data/latihan.js",
+   "bytes": 8818,
+   "sha1": "b82a76e3b81d"
+  },
+  {
+   "path": "src/data/tajwid.js",
+   "bytes": 1421,
+   "sha1": "8dbc58c6f240"
+  },
+  {
+   "path": "src/data/pola.js",
+   "bytes": 979,
+   "sha1": "672e7362d954"
+  }
+ ]
+}

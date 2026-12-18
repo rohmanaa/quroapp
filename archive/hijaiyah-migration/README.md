@@ -1,0 +1,40 @@
+# Arsip migrasi Hijaiyah (UNIQOF)
+
+Status: **Pending migration**. Tidak ada yang dihapus permanen. Salinan kode materi dan game ada di `copy/`, daftar file (ukuran + hash) ada di `manifest.json`.
+
+## Keputusan
+
+| Fitur | Keputusan | Status di repo ini |
+|---|---|---|
+| 30 huruf Hijaiyah | Pindahkan | Salinan ada di `copy/`. Data `src/data/letters.js` masih dipakai Iqro (helpers, events, reader), jadi belum dipindah. |
+| Harakat | Pindahkan | Salinan ada di `copy/`. Data `src/data/harakat.js` masih dipakai Iqro, belum dipindah. |
+| Tanda baca lanjutan | Pindahkan | Data `src/data/tajwid.js` dipakai Iqro jilid 3–6 (latihan), belum dipindah. |
+| 7 game Hijaiyah | Pindahkan | Salinan ada di `copy/games/`. Navigasi masih mengarah ke game (Home, Ulangi, lobby). |
+| Audio huruf | Ikut dipindahkan | Tidak ada file audio. Suara dari `speechSynthesis` browser (`stores/reader.js`). |
+| Ilustrasi dan ikon | Ikut dipindahkan | Ikon game inline di `src/assets/emoji.js` (dipakai bersama, tetap di Iqro). |
+| Data dan progres game | Audit dan siapkan migrasi | Belum diaudit. Lihat bagian "Yang belum aman". |
+
+## Yang belum aman dipindahkan
+
+1. **`letters.js` dan `harakat.js` dipakai runtime Iqro.** `src/utils/helpers.js`, `src/events.js`, dan `src/stores/reader.js` membacanya. Memindahkannya sekarang akan merusak Iqro. Perlu dibuat dulu lapisan yang mengambil data dari satu tempat (misalnya `src/data/hijaiyah/`) lalu Iqro memakai lapisan itu.
+2. **`tajwid.js`** dipakai latihan Iqro, bukan materi Hijaiyah murni. Perlu keputusan apakah ikut pindah atau tetap di Iqro.
+3. **Navigasi Hijaiyah** ada di `src/views/books.js` (kartu "Mulai dari materi dasar"), `src/views/materi.js`, `src/views/home.js` (tile Materi dan Jelajahi), `src/views/review.js` (grid game), `src/components/games-home.js`, dan lobby `games/`. Menghapusnya hanya boleh setelah aplikasi Hijaiyah siap, sesuai catatan awal.
+4. **Data dan progres game** (`iqro_miss`, `iqro_ses`, `MS`, `RV`, dan progres per game) belum diaudit. Perlu dipastikan data ini tidak hilang saat pemisahan.
+
+## Yang bisa dipakai ulang vs perlu dikembangkan
+
+**Bisa dipakai ulang:**
+- Pengenalan huruf: `src/views/huruf.js`, `letters.js`
+- Harakat: `src/views/harakat.js`, `harakat.js`
+- Bunyi huruf: `speechSynthesis` (`stores/reader.js`)
+- 7 game: `games/*` dan `games/_shared/` (mesin game bersama)
+
+**Perlu dikembangkan:**
+- Bentuk huruf (posisi awal, tengah, akhir): belum ada datanya.
+- Makhraj: belum ada.
+- Latihan menulis: `telusuri` baru mengikuti titik-titik, belum ada latihan menulis bebas.
+
+## Isi folder ini
+
+- `manifest.json`: daftar file per kelompok, lengkap dengan ukuran dan hash.
+- `copy/`: salinan kode materi dan game Hijaiyah. Salinan ini tidak dipakai aplikasi.
