@@ -6,13 +6,19 @@ Status: **Pending migration**. Tidak ada yang dihapus permanen. Salinan kode mat
 
 | Fitur | Keputusan | Status di repo ini |
 |---|---|---|
-| 30 huruf Hijaiyah | Pindahkan | Salinan ada di `copy/`. Data `src/data/letters.js` masih dipakai Iqro (helpers, events, reader), jadi belum dipindah. |
-| Harakat | Pindahkan | Salinan ada di `copy/`. Data `src/data/harakat.js` masih dipakai Iqro, belum dipindah. |
-| Tanda baca lanjutan | Pindahkan | Data `src/data/tajwid.js` dipakai Iqro jilid 3–6 (latihan), belum dipindah. |
+| 30 huruf Hijaiyah | Pindahkan | Data pindah ke `src/data/hijaiyah/letters.js` (nama global tetap, Iqro tidak berubah). Salinan asli di `copy/`. |
+| Harakat | Pindahkan | Data pindah ke `src/data/hijaiyah/harakat.js`. Salinan asli di `copy/`. |
+| Tanda baca lanjutan | Pindahkan (tertunda) | `src/data/tajwid.js` masih dipakai kuis Iqro (`stores/quiz.js`). Belum dipindah. |
 | 7 game Hijaiyah | Pindahkan | Salinan ada di `copy/games/`. Navigasi masih mengarah ke game (Home, Ulangi, lobby). |
 | Audio huruf | Ikut dipindahkan | Tidak ada file audio. Suara dari `speechSynthesis` browser (`stores/reader.js`). |
 | Ilustrasi dan ikon | Ikut dipindahkan | Ikon game inline di `src/assets/emoji.js` (dipakai bersama, tetap di Iqro). |
-| Data dan progres game | Audit dan siapkan migrasi | Belum diaudit. Lihat bagian "Yang belum aman". |
+| Data dan progres game | Audit dan siapkan migrasi | Audit selesai, lihat `audit-progres.md`. |
+
+## Langkah yang sudah dikerjakan
+
+1. Data huruf dan harakat dipindah ke `src/data/hijaiyah/` (index.html dan 7 halaman game diperbarui, tes lolos 212/212).
+2. Audit progres selesai (`audit-progres.md`).
+3. `tajwid.js` tetap di Iqro karena dipakai kuis Iqro.
 
 ## Yang belum aman dipindahkan
 
