@@ -1,0 +1,2 @@
+/* Tawaran membuat akun, muncul setelah level pertama lulus */
+V.save=()=>`<div class="pt-16 text-center"><div class="flex justify-center">${mas("w-36","bangga")}</div><h1 class="text-3xl font-black mt-3">Simpan progresmu</h1><p class="text-mute font-bold mt-2 mb-8">Buat akun gratis supaya bintang, koin, dan streak tidak hilang saat ganti HP.</p><button data-go="reg" class="btn w-full">Buat akun</button><button data-go="home" class="w-full mt-3 py-3 font-black text-brand">Nanti saja</button></div>`;

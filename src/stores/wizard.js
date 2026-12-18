@@ -38,6 +38,7 @@ function wzQ(c,pool,arPool,t,i){
   return q}
 /* nilai jawaban: salah pertama = tidak langsung salah (dengar lagi, coba lagi); salah kedua baru dihitung salah dan mengurangi nyawa */
 function wzJudge(ok,ix,reset){const q=QZ.qs[QZ.i],first=!QZ.tried[QZ.i];
+  if(!ok)msAdd(QZ.jl,QZ.pn,q.type==="susun"?q.toks.join(" "):q.ar,q.lat);
   if(!ok&&first){QZ.tried[QZ.i]=1;if(ix!=null)(QZ.bad[QZ.i]=QZ.bad[QZ.i]||[]).push(ix);QZ.msg="Hampir! Dengarkan lagi, lalu coba sekali lagi.";if(reset)reset();say(q.hear);render();return}
   QZ.pick=ix!=null?ix:(ok?0:1);(QZ.res=QZ.res||[])[QZ.i]=ok;
   if(ok){QZ.right++;if(first){coins+=1;QZ.got=(QZ.got||0)+1}}else QZ.lives=Math.max(0,(QZ.lives??3)-1);
@@ -49,7 +50,7 @@ const JTOPIC={1:"huruf bertanda fathah",2:"huruf bertanda kasrah dan dhammah",3:
 function lvSheet(p){const t=PMT[jl]||PMT[1],h=CVH[jl-1],st=pmQ(jl,p),M=$("#m");loadPg(jl,p);const km=krMateri(jl,p);
  mok=()=>wzStart(jl,p);mcb=null;
  M.innerHTML=`<div data-act="none" class="ls-w up" role="dialog" aria-modal="true" aria-label="Level ${p}, Iqro ${jl}"><div class="ls-h" style="background:linear-gradient(180deg,hsl(${h} 60% 62%),hsl(${h} 55% 42%))"><button data-act="mclose" class="ib ls-x" aria-label="Tutup">${ic("x")}</button><img class="ls-b" src="src/assets/iqro-badge/jilid-${jl}.png" alt="" draggable="false"></div>
-<section class="ls-c"><span class="ls-tag">Level ${p}</span><h3 class="text-xl font-black mt-1.5">Halaman ${p} · Iqro ${jl}</h3>${km.huruf.length?`<p class="ls-hf">Huruf: <span dir="rtl" class="ar">${km.huruf.join(" ")}</span></p>`:""}${km.baris?`<p class="ls-mn">${ic("clock","w-4 h-4")}± ${km.menit} menit · ${km.baris} baris</p>`:""}<div class="ls-st" aria-label="${st} dari 3 bintang">${[1,2,3].map(q=>`<span class="${q<=st?"on":""}">${ic("star","w-7 h-7")}</span>`).join("")}</div></section>
+<section class="ls-c"><span class="ls-tag">Level ${p}</span><h3 class="text-xl font-black mt-1.5">Halaman ${p} · Iqro ${jl}</h3>${km.huruf.length?`<p class="ls-hf">Huruf: <span dir="rtl" class="ar">${km.huruf.join(" ")}</span></p>`:""}${km.baris?`<p class="ls-mn">${ic("clock","w-4 h-4")}± ${km.menit} menit · ${km.baris} baris</p>`:""}<div class="ls-st" aria-label="${Math.min(3,st)} dari 3 bintang${st===4?", sempurna":""}">${[1,2,3].map(q=>`<span class="${q<=st?"on":""}">${ic("star","w-7 h-7")}</span>`).join("")}</div>${st===4?`<p class="text-xs font-black text-brand mt-1">Sempurna!</p>`:""}</section>
 <div class="ls-g"><b>Hari ini kita belajar: ${JTOPIC[jl]}</b><ol>
 <li><span>${ic("book","w-5 h-5")}</span><div><b>Mengenal bacaan</b><p>Lihat huruf Arabnya dan dengarkan bunyinya. Tidak perlu bisa membaca dulu.</p></div></li>
 <li><span>${ic("vol","w-5 h-5")}</span><div><b>Berlatih</b><p>Dengar, cocokkan, dan susun. Salah? Boleh dengar lagi dan coba lagi.</p></div></li>
@@ -65,7 +66,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="pmread"){pn=pmCur(jl);go("reader")}
  if(a==="wzcont")wzStart(jl,pmCur(jl));
  if(a==="pmgo")pmScroll(true);
- if(a==="wznext"&&QZ)wzStart(QZ.jl,QZ.pn+1);
+ if(a==="wznext"&&QZ&&!askSave())wzStart(QZ.jl,QZ.pn+1);
  if(a==="wzgo"&&QZ&&QZ.w&&wzHeardAll()){QZ.ph=1;QZ.msg="";render();say(QZ.qs[QZ.i].hear)}
  if(a==="wzhint"&&QZ&&QZ.w){QZ.hint[QZ.i]=1;render()}
  if(a==="wzt"&&QZ&&QZ.w&&QZ.pick<0){const i=QZ.i,sx=QZ.sus[i]=QZ.sus[i]||[],k=+d.k,p=sx.indexOf(k);p>=0?sx.splice(p,1):sx.push(k);render()}

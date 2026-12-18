@@ -1,7 +1,7 @@
 /* Cadangkan & pulihkan progres (file JSON), laporan salah tulis materi, dan penyimpanan koin.
    Semua data ada di perangkat (localStorage); file cadangan membuatnya aman dari hapus data situs / ganti HP. */
 (function(){
-const KEYS=["iqro_acc","iqro_th","iqro_set","iqro_last","iqro_lastj","iqro_done","iqro_quiz","iqro_posts","iqro_time","iqro_goal","iqro_gmsg","iqro_bm","iqro_coins","iqro_absen","iqro_reports","iqro_shop","iqro_react","iqro_chest","iqro_freeze"];
+const KEYS=["iqro_acc","iqro_th","iqro_set","iqro_last","iqro_lastj","iqro_done","iqro_quiz","iqro_posts","iqro_time","iqro_goal","iqro_gmsg","iqro_bm","iqro_coins","iqro_absen","iqro_reports","iqro_shop","iqro_react","iqro_chest","iqro_freeze","iqro_miss"];
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 /* ---- koin: sebelumnya hilang tiap app ditutup, sekarang disimpan ---- */
 try{const c=lsGet("iqro_coins");if(c!==null&&/^\d{1,7}$/.test(c))coins=+c}catch(e){}
@@ -24,7 +24,8 @@ function exportBackup(){saveCoins();const data={};KEYS.forEach(k=>{const v=lsGet
  a.href=u;a.download="quro-cadangan-"+dk()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Cadangan disimpan","berhasil")}
 /* ---- impor: cek bentuk tiap kunci sebelum menulis apa pun ---- */
 const J=s=>{try{return JSON.parse(s)}catch(e){return undefined}};
-const CHK={iqro_acc:s=>{const v=J(s);return isO(v)&&typeof v.name==="string"&&v.name.length>0&&v.name.length<=20},
+const CHK={iqro_miss:s=>isO(J(s)),
+ iqro_acc:s=>{const v=J(s);return isO(v)&&typeof v.name==="string"&&v.name.length>0&&v.name.length<=20},
  iqro_th:s=>["light","dark","system"].includes(s),iqro_set:s=>isO(J(s)),iqro_last:s=>{const v=J(s);return isO(v)&&Number.isInteger(v.j)&&v.j>=1&&v.j<=6},
  iqro_lastj:s=>isO(J(s)),iqro_done:s=>isO(J(s)),iqro_quiz:s=>isO(J(s)),iqro_time:s=>isO(J(s)),iqro_bm:s=>isO(J(s)),
  iqro_posts:s=>{const v=J(s);return Array.isArray(v)&&v.length<=500&&v.every(x=>isO(x)&&typeof x.n==="string")},

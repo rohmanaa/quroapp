@@ -32,7 +32,7 @@ Aturan:
 - `src/views/<nama>.js` hanya mendefinisikan `V.<nama>`. Pembungkus layar lain berawalan `_` (mis. `_versi.js`). Satu pengecualian: layar Cadangkan ada di `services/backup.js` karena berbagi variabel privat dengan logika cadangan. `tools/test-data.js` menjaga ini.
 - Urutan `<script>` di `index.html` tetap penting (variabel global saling dibaca): utils, stores, components, router, views, lalu services; ikuti yang sudah ada.
 - Memuat belakangan (lazy): `src/data/iqro2-6-buku.js` (±300 KB) baru diambil saat Iqro 2-6 pertama kali dibuka, lewat `loadBook26()`/`bookGate()` di `data/iqro-lazy.js` (jumlah halaman dicatat di situ agar sampul, progres, dan kunci tidak berubah; dijaga `tools/test-data.js`).
-- Layar lazy (`router/routes.js`): `pengaturan` (target, notifications, audio, privacy, theme), `profil` (profile, progress, daily, share, result, badges, about, _versi, share-profile.js, share.css), `latihan` (record). Dimuat saat pertama dibuka, sisanya saat browser menganggur (kecuali mode hemat data). Kode inti yang ikut mengubah layar lazy memakai `onFeature("<fitur>",()=>{...})` (contoh: kartu Mode hemat di `services/perf.js`).
+- Layar lazy (`router/routes.js`): `pengaturan` (target, notifications, audio, privacy, theme), `profil` (profile, progress, daily, share, badges, about, _versi, share-profile.js, share.css). Dimuat saat pertama dibuka, sisanya saat browser menganggur (kecuali mode hemat data). Kode inti yang ikut mengubah layar lazy memakai `onFeature("<fitur>",()=>{...})` (contoh: kartu Mode hemat di `services/perf.js`).
 
 Menambah layar baru: buat `src/views/<nama>.js` (`V.<nama>=()=>...`), pasang `<script>`-nya di `index.html` (setelah komponen/store yang dipakainya), lalu `node tools/make-sw.js`. Komponen UI bersama taruh di `components/`, state dan logika di `stores/`, hal di luar UI (jaringan, penyimpanan, SW) di `services/`. Layar ringan yang jarang dibuka boleh lazy: daftarkan di `LAZY` pada `router/routes.js` dan jangan tulis `<script>`-nya di `index.html`.
 
@@ -102,6 +102,13 @@ Pengaturan Supabase yang perlu dilakukan sekali (Dashboard):
 1. SQL Editor: jalankan `supabase/schema.sql`.
 2. Authentication -> Sign In / Providers -> Email: untuk tahap awal matikan **Confirm email** (tanpa SMTP sendiri, email bawaan Supabase hanya terkirim ke anggota tim dan dibatasi 2/jam). Nyalakan lagi setelah SMTP (Brevo/Resend) dipasang.
 3. Authentication -> URL Configuration: Site URL `https://quroapp.vercel.app`.
+
+## Pengguna baru & Ulangi
+
+- Pengguna baru melihat `welcome` lalu `onboard` (sapaan, 4 pertanyaan, titik mulai, pelajaran pertama) tanpa akun. Logika di `stores/onboard.js`; jawaban hanya disimpan di perangkat (`iqro_ob`).
+- Tes penempatan: 2 soal per jilid; jilid pertama yang tidak benar semua menjadi titik mulai.
+- Akun ditawarkan sekali setelah level pertama lulus (layar `save`).
+- Tab **Ulangi** (`stores/review.js`) melatih bacaan yang pernah salah (`iqro_miss`, ikut tersinkron); benar 2 kali berturut-turut = keluar dari daftar.
 
 ## Peta belajar & wizard
 

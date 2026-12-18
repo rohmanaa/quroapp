@@ -2,7 +2,6 @@
 const curPg=()=>{const p=IQ[jl+"-"+pn];return p&&p.content?p:null};
 const cl=t=>t.replace(/\s*=\s*/g," ");
 const pgTxt=p=>p.content.map(c=>cl(c.arabic)).join(" ");
-const sampleTxt=()=>cl(IQ["1-1"].content[1].arabic);
 const rowsOf=p=>{const m={};p.content.forEach(c=>(m[c.position.row]=m[c.position.row]||[]).push(c));return Object.keys(m).sort((a,b)=>a-b).map(r=>m[r].sort((a,b)=>a.position.col-b.position.col))};
 const toAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 let hi=0,seq=0,tx0=null;

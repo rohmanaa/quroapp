@@ -13,7 +13,7 @@ const fmtT=sc=>{const h=Math.floor(sc/3600),m=Math.floor(sc%3600/60);return h?h+
 function streakN(){let n=0;const d=new Date(),ok=typeof dayOk==="function"?dayOk:x=>secOf(x)>=60;if(!ok(d))d.setDate(d.getDate()-1);while(ok(d)){n++;d.setDate(d.getDate()-1)}return n}
 const weekSecs=()=>{const d=new Date(),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return secOf(x)})};
 const jp=j=>JL[j]&&JL[j].ok?Math.min(100,Math.round(Object.keys(iqDN).filter(k=>k.indexOf(j+"-")===0&&+k.split("-")[1]<=JL[j].n).length/JL[j].n*100)):0;
-const LRN=["reader","huruf","record","game","result"];
+const LRN=["reader","huruf","review","game"];
 ["touchstart","pointerdown","click","scroll","keydown"].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.visibilityState!=="visible"||!LRN.includes(S))return;if(Date.now()-lastAct>120000&&!play)return;const k=dk();iqT[k]=(iqT[k]||0)+5;saveT();
  if(iqT[k]>=goal*60&&goalMsg!==k){goalMsg=k;try{localStorage.setItem("iqro_gmsg",k)}catch(e){}toast("Target hari ini tercapai. Alhamdulillah!","pencapaian")}},5000);

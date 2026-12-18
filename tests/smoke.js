@@ -175,9 +175,10 @@ async function boot(base,store={},opt={}){
  const toasts=x=>x.w.eval("window.__t.slice()");
  // 8a. layar login memakai email + kata sandi
  let a=await boot(base,{},{login:false,cloud:CFG});
+ ok("tanpa akun: layar pertama adalah sambutan, bukan login",a.w.eval("S")==="welcome");a.w.eval('go("login")');
  ok("layar login: kolom email & kata sandi (bukan nomor HP)",a.w.eval("S")==="login"&&!!a.w.document.getElementById("fe")&&!!a.w.document.getElementById("fw")&&!a.w.document.getElementById("fp"));
  a.w.close();
- const off=await boot(base,{},{login:false,cloud:{url:"",key:""}});
+ const off=await boot(base,{},{login:false,cloud:{url:"",key:""}});off.w.eval('go("login")');
  ok("tanpa konfigurasi: kembali ke mode lama (nomor HP)",!!off.w.document.getElementById("fp")&&!off.w.document.getElementById("fe"));off.w.close();
  // 8b. fungsi gabung
  const M=a=>JSON.parse(JSON.stringify(a));const W=await boot(base,{},{cloud:CFG});
@@ -292,7 +293,7 @@ async function boot(base,store={},opt={}){
   L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30);if(e("QZ.brk"))L1.w.document.querySelector('[data-act="wzbrk"]').click();await sleep(20)}
  ok("semua benar: +1 koin per langkah",e("coins")>=wn&&got===wn);
  ok("selesai: bintang 4 tersimpan & Hal 2 terbuka",e("iqQZ['p1-1'].s")===4&&e("pgOpen(1,2)")===true&&e("S")==="quizres");
- e('go("home")');ok("Home: kartu Lanjut Belajar (bukan buku digital) + pintasan",/data-act="hmgo"/.test(L1.w.document.getElementById("app").innerHTML)&&/hm-sc/.test(L1.w.document.getElementById("app").innerHTML)&&!/data-go="reader" class="hm-prog"/.test(L1.w.document.getElementById("app").innerHTML));
+ e('go("home")');ok("Home: kartu Lanjut Belajar (bukan buku digital) + pintasan",/data-act="hmgo"/.test(L1.w.document.getElementById("app").innerHTML)&&/hm-sk/.test(L1.w.document.getElementById("app").innerHTML)&&!/data-go="reader" class="hm-prog"/.test(L1.w.document.getElementById("app").innerHTML));
  L1.w.document.querySelector('[data-act="hmgo"]').click();await sleep(80);ok("Lanjut Belajar membuka peta + lembar level dengan huruf dan perkiraan menit",e("S")==="books"&&/Huruf:/.test(L1.w.document.getElementById("m").innerHTML)&&/menit/.test(L1.w.document.getElementById("m").innerHTML));L1.w.document.getElementById("m").classList.add("hidden");
  ok("kurikulum: ringkasan halaman diturunkan dari data buku",e("krMateri(1,1).baris")>0&&e("krMateri(1,1).huruf.length")>0);
  // jawaban salah pertama = dengar lagi & coba lagi (tidak langsung salah, nyawa tetap)
@@ -352,9 +353,9 @@ async function boot(base,store={},opt={}){
  ok("muat ulang di Iqro 1: langsung tampil, data Iqro 2-6 tetap tidak dimuat",R1.w.eval("S")==="reader"&&R1.w.eval("pn")===7&&R1.w.eval("BOOK26")===false);R1.w.close();
  Z.w.close();
 
- console.log("11. Fitur lazy (pengaturan, profil, latihan) dimuat belakangan");
+ console.log("11. Fitur lazy (pengaturan, profil) dimuat belakangan");
  const Y=await boot(base,{},{lazy:true,saveData:true});const y=x=>Y.w.eval(x);const sc=n=>[...Y.w.document.scripts].some(t=>t.src.includes(n));
- ok("di awal: berkas fitur lazy belum dimuat & layarnya belum ada",!sc("views/theme.js")&&!sc("views/profile.js")&&!sc("views/record.js")&&!sc("share-profile.js")&&["profile","theme","record"].every(n=>y("V."+n)===undefined)&&y("Object.keys(featDone).length")===0);
+ ok("di awal: berkas fitur lazy belum dimuat & layarnya belum ada",!sc("views/theme.js")&&!sc("views/profile.js")&&!sc("share-profile.js")&&["profile","theme"].every(n=>y("V."+n)===undefined)&&y("Object.keys(featDone).length")===0);
  ok("share.css belum dimuat & kotak bagikan tetap tersembunyi",!Y.w.document.querySelector('link[href*="share.css"]')&&Y.w.document.getElementById("shareProfileModal").hasAttribute("hidden"));
  ok("mode hemat data: tidak memuat di latar belakang",await (async()=>{await sleep(2800);return y("Object.keys(featDone).length")===0})());
  y('go("profile")');await sleep(700);
@@ -364,7 +365,6 @@ async function boot(base,store={},opt={}){
  y('closeShareProfileModal&&closeShareProfileModal()');
  y('go("theme")');await sleep(700);
  ok("buka Tampilan: kartu 'Mode hemat' dari perf.js ikut muncul (onFeature)",y("S")==="theme"&&/Mode hemat/.test(Y.w.document.getElementById("app").innerHTML)&&/Uji kelancaran/.test(Y.w.document.getElementById("app").innerHTML));
- y('go("record")');await sleep(500);ok("buka Latihan (record): fitur dimuat",y("S")==="record"&&typeof y("V.record")==="function");
  y('go("target")');await sleep(150);ok("Target belajar tampil dan saklar kunci ada",y("S")==="target"&&/Kunci level berurutan/.test(Y.w.document.getElementById("app").innerHTML));
  // gagal memuat
  const Yf=await boot(base,{},{lazy:true,saveData:true});Yf.w.eval('window.__t=[];(function(){const o=toast;toast=function(t){window.__t.push(String(t));return o(t)}})();loadFeature=()=>Promise.reject(new Error("x"))');
@@ -439,6 +439,32 @@ async function boot(base,store={},opt={}){
  TT.w.eval('toast("Halaman terakhir","benar")');TT.w.eval('toast("Halaman terakhir","benar")');TT.w.eval('toast("Halaman terakhir","benar")');
  ok("toast sama tidak diulang dalam 3 detik",TT.w.eval("tLast")==="benar|Halaman terakhir");TT.w.eval('toast("Pesan lain","benar")');ok("pesan berbeda tetap tampil",/Pesan lain/.test(tn.textContent));
  TT.w.close();
+ console.log("14. Onboarding tanpa akun + Ulangi");
+ {const O=await boot(base,{},{login:false,cloud:CFG}),o=x=>O.w.eval(x),q=x=>O.w.document.querySelector(x),tap=async x=>{q(x).click();await sleep(120)};
+  const next=async()=>tap('.ob-foot [data-act="obnext"]'),pick=async(k,v)=>tap('[data-k="'+k+'"][data-v="'+v+'"]');
+  await tap('[data-act="obstart"]');await next();await next();
+  ok("onboarding: tombol Lanjutkan mati sebelum memilih",q(".ob-btn").disabled);
+  await pick("src","TikTok");await next();await pick("level",0);await next();await pick("why","quran");await pick("why","salat");await next();await next();
+  await pick("goal",3);await next();await next();await tap('.ob-link');await next();await pick("start","new");await tap('[data-act="obbegin"]');await sleep(1900);
+  ok("onboarding: langsung masuk pelajaran pertama",o("S")==="wizard"&&o("QZ.jl")===1&&o("QZ.pn")===1);
+  ok("onboarding: target & jawaban tersimpan",o("goal")===3&&O.w.localStorage.getItem("iqro_goal")==="3"&&JSON.parse(O.w.localStorage.getItem("iqro_ob")).why.length===2);
+  {const P=await boot(base,{},{login:false,cloud:CFG}),p=x=>P.w.eval(x);p('go("onboard");obTest()');await sleep(900);
+   for(let k=0;k<2;k++){p('obAnswer(OB.test.qs[OB.test.i].opts.indexOf(OB.test.qs[OB.test.i].ans))');await sleep(60)}
+   ok("tes penempatan: Iqro 1 benar semua -> lanjut ke soal Iqro 2",p("OB.test&&OB.test.j")===2);
+   p('obAnswer(-1)');await sleep(1900);ok("tes penempatan: belum tahu -> mulai di Iqro 2 halaman 1",p("S")==="wizard"&&p("QZ.jl")===2&&p("QZ.pn")===1,p("S"));
+   ok("tes penempatan tanpa galat",P.errs.length===0,P.errs.slice(0,2).join(" | "));P.w.close()}
+  const simpan={iqro_acc:O.w.localStorage.getItem("iqro_acc"),iqro_ses:O.w.localStorage.getItem("iqro_ses")};
+  const O2=await boot(base,simpan,{login:false,cloud:CFG});ok("tamu dibuka lagi: langsung Home, tidak diminta login",O2.w.eval("S")==="home");O2.w.close();
+  o('QZ.right=QZ.qs.length;QZ.res=QZ.qs.map(()=>true);qzFinish()');await sleep(100);await tap('[data-act="qzdone"]');
+  ok("lulus level pertama: ditawari simpan akun",o("S")==="save");
+  o('wzStart(1,1);QZ.ph=1;QZ.lives=1;wzJudge(false,null);wzJudge(false,null)');
+  ok("jawaban salah masuk daftar Ulangi",o("msDue().length")===1&&!!O.w.localStorage.getItem("iqro_miss"));
+  await tap('[data-act="qznext"]');ok("nyawa habis: layar Nyawa habis",/Nyawa habis/.test(q("#app").innerHTML));
+  o('go("review")');await tap('[data-act="rvstart"]');
+  for(let i=0;i<2;i++){o('render()');await tap('[data-act="rvopt"][data-i="'+o("RV.qs[0].opts.indexOf(RV.qs[0].ans)")+'"]');await tap('[data-act="rvnext"]');if(i===0)await tap('[data-act="rvstart"]')}
+  ok("Ulangi: benar 2 kali = keluar dari daftar",o("msDue().length")===0);
+  ok("gabung Ulangi: perubahan terbaru menang",JSON.parse(o(`CL.merge({iqro_miss:'{"a":{"c":0,"t":1}}'},{iqro_miss:'{"a":{"c":2,"t":2}}'})`).iqro_miss).a.c===2);
+  ok("onboarding & Ulangi tanpa galat",O.errs.length===0,O.errs.slice(0,2).join(" | "));O.w.close()}
  w.close();srv.close();
  console.log("\n"+(fail?"GAGAL: ":"LOLOS: ")+pass+" lulus, "+fail+" gagal");process.exit(fail?1:0)
 })().catch(e=>{console.error(e);process.exit(1)});

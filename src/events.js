@@ -9,11 +9,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
   if(a==="login"){const p=chk();if(!p)return;const c=acc();if(!c||c.phone!==p){toast("Nomor belum terdaftar, yuk daftar dulu");RS=1;return go("reg")}U=c;ses(1);otpC="";go("home")}
   if(a==="regdone"&&cloudOn())return CL.doRegister(v("fn"),v("fe").toLowerCase(),($("#fw")||{}).value||"");
   if(a==="regdone"){const n=v("fn");if(!n)return toast("Isi nama panggilan dulu");const p=chk();if(!p)return;U={name:n,g:G,phone:p};try{localStorage.setItem("iqro_acc",JSON.stringify(U))}catch(e){}ses(1);otpC="";go("home");modal({center:1,t:"Yay Barakallah, "+esc(n)+"!",p:"Yey Alhamdulillah, akunmu sudah jadi! Yuk Bismillah, kita belajar huruf hijaiyah.",stars:3,b:"Bismillah siap!"})}
-  if(a==="guest"){U={name:"Tamu",g:"L"};go("home")}
+  if(a==="guest")go("welcome");
   if(a==="out")modal({t:"Yakin mau keluar?",p:"Kamu bisa masuk lagi kapan saja, yuk lanjut belajar nanti!",b:"Batal",y:"Ya, keluar",ok:()=>{if(cloudOn()&&CL.signedIn())return CL.doLogout();U=null;ses(0);G="";RS=1;go("login")}});
-  if(a==="hearq")say(L[qi][0]);
-  if(a==="qp"||a==="qn"){qi=(qi+(a==="qn"?1:9))%10;rec=0;render()}
-  if(a==="mine")toast(had?"Memutar rekamanmu…":"Belum ada rekaman, rekam dulu ya");
   if(a==="bmgo"){const[j,q]=d.k.split("-");jl=+j;pn=+q;go("reader")}if(a==="off")offDl();if(a==="spd"){rs=rs<.5?.6:rs<.7?.85:.42;render()}if(a==="emo"){const k="p:"+d.id;if(RX[k]===d.e){delete RX[k];try{localStorage.setItem("iqro_react",JSON.stringify(RX))}catch(x){}}else rxSet(k,d.e);emoP=null;render()}if(a==="emopick"){emoP=emoP===d.id?null:d.id;render()}if(a==="scroll"){const el=document.getElementById(String(d.to||"").replace("#",""));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
   
 });
@@ -30,7 +27,7 @@ document.addEventListener("click",e=>{
   if(a==="hear")say(L[sel][0]);
   if(a==="prev")turn(-1);
   if(a==="next")turn(1);if(a==="pick"){pj=jl;showPick()}if(a==="fs")toggleFs();if(a==="an")showAn();if(a==="mb"){mblink=!mblink;applyMb();saveSet();if(document.getElementById("anw"))showAn()}if(a==="st")showSt();if(a==="setc"){useColor=!useColor;saveSet();render();if(document.getElementById("stw"))showSt()}if(a==="setl"){showLat=!showLat;saveSet();render();if(document.getElementById("stw"))showSt()}if(a==="retry"){delete IQ[jl+"-"+pn];render()}if(a==="soon")toast("Data Iqro "+jl+" belum tersedia")
-  if(a==="play"){if(S==="reader"){const cp=curPg();if(!cp)return toast("Halaman belum dimuat");if(play){stopSeq();render()}else playSeq(cp);return}const tx=S==="record"?sampleTxt():(curPg()?pgTxt(curPg()):"");if(!tx)return toast("Halaman belum dimuat");play=!play;if(play){if(!say(tx))play=false}else{try{speechSynthesis.cancel()}catch(e){}}if(S==="reader")render()}
+  if(a==="play"){if(S==="reader"){const cp=curPg();if(!cp)return toast("Halaman belum dimuat");if(play){stopSeq();render()}else playSeq(cp);return}const tx=curPg()?pgTxt(curPg()):"";if(!tx)return toast("Halaman belum dimuat");play=!play;if(play){if(!say(tx))play=false}else{try{speechSynthesis.cancel()}catch(e){}}if(S==="reader")render()}
   if(a==="mok"){$("#m").classList.add("hidden");mcb=null;if(mok){const f=mok;mok=null;f()}}
   if(a==="mclose"){mok=null;$("#m").classList.add("hidden");if(mcb){const f=mcb;mcb=null;f()}}
   if(a==="sp"){$("#sp").classList.add("out");setTimeout(()=>$("#sp").remove(),700)}
@@ -49,5 +46,4 @@ document.addEventListener("click",e=>{
   if(a==="sh"){const m="Yuk Bismillah, belajar Iqro bareng aku di QURO!",u=encodeURIComponent(location.href);if(d.k==="wa")window.open("https://wa.me/?text="+encodeURIComponent(m)+"%20"+u,"_blank","noopener,noreferrer");else if(d.k==="tg")window.open("https://t.me/share/url?url="+u+"&text="+encodeURIComponent(m),"_blank","noopener,noreferrer");else shr(m)}
   if(a==="bm"){const k=jl+"-"+pn;if(iqBM[k])modal({t:"Hapus penanda?",p:"Halaman ini akan dihapus dari daftar penandamu.",b:"Batal",y:"Ya, hapus",ok:()=>{delete iqBM[k];saveBM();render();toast("Penanda dihapus")}});else{iqBM[k]=1;saveBM();render();toast("Halaman ditandai")}}
   if(a==="bell")modal({t:"Yah, belum ada kabar nih",p:"Belum ada notifikasi baru. Yuk belajar dulu hari ini!",b:"Yuk Bismillah"});
-  if(a==="rec"){if(rec===2){rec=0;coins+=10;had=1;sc=[85.6,75,83];return go("result")}rec++;render()}
 });

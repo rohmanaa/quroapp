@@ -20,6 +20,7 @@ V.home=()=>{
   </div>
   <div class="hm-mas">${mas("w-full","senang")}</div>
 </section>
+${U.guest&&cloudOn()?`<button data-go="reg" class="${card} !p-3 mt-3 w-full flex items-center gap-3 text-left"><span class="text-brand">${ic("user","w-6 h-6")}</span><span class="flex-1"><b class="block text-sm">Simpan progresmu</b><small class="block text-mute text-xs font-bold">Buat akun gratis</small></span>${ic("cr","w-5 h-5")}</button>`:""}
 <div class="hm-duo">
   <button data-go="target" class="${card} hm-tg">
     <span class="hm-tgh">${ic("target","w-4 h-4 shrink-0")}Target hari ini</span>
