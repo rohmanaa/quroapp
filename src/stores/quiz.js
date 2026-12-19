@@ -18,6 +18,8 @@ function distract(ans,pool){
   let g=0;while(out.length<3&&g++<60){const t=ans.split(/\s+/),i=Math.floor(Math.random()*t.length),r=toks[Math.floor(Math.random()*toks.length)];if(t[i]==="=")continue;t[i]=r;const v=t.join(" ");if(v!==ans&&!out.includes(v))out.push(v)}
   return out;
 }
+/* variasi: soal "cocokkan bunyi" = tampil huruf Latin, pilih huruf Arab yang bunyinya sama */
+const mkCocok=(c,arP)=>{const ans=String(c.arabic).trim();const others=shuf(arP.filter(x=>x!==ans)).slice(0,3);return{mode:"cocok",prompt:String(c.latin).trim(),ar:ans,ans,hear:cl(ans),opts:shuf([ans].concat(others))}};
 const mkQ=(c,pool)=>{const ans=String(c.latin).trim();return{ar:c.arabic,ans,hear:cl(c.arabic),opts:shuf([ans].concat(distract(ans,pool)))}};
 /* bacaan dari halaman lain yang sudah dibuka (untuk latihan ulang); ex = kunci halaman yang sedang dikerjakan */
 const revCells=ex=>{const ks=Object.keys(iqDN).filter(k=>iqDN[k]&&k!==ex);return [].concat(...ks.map(pageOf).filter(Boolean).map(cellsOf))};
@@ -25,7 +27,7 @@ function qzBuild(kind){
   if(kind==="p"){const p=curPg();if(!p)return null;const cs=cellsOf(p),pool=cs.map(c=>String(c.latin).trim());if(!cs.length)return null;
     /* latihan ulang otomatis: tiap sesi juga memuat 2 bacaan dari halaman yang sudah dibuka sebelumnya */
     const cur=shuf(cs).slice(0,3),seen=new Set(cur.map(c=>String(c.latin).trim())),rv=shuf(revCells(jl+"-"+pn)).filter(c=>{const l=String(c.latin).trim();if(seen.has(l))return false;seen.add(l);return true}).slice(0,2);
-    const all=shuf(cur.concat(rv)),pl=pool.concat(rv.map(c=>String(c.latin).trim()));return all.map(c=>mkQ(c,pl))}
+    const all=shuf(cur.concat(rv)),pl=pool.concat(rv.map(c=>String(c.latin).trim()));const arP=[...new Set(all.map(c=>String(c.arabic).trim()))];return all.map(c=>Math.random()<.34&&arP.length>=4?mkCocok(c,arP):mkQ(c,pl))}
   if(kind==="j"){const ps=Object.keys(iqDN).filter(k=>k.indexOf(jl+"-")===0).map(pageOf).filter(Boolean);if(ps.length<2)return null;const cs=[].concat(...ps.map(cellsOf)),pool=[...new Set(cs.map(c=>String(c.latin).trim()))];if(pool.length<2)return null;const seen={};return shuf(cs).filter(c=>{const l=String(c.latin).trim();return seen[l]?0:seen[l]=1}).slice(0,5).map(c=>mkQ(c,pool))}
   return null; /* kuis tanda baca dipindah ke arsip migrasi Hijaiyah */
 }
