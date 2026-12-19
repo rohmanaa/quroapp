@@ -12,7 +12,7 @@ V.wizard=()=>{const W=QZ;if(!W||!W.w)return"";const n=W.qs.length,q=W.qs[W.i],r=
   return top+`<h1 class="text-2xl font-black mb-1">Kenali bacaan ini</h1><p class="text-sm font-bold text-mute mb-3">Perhatikan bentuk huruf dan bacaan Latin di bawahnya.</p><section class="${card}"><div dir="rtl" class="grid gap-2" style="grid-template-columns:repeat(${r.length},minmax(0,1fr))">${r.map(c=>cellH(c,r.length>=5?"text-[24px]":r.length>=3?"text-[32px]":"text-[44px]",1)).join("")}</div></section><div class="wz-bub">${mas("w-20","semangat")}<div><p>Baca pelan-pelan dari kanan ke kiri, ya!</p><small>${r.length} bacaan di baris ini</small></div></div><button data-act="wzgo" class="btn w-full mt-4">Siap, ayo berlatih</button>`}
  /* fase 1: soal */
  const hintBox=q.type==="latin"||q.type==="hear"||q.type==="susun"?"":q.tier===0||W.hint[W.i]?`<p class="wz-hint">Dibaca: <b>${q.lat}</b></p>`:q.tier===1&&!d?`<button data-act="wzhint" class="wz-hb">${ic("bulb","w-4 h-4")}Bantuan</button>`:"";
- const msg=!d&&W.msg?`<div class="wz-msg" role="status">${mas("w-10","bingung")}<b>${W.msg}</b></div>`:"";
+ const msg=!d&&W.msg?`<div class="wz-msg" role="status">${rxImg("tanya","w-10 h-10 object-contain shrink-0")}<b>${W.msg}</b></div>`:"";
  const bad=W.bad[W.i]||[];
  const optBtn=(o,i,arabic)=>{const isA=o===q.ans,me=i===W.pick,off=bad.includes(i);let c="";if(d){if(isA)c="ok fx-ok";else if(me)c="no fx-no"}
   return `<button data-act="qzopt" data-i="${i}" ${d||off?"disabled":""} class="wz-o ${c} ${off?"bad":""}">${arabic?wzAr(o,"text-[42px]"):`<span dir="ltr" class="flex-1 text-center">${o}</span>`}${d&&isA?`<i class="wz-mk" style="color:var(--brand)">${ic("check","w-5 h-5")}</i>`:d&&me?`<i class="wz-mk" style="color:#FF6B6B">${ic("x","w-5 h-5")}</i>`:""}</button>`};

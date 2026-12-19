@@ -53,7 +53,7 @@ console.log("3b. Fitur lazy (src/router/routes.js)");
  const LAZY=new Function("return "+m[1])(),ALLOW=new Set(["openShareProfileModal","closeShareProfileModal"]);
  const lazyFiles=new Set(Object.values(LAZY).flatMap(f=>[].concat(f.js||[],f.css||[])));
  const walk=d=>fs.readdirSync(path.join(R,d),{withFileTypes:true}).flatMap(e=>e.isDirectory()?(e.name==="node_modules"?[]:walk(d+"/"+e.name)):e.name.endsWith(".js")?[d+"/"+e.name]:[]);
- const eager=walk("src").filter(f=>!lazyFiles.has(f)&&!/\/data\//.test(f)||/iqro-lazy|data\/(letters|harakat|iqro|pola|latihan)\.js/.test(f));
+ const eager=walk("src").filter(f=>!lazyFiles.has(f)&&!/\/data\//.test(f)||/iqro-lazy|data\/(hijaiyah\/letters|hijaiyah\/harakat|iqro|pola|latihan)\.js/.test(f));
  for(const k in LAZY){const f=LAZY[k],files=[].concat(f.js||[],f.css||[]);
   files.forEach(u=>{if(!fs.existsSync(path.join(R,u)))bad("LAZY."+k+": "+u+" tidak ada");else{if(!sw.includes(u))bad(u+" (lazy) belum ada di cache offline: jalankan node tools/make-sw.js");if(html.includes('"'+u+'"'))bad(u+" ada di LAZY tetapi juga dimuat di index.html")}});
   const src=(f.js||[]).map(u=>fs.existsSync(path.join(R,u))?fs.readFileSync(path.join(R,u),"utf8"):"").join("\n");

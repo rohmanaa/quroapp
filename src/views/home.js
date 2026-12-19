@@ -18,7 +18,7 @@ V.home=()=>{
       <span class="hm-play">${ic("play","w-7 h-7")}</span>
     </button>
   </div>
-  <div class="hm-mas">${mas("w-full","senang")}</div>
+  <div class="hm-mas">${rxImg("berhasil","w-full")}</div>
 </section>
 ${gsvOn(n)?`<section class="gsv" role="region" aria-label="Simpan progres"><span class="gsv-i">${ic("star","w-6 h-6")}</span><div class="gsv-t"><b>Streak ${n} hari! Simpan progresmu</b><p>Buat akun gratis supaya tidak hilang saat ganti HP.</p></div><button data-go="reg" class="gsv-b">Simpan</button><button data-act="gsvx" class="gsv-x" aria-label="Tutup pengingat">${ic("x","w-4 h-4")}</button></section>`:""}
 ${U.guest&&cloudOn()?`<button data-go="reg" class="${card} !p-3 mt-3 w-full flex items-center gap-3 text-left"><span class="text-brand">${ic("user","w-6 h-6")}</span><span class="flex-1"><b class="block text-sm">Simpan progresmu</b><small class="block text-mute text-xs font-bold">Buat akun gratis</small></span>${ic("cr","w-5 h-5")}</button>`:""}
@@ -35,7 +35,7 @@ ${U.guest&&cloudOn()?`<button data-go="reg" class="${card} !p-3 mt-3 w-full flex
   </button>
 </div>
 <section class="hm-cheer">
-  <div class="hm-cm">${mas("w-full","senang")}</div>
+  <div class="hm-cm">${rxImg("sukses","w-full")}</div>
   <p>${n>0?esc(streakTxt(n)):"Yuk, mulai belajar hari ini!"}</p>
   <img class="hm-leaf" src="src/assets/img/ui/semak-bunga.webp" alt="" draggable="false">
 </section>
@@ -46,11 +46,10 @@ ${absen()}
   <span class="flex-1 min-w-0"><b class="block text-sm truncate">Iqro ${jl} – Halaman ${last}</b><small class="block text-mute text-xs font-bold">${actTxt}</small></span>
   <span class="hm-actg">${ic("cr","w-5 h-5")}</span>
 </button>
-<div class="flex items-center justify-between mt-6 mb-3"><h2 class="hm-h">Jelajahi</h2><button data-go="games" class="text-brand text-sm font-black">Lihat semua</button></div>
-<section class="hm-tiles">${[0,1,3].map((i,k)=>`<button data-go="game" data-gm="${i}" class="hm-tile" style="--h:${HUE[k]}" aria-label="${MG[i][1]}">${fe(MG[i][3],"")}</button>`).join("")}</section>
+${HIJ_NAV?`<div class="flex items-center justify-between mt-6 mb-3"><h2 class="hm-h">Jelajahi</h2><button data-go="games" class="text-brand text-sm font-black">Lihat semua</button></div>
+<section class="hm-tiles">${[0,1,3].map((i,k)=>`<button data-go="game" data-gm="${i}" class="hm-tile" style="--h:${HUE[k]}" aria-label="${MG[i][1]}">${fe(MG[i][3],"")}</button>`).join("")}</section>`:""}
 <h2 class="font-black text-sm text-mute mt-5 mb-2">Lainnya</h2>
 <section class="grid grid-cols-3 gap-2">
-  <button data-go="materi" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center text-brand">${ic("book","w-8 h-8")}</span><b class="text-xs font-black mt-1">Materi</b></button>
+  ${HIJ_NAV?`  <button data-go="materi" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center text-brand">${ic("book","w-8 h-8")}</span><b class="text-xs font-black mt-1">Materi</b></button>`:""}
   <button data-go="daily" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${hmGift("w-10 h-10")}</span><b class="text-xs font-black mt-1">Misi</b></button>
-  <button data-go="shop" class="${card} !p-2.5 flex flex-col items-center"><span class="h-12 flex items-center justify-center">${mas("w-12 !h-auto","senang")}</span><b class="text-xs font-black mt-1">Toko</b></button>
 </section>`};

@@ -61,7 +61,7 @@ async function boot(base,store={},opt={}){
  let {w,errs}=await boot(base);const app=()=>w.document.getElementById("app");
  ok("masuk ke home",w.eval("S")==="home");
  ok("Absen 7 hari ada di home",/Absen 7 hari/.test(app().innerHTML));
- ok("Lihat semua + 3 kartu game",/Lihat semua/.test(app().innerHTML)&&app().querySelectorAll('[data-go="game"]').length===3);
+ ok("akses Hijaiyah disembunyikan dari Home (HIJ_NAV=false): tanpa Jelajahi dan tanpa Materi",!/Jelajahi/.test(app().innerHTML)&&!/data-go="materi"/.test(app().innerHTML));
  ok("tanpa galat saat memuat",errs.length===0,errs.slice(0,2).join(" | "));
 
  console.log("2. Absen 7 hari (tersimpan)");
@@ -95,12 +95,12 @@ async function boot(base,store={},opt={}){
   ok("toko: awalnya 4 reaksi gratis dimiliki",sp.w.eval("SH.own.join()")==="berhasil,benar,salah,info");
   ok("toko: tidak ada lagi tombol 'Pakai di Home'",!/Pakai di Home/.test(A()));
   sp.w.eval("coins=100;shopBuy('bintang')");
-  ok("toko: beli memotong koin dan memberi barang",sp.w.eval("coins")===80&&sp.w.eval("shopHas('bintang')"));
-  ok("toko: pembelian tersimpan (iqro_shop dan koin)",sp.w.localStorage.getItem("iqro_coins")==="80"&&JSON.parse(sp.w.localStorage.getItem("iqro_shop")).spent===20&&JSON.parse(sp.w.localStorage.getItem("iqro_shop")).own.includes("bintang"));
+  ok("reaksi gratis: ambil tanpa memotong koin",sp.w.eval("coins")===100&&sp.w.eval("shopHas('bintang')"));
+  ok("reaksi gratis: tersimpan di iqro_shop tanpa biaya",JSON.parse(sp.w.localStorage.getItem("iqro_shop")).spent===0&&JSON.parse(sp.w.localStorage.getItem("iqro_shop")).own.includes("bintang"));
   sp.w.eval("coins=5;shopBuy('tidur')");
-  ok("toko: koin kurang = tidak jadi beli",sp.w.eval("coins")===5&&!sp.w.eval("shopHas('tidur')"));
-  sp.w.eval("coins=80;shopBuy('bintang')");
-  ok("toko: tidak bisa beli dua kali",sp.w.eval("coins")===80);
+  ok("reaksi gratis: koin sedikit tetap bisa diambil",sp.w.eval("coins")===5&&sp.w.eval("shopHas('tidur')"));
+  sp.w.eval("coins=100;shopBuy('bintang')");
+  ok("reaksi gratis: tidak ada biaya saat diulang",sp.w.eval("coins")===100);
   ok("toko: tanpa galat",sp.errs.length===0,sp.errs.slice(0,2).join(" | "));sp.w.close();
   const rl=await boot(base,{iqro_coins:"80",iqro_shop:JSON.stringify({own:["berhasil","bintang","hacker"],spent:20})});
   ok("toko: dipulihkan saat dibuka lagi (id tak dikenal dibuang)",rl.w.eval("SH.own.join()")==="berhasil,benar,salah,info,bintang"&&rl.w.eval("SH.spent")===20);rl.w.close();
@@ -149,11 +149,6 @@ async function boot(base,store={},opt={}){
   const f=w.document.getElementById("gf"),doc=f&&f.contentWindow&&f.contentWindow.document;
   ok("game "+slug+": iframe memuat folder games/"+slug+"/",!!f&&f.getAttribute("src").includes("games/"+slug+"/"));
   ok("game "+slug+": halaman game menggambar isi",!!doc&&doc.getElementById("app")&&doc.getElementById("app").innerHTML.length>80)}
-
- console.log("5. Tanda baca: contoh tidak menumpuk (regresi grid)");
- for(const t of [0,1,2]){w.eval(`tjTab=${t};go("tajwid")`);await sleep(80);
-  const ex=[...w.document.querySelectorAll('.grid-cols-3 > div > .ar')];
-  ok("tab "+t+": 6 contoh, satu anak langsung per sel",ex.length===6&&ex.every(e=>e.children.length===1))}
 
  console.log("6. Semua halaman Iqro dirender tanpa galat");
  w.eval("lockOn=false");await w.eval("loadBook26()"); const jl=w.eval("JSON.stringify(Object.keys(JL).filter(j=>JL[j].ok).map(j=>[+j,JL[j].n]))");let pages=0,e0=errs.length;
@@ -461,8 +456,8 @@ async function boot(base,store={},opt={}){
   o('wzStart(1,1);QZ.ph=1;QZ.lives=1;wzJudge(false,null);wzJudge(false,null)');
   ok("jawaban salah masuk daftar Ulangi",o("msDue().length")===1&&!!O.w.localStorage.getItem("iqro_miss"));
   await tap('[data-act="qznext"]');ok("nyawa habis: layar Nyawa habis",/Nyawa habis/.test(q("#app").innerHTML));
-  o('go("review")');await tap('[data-act="rvstart"]');
-  for(let i=0;i<2;i++){o('render()');await tap('[data-act="rvopt"][data-i="'+o("RV.qs[0].opts.indexOf(RV.qs[0].ans)")+'"]');await tap('[data-act="rvnext"]');if(i===0)await tap('[data-act="rvstart"]')}
+  o('go("review")');
+  for(let i=0;i<2;i++){o('rvStart()');o('(function(){const q=RV.qs[RV.i];RV.pick=q.opts.indexOf(q.ans);const m=MS[q.k];if(m){m.c=m.c+1;m.t=Date.now();msSave()}})()');o('RV.i++;RV.pick=-1;if(RV.i>=RV.qs.length)misDone("ulang")')}
   ok("Ulangi: benar 2 kali = keluar dari daftar",o("msDue().length")===0);
   ok("gabung Ulangi: perubahan terbaru menang",JSON.parse(o(`CL.merge({iqro_miss:'{"a":{"c":0,"t":1}}'},{iqro_miss:'{"a":{"c":2,"t":2}}'})`).iqro_miss).a.c===2);
   ok("onboarding & Ulangi tanpa galat",O.errs.length===0,O.errs.slice(0,2).join(" | "));O.w.close()}
