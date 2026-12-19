@@ -24,7 +24,7 @@ src/
                     + iqro-lazy.js (Iqro 2-6 dimuat belakangan)
   assets/           css/ (base components animations fonts tailwind reader share), fonts/, lib/, mascot/, mascot.js, emoji.js
 games/              lobby + tiap game berdiri sendiri (satu folder = satu game; memakai src/assets/css agar gayanya sama)
-  index.html lobby.js  _shared/ (kit.js kit.css theme.js)  susun-huruf/ memory-huruf/ tebak-huruf/ telusuri/ dengar-pilih/ cari-huruf/ lanjutkan-huruf/
+  index.html lobby.js  _shared/ (kit.js kit.css theme.js)  susun-huruf/ memory-huruf/ tebak-huruf/ telusuri/ cari-huruf/ lanjutkan-huruf/
 supabase/  tests/  tools/    skema server, tes asap (jsdom), alat build (make-sw, test-data, make-ikon)
 ```
 
@@ -59,19 +59,19 @@ Menambah layar baru: buat `src/views/<nama>.js` (`V.<nama>=()=>...`), pasang `<s
 - Mengubah pola kata latihan: edit `src/data/pola.js` (kode S, M, T, D, K; pola yang melanggar aturan otomatis dilewati dan diberi peringatan di konsol). Lembar tinjauan untuk guru dibuat dengan `node tools/tinjau.js` (satu berkas HTML mandiri, bisa dicetak).
 - Mengubah tampilan (kelas Tailwind baru)? Bangun ulang CSS: `npm i tailwindcss@3.4.17` lalu `npx tailwindcss -c tools/tailwind.config.js -i tools/tailwind.in.css -o src/assets/css/tailwind.css --minify`. Kelas yang disusun dari potongan teks saat runtime tidak terdeteksi; tulis nama kelas utuh.
 
-## Lisensi materi Iqro Jilid 1–6
+## Sumber materi Iqro Jilid 1–6
 
-`src/data/iqro1-buku.js` dan `src/data/iqro2-6-buku.js` adalah transkripsi buku Iqro karya KH. As'ad Humam dari https://github.com/dyazincahya/iqro-json (hasil OCR, bisa ada salah ketik). Boleh dipakai gratis untuk belajar, **tidak boleh diperjualbelikan** (hak cipta ada pada pemegang hak buku). Kalau QURO suatu saat dimonetisasi, hapus kedua file ini dan baris `<script>`-nya di `index.html`; Jilid 1–6 buatan program di `src/data/latihan.js` otomatis dipakai lagi. Jalankan `node tools/make-sw.js` setelah mengubah file.
+`src/data/iqro1-buku.js` dan `src/data/iqro2-6-buku.js` adalah transkripsi buku Iqro karya KH. As'ad Humam dari https://github.com/dyazincahya/iqro-json (hasil OCR, bisa ada salah ketik). Jilid 1–6 buatan program ada di `src/data/latihan.js` dan dipakai bila kedua file ini dilepas. Jalankan `node tools/make-sw.js` setelah mengubah file.
 
 ## Menambah game baru
 
 1. Buat folder `games/<nama-game>/` berisi `index.html` (salin dari game lain: memuat `../_shared/theme.js` di `<head>`, `../../css/*` agar gayanya sama dengan aplikasi, penanda loading `#gld` di awal `<body>`, lalu `../_shared/kit.js` dan `game.js`).
-2. Semua yang khusus game itu (soal, gambar, suara, css, model 3D) taruh di folder itu juga. Pakai kelas Tailwind yang sudah ada, atau tulis css sendiri di `style.css` milik game.
+2. Semua yang khusus game itu (soal, gambar, css, model 3D) taruh di folder itu juga. Pakai kelas Tailwind yang sudah ada, atau tulis css sendiri di `style.css` milik game.
 3. Di `game.js` panggil `GK.run({slug,title,hint,init,view,act})` (lihat `games/susun-huruf/game.js`). Selesai? panggil `c.win()` di dalam `act`.
 4. Daftarkan di `src/data/games.js`: satu baris di `MG`, satu pasangan di `GP` (kunci → nama folder), dan kategori di `GC` (juga di `src/data/games.js`, dipakai lobby).
 5. Jalankan `node tools/make-sw.js`.
 
-Alur: Home → (grid 3 game atau "Lihat semua") → lobby `games/index.html` → game. Aplikasi membuka lobby/game dalam iframe layar penuh (tanpa header dan menu bawah), jadi koin, tema, dan suara tetap ikut aplikasi, tetapi semuanya juga bisa dibuka sendiri (`games/index.html`, `games/<nama>/index.html`). Tombol keluar (X) di kanan atas game kembali ke lobby; game yang dibuka dari grid Home (`?from=home`) kembali ke Home. Tombol kembali HP mengikuti aturan yang sama. Loading tampil saat lobby/game dibuka (minimal 350 ms supaya tidak berkedip).
+Alur: Home → (grid 3 game atau "Lihat semua") → lobby `games/index.html` → game. Aplikasi membuka lobby/game dalam iframe layar penuh (tanpa header dan menu bawah), jadi koin dan tema tetap ikut aplikasi, tetapi semuanya juga bisa dibuka sendiri (`games/index.html`, `games/<nama>/index.html`). Tombol keluar (X) di kanan atas game kembali ke lobby; game yang dibuka dari grid Home (`?from=home`) kembali ke Home. Tombol kembali HP mengikuti aturan yang sama. Loading tampil saat lobby/game dibuka (minimal 350 ms supaya tidak berkedip).
 
 ## Cadangan, laporan, banner versi, dan tes
 
@@ -114,7 +114,7 @@ Pengaturan Supabase yang perlu dilakukan sekali (Dashboard):
 
 - Tab **Iqro** (`views/books.js`) langsung berupa **peta dunia**: tiap jilid = satu dunia (pilih lewat bulatan 1-6 di header), tiap halaman = satu level (level 1 di BAWAH, jalur naik ke atas; tiap jilid = dunia bertema: 1 alam, 2 gurun, 3 bawah laut, 4 langit, 5 hutan, 6 pegunungan; tema di `PMW` dalam `components/path-map.js`); saat dibuka otomatis menggulung ke level saat ini. Materi dasar (huruf, harakat, tanda baca, penanda) dipindah ke layar `materi` (dibuka dari tombol Materi di Home dan header peta). Layar `bookdetail` lama masih ada tapi tidak dipakai navigasi.
 - Peta berkelok (`components/path-map.js`) memakai (`components/path-map.js`): satu halaman = satu level. Status: terkunci (abu-abu + gembok), MULAI (level saat ini + maskot), terbuka, lulus (emas, bintang). Status mengikuti `stores/lock.js`, jadi tidak ada aturan kunci baru.
-- Ketuk level -> dialog -> **wizard** (`stores/wizard.js`, `views/wizard.js`): tiap BARIS halaman = satu langkah (maks. 8): fase pelajari (ketuk bacaan, dengar) lalu fase jawab pilihan ganda. Tiap jawaban benar **+1 koin**.
+- Ketuk level -> dialog -> **wizard** (`stores/wizard.js`, `views/wizard.js`): tiap BARIS halaman = satu langkah (maks. 8): fase pelajari (lihat huruf + Latin) lalu fase jawab pilihan ganda. Tiap jawaban benar **+1 koin**.
 - Wizard memakai ulang mesin kuis (`QZ`, `qzFinish`): hasil disimpan sebagai bintang kuis halaman (`p<jilid>-<hal>`), lulus (>= 3 bintang) membuka halaman berikutnya. Mode baca halaman penuh tetap ada (tombol buku di bilah bawah detail jilid).
 - Arab tetap RTL: baris dirender lewat `rowsOf()`/`cellH()`; jangan membalik urutan sel.
 

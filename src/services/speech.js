@@ -1,1 +1,0 @@
-function say(t){if(typeof misDone==="function")misDone("dengar");try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=rs;u.onend=()=>{play=false;if(S==="reader")render()};speechSynthesis.speak(u);return true}catch(e){toast("Suara belum didukung di perangkat ini");return false}}

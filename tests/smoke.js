@@ -152,7 +152,7 @@ async function boot(base,store={},opt={}){
 
  console.log("5. Tanda baca: contoh tidak menumpuk (regresi grid)");
  for(const t of [0,1,2]){w.eval(`tjTab=${t};go("tajwid")`);await sleep(80);
-  const ex=[...w.document.querySelectorAll('[data-act="tjhear"] > .ar')];
+  const ex=[...w.document.querySelectorAll('.grid-cols-3 > div > .ar')];
   ok("tab "+t+": 6 contoh, satu anak langsung per sel",ex.length===6&&ex.every(e=>e.children.length===1))}
 
  console.log("6. Semua halaman Iqro dirender tanpa galat");
@@ -442,10 +442,11 @@ async function boot(base,store={},opt={}){
  console.log("14. Onboarding tanpa akun + Ulangi");
  {const O=await boot(base,{},{login:false,cloud:CFG}),o=x=>O.w.eval(x),q=x=>O.w.document.querySelector(x),tap=async x=>{q(x).click();await sleep(120)};
   const next=async()=>tap('.ob-foot [data-act="obnext"]'),pick=async(k,v)=>tap('[data-k="'+k+'"][data-v="'+v+'"]');
-  await tap('[data-act="obstart"]');await next();await next();
+  await tap('[data-act="obstart"]');await next();
   ok("onboarding: tombol Lanjutkan mati sebelum memilih",q(".ob-btn").disabled);
-  await pick("src","TikTok");await next();await pick("level",0);await next();await pick("why","quran");await pick("why","salat");await next();await next();
-  await pick("goal",3);await next();await next();await tap('.ob-link');await next();await pick("start","new");await tap('[data-act="obbegin"]');await sleep(1900);
+  ok("onboarding: hanya 7 langkah, tanpa tanya sumber",o("OB_STEPS.length")===7&&!/Dari mana/.test(O.w.document.body.textContent));
+  await pick("level",0);await next();await pick("why","quran");await pick("why","salat");await next();
+  await pick("goal",3);await next();await tap('.ob-link');await pick("start","new");await tap('[data-act="obbegin"]');await sleep(1900);
   ok("onboarding: langsung masuk pelajaran pertama",o("S")==="wizard"&&o("QZ.jl")===1&&o("QZ.pn")===1);
   ok("onboarding: target & jawaban tersimpan",o("goal")===3&&O.w.localStorage.getItem("iqro_goal")==="3"&&JSON.parse(O.w.localStorage.getItem("iqro_ob")).why.length===2);
   {const P=await boot(base,{},{login:false,cloud:CFG}),p=x=>P.w.eval(x);p('go("onboard");obTest()');await sleep(900);
@@ -472,9 +473,7 @@ async function boot(base,store={},opt={}){
   x('go("daily")');await sleep(150);ok("misi: awalnya belum ada yang selesai",!/>Selesai</.test(html())&&!q('[data-act="misclaim"]'));
   x('coins=0;misDone("baca");render()');await tap('[data-act="misclaim"]');x('misClaim("baca")');ok("misi: koin diberikan sekali",x("coins")===10&&/>Selesai</.test(html()));
   x('go("notifications")');await sleep(150);ok("notifikasi: tanpa data contoh",!/Iqro 2/.test(html())&&!/jam lalu/.test(html())&&/Hadiah harian/.test(html()));
-  x('go("audio")');await sleep(150);await tap('[data-act="speed"][data-v="0.45"]');await tap('[data-act="toggleauto"]');
-  const s=JSON.parse(P.w.localStorage.getItem("iqro_set"));ok("audio: kecepatan & putar otomatis tersimpan",s.r===.45&&s.a===false);
-  const R=await boot(base,{iqro_set:JSON.stringify(s)});ok("audio: dipulihkan saat dibuka lagi",R.w.eval("rs")===.45&&R.w.eval("autoSay")===false);R.w.close();
+  ok("audio: fitur suara dihapus (tanpa layar audio, tombol dengar, TTS)",x('typeof V.audio')==="undefined"&&x('typeof say')==="undefined"&&!/Pengaturan audio/.test((x('go("profile")'),await sleep(150),html())));
   ok("tanpa galat",P.errs.length===0,P.errs.slice(0,2).join(" | "));P.w.close()}
  w.close();srv.close();
  console.log("\n"+(fail?"GAGAL: ":"LOLOS: ")+pass+" lulus, "+fail+" gagal");process.exit(fail?1:0)

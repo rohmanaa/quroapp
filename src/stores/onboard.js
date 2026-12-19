@@ -1,13 +1,12 @@
-/* Onboarding tanpa akun (alur gaya Duolingo): sapaan -> 5 pertanyaan -> titik mulai -> pelajaran pertama.
+/* Onboarding tanpa akun (alur gaya Duolingo): sapaan -> 3 pertanyaan -> titik mulai -> pelajaran pertama.
    Jawaban hanya disimpan di perangkat (iqro_ob). Akun baru ditawarkan setelah satu level lulus. */
-const OB_STEPS=["hi","count","src","level","why","why2","goal","week","install","achieve","start","load"];
-const OB_SRC=["TikTok","Instagram","YouTube","Teman/keluarga","Sekolah/TPA","Pencarian Google","Lainnya"];
+const OB_STEPS=["hi","level","why","goal","install","start","load"];
 const OB_LEVEL=["Aku baru mulai mengenal huruf Arab","Aku kenal sebagian huruf hijaiyah","Aku bisa membaca huruf berharakat","Aku bisa membaca kata dan kalimat pendek","Aku bisa membaca Al-Qur’an, ingin memperlancar"];
 const OB_WHY=[["quran","book","Bisa membaca Al-Qur’an"],["salat","star","Memperbaiki bacaan salat"],["sekolah","target","Mendukung sekolah/TPA"],["keluarga","users","Mengajari anak atau keluarga"],["waktu","clock","Memanfaatkan waktu"],["lain","bulb","Lainnya"]];
 const OB_GOAL=[[3,"Santai"],[10,"Biasa"],[15,"Serius"],[30,"Hebat"]];
-let OB={i:0,src:"",level:-1,why:[],goal:0,start:"",test:null,jilid:1},OBI=null;
+let OB={i:0,level:-1,why:[],goal:0,start:"",test:null,jilid:1},OBI=null;
 const obStep=()=>OB_STEPS[OB.i];
-function obReset(){OB={i:0,src:"",level:-1,why:[],goal:0,start:"",test:null,jilid:1}}
+function obReset(){OB={i:0,level:-1,why:[],goal:0,start:"",test:null,jilid:1}}
 function guestEnter(){U={name:"Teman",g:"L",guest:1};
   try{localStorage.setItem("iqro_acc",JSON.stringify(U))}catch(e){}ses(1)}
 /* true = layar tawaran simpan akun dibuka (sekali saja, hanya tamu yang baru lulus) */
@@ -34,7 +33,7 @@ function obAnswer(ix){const T=OB.test;if(!T)return;const q=T.qs[T.i];if(ix>=0&&q
   OB.jilid=T.j;OB.test=null;obLoad()}
 function obLoad(){OB.i=OB_STEPS.indexOf("load");obShow();setTimeout(obFinish,1600)}
 function obFinish(){if(S!=="onboard"||obStep()!=="load")return;
-  goal=OB.goal||10;saveGoal();try{localStorage.setItem("iqro_ob",JSON.stringify({src:OB.src,level:OB.level,why:OB.why,jilid:OB.jilid}))}catch(e){}
+  goal=OB.goal||10;saveGoal();try{localStorage.setItem("iqro_ob",JSON.stringify({level:OB.level,why:OB.why,jilid:OB.jilid}))}catch(e){}
   guestEnter();jl=OB.jilid;go("books");wzStart(OB.jilid,1)}
 addEventListener("beforeinstallprompt",e=>{if(!U){e.preventDefault();OBI=e}});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t||t.disabled)return;const d=t.dataset,a=d.act;
@@ -47,3 +46,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
   if(a==="obbegin"){if(OB.start==="test")obTest();else{OB.jilid=1;obLoad()}}
   if(a==="obans")obAnswer(+d.i);
 });
+
+/* Pengingat simpan progres untuk tamu: streak >= 3 hari, hanya bila akun awan tersedia; ditutup = tidak muncul lagi 3 hari */
+function gsvOn(n){if(!U||!U.guest||!cloudOn()||n<3)return false;try{return Date.now()-(+localStorage.getItem("iqro_gsv")||0)>3*864e5}catch(e){return false}}
+document.addEventListener("click",e=>{const t=e.target.closest('[data-act="gsvx"]');if(!t)return;try{localStorage.setItem("iqro_gsv",String(Date.now()))}catch(x){}render()});

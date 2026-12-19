@@ -3,7 +3,7 @@ V.review=()=>{
   const head=`<h1 class="text-3xl font-black leading-none">Ulangi</h1><p class="text-mute text-xs font-bold mt-1 mb-4">Latih lagi bacaan yang pernah salah</p>`;
   if(RV&&RV.i<RV.qs.length){const q=RV.qs[RV.i],n=RV.qs.length,d=RV.pick>=0,ok=d&&q.opts[RV.pick]===q.ans;
     return `<div class="flex items-center gap-3 mb-4"><button data-act="rvx" class="ib" aria-label="Keluar">${ic("x")}</button><div class="flex-1">${pb((RV.i+(d?1:0))/n*100)}</div><b class="text-mute text-sm">${RV.i+1}/${n}</b></div>
-<section class="${card} text-center"><p class="text-sm font-bold text-mute mb-1">Bacaan ini dibaca…</p><div class="py-2">${wzAr(q.ar,"text-[52px]")}</div><button data-act="rvhear" class="btn btn-w !py-2 !px-4 text-sm mt-1" style="border:2px solid var(--line)">${ic("vol","w-4 h-4")}Dengar</button></section>
+<section class="${card} text-center"><p class="text-sm font-bold text-mute mb-1">Bacaan ini dibaca…</p><div class="py-2">${wzAr(q.ar,"text-[52px]")}</div></section>
 <div class="opt-g">${q.opts.map((o,i)=>{const isA=o===q.ans,me=i===RV.pick;let c="";if(d){if(isA)c="ok fx-ok";else if(me)c="no fx-no"}
       return `<button data-act="rvopt" data-i="${i}" ${d?"disabled":""} class="wz-o ${c}"><span dir="ltr" class="flex-1 text-center">${o}</span></button>`}).join("")}</div>
 ${d?`<div class="pm-fb ${ok?"ok":"no"}"><b>${ok?"Benar! Alhamdulillah":"Bacaannya: "+q.ans}</b><button data-act="rvnext" class="btn w-full mt-3">${RV.i+1>=n?"Lihat hasil":"Lanjut"}</button></div>`:""}`}

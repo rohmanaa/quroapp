@@ -1,10 +1,10 @@
-/* Pembaca Iqro: halaman, pilih jilid/halaman, layar penuh, putar suara, geser, muat data */
+/* Pembaca Iqro: halaman, pilih jilid/halaman, layar penuh, geser, muat data */
 const curPg=()=>{const p=IQ[jl+"-"+pn];return p&&p.content?p:null};
 const cl=t=>t.replace(/\s*=\s*/g," ");
 const pgTxt=p=>p.content.map(c=>cl(c.arabic)).join(" ");
 const rowsOf=p=>{const m={};p.content.forEach(c=>(m[c.position.row]=m[c.position.row]||[]).push(c));return Object.keys(m).sort((a,b)=>a-b).map(r=>m[r].sort((a,b)=>a.position.col-b.position.col))};
 const toAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-let hi=0,seq=0,tx0=null;
+let hi=0,tx0=null;
 /* Pas-kan ukuran huruf tiap baris halaman Iqro agar tidak melewati lebar kartu (baris dengan 10+ huruf).
    Ukur lebar isi tiap sel, lalu perkecil huruf satu baris sampai semua sel muat. */
 function fitRows(){document.querySelectorAll(".pp [data-rf]").forEach(r=>{const bs=[...r.children],ars=bs.map(b=>b.querySelector(".ar"));if(!bs.length||ars.some(a=>!a))return;
@@ -30,11 +30,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-pk]");if(!
  if(v==="x")return closePick();
  if(v[0]==="j"){const j=+v.slice(1);if(!JL[j].ok)return toast("Iqro "+j+" segera hadir");if(!jOpen(j)){closePick();return lockJ(j)}pj=j;return showPick()}
  if(v[0]==="p"){const p=+v.slice(1);if(!pgOpen(pj,p)){closePick();return lockPg(pj,p)}jl=pj;pn=p;closePick();go("reader")}});
-function stopSeq(){seq++;play=false;hi=0;try{speechSynthesis.cancel()}catch(e){}}
-function sayCb(t,cb){if(typeof misDone==="function")misDone("dengar");try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=rs;u.onend=cb;u.onerror=cb;speechSynthesis.speak(u)}catch(e){cb()}}
-function playSeq(p){const cs=p.content.slice().sort((a,b)=>a.position.row-b.position.row||a.position.col-b.position.col),tk=++seq;let i=0;play=true;
- const nx=()=>{if(tk!==seq)return;if(i>=cs.length){play=false;hi=0;render();return}const c=cs[i++];hi=c.order_id;render();sayCb(cl(c.arabic),nx)};nx()}
-function turn(d){stopSeq();if(d<0){if(pn>1)pn--;else return toast("Ini halaman pertama")}else{const nk=IQ[jl+"-"+(pn+1)];if((nk&&nk.s===404)||pn>=JL[jl].n)return toast("Ini halaman terakhir yang tersedia");if(!pgOpen(jl,pn+1))return lockPg(jl,pn+1);pn++}scrollTo(0,0);render();anim(d>0?-1:1)}
+function turn(d){hi=0;if(d<0){if(pn>1)pn--;else return toast("Ini halaman pertama")}else{const nk=IQ[jl+"-"+(pn+1)];if((nk&&nk.s===404)||pn>=JL[jl].n)return toast("Ini halaman terakhir yang tersedia");if(!pgOpen(jl,pn+1))return lockPg(jl,pn+1);pn++}scrollTo(0,0);render();anim(d>0?-1:1)}
 let swAt=0;document.addEventListener("click",e=>{if(Date.now()-swAt<600&&e.target.closest(".fsx2")){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener("touchstart",e=>{tx0=(S==="reader"&&e.touches.length===1)?e.touches[0].clientX:null},{passive:true});
 document.addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>70){swAt=Date.now();turn(dx>0?1:-1)}},{passive:true});

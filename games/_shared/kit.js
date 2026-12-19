@@ -1,6 +1,6 @@
 /* Kit bersama untuk halaman game (games/<nama>/index.html) dan lobby (games/index.html).
    - Gaya memakai css bawaan aplikasi (../../css/*), bukan gaya sendiri.
-   - Saat ditanam di aplikasi (iframe), kit berkirim pesan ke induk: toast, suara, tinggi halaman, menang, keluar.
+   - Saat ditanam di aplikasi (iframe), kit berkirim pesan ke induk: toast, tinggi halaman, menang, keluar.
    - Saat dibuka sendiri (tanpa induk), kit memakai cadangan sederhana. */
 const GK=(function(){
 const emb=window.parent!==window,OR=location.origin==="null"?"*":location.origin;
@@ -14,7 +14,6 @@ const send=m=>{if(emb)try{parent.postMessage(Object.assign({quro:1},m),"*")}catc
 const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let tt=0;
 function toast(t){if(emb)return send({type:"toast",t:String(t)});let e=document.getElementById("t");if(!e){e=document.createElement("div");e.id="t";e.className="fixed left-1/2 -translate-x-1/2 bottom-28 bg-brand text-on text-sm font-extrabold px-5 py-3 rounded-full shadow-[0_5px_0_var(--bd)] z-50";document.body.appendChild(e)}e.textContent=t;e.classList.remove("hidden");clearTimeout(tt);tt=setTimeout(()=>e.classList.add("hidden"),2200)}
-function say(t){if(emb)return send({type:"say",t:String(t)});try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.6;speechSynthesis.speak(u)}catch(e){toast("Suara belum didukung di perangkat ini")}}
 /* Loading layar penuh: tampil sejak halaman mulai dibuka; hilang saat game siap (min. 350 ms supaya tidak berkedip) */
 function loading(){let e=document.getElementById("gld");if(!e){e=document.createElement("div");e.id="gld";e.className="gld";e.setAttribute("role","status");e.innerHTML='<div class="gsp"></div><b>Memuat game…</b>';document.body.appendChild(e)}e.classList.remove("out")}
 function ready(slug){const e=document.getElementById("gld"),left=Math.max(0,350-(window.performance?performance.now():350));if(e)setTimeout(()=>{e.classList.add("out");setTimeout(()=>e.remove(),300)},left);send({type:"ready",slug:slug})}
@@ -35,11 +34,11 @@ function run(g){
  const draw=()=>{app.innerHTML=topbar(g.title)+`<p class="text-mute text-sm font-bold mb-4">${g.hint}</p><section class="${card}">${g.view(s)}</section>`+(s.ok?`<div class="mt-3"><button data-act="g_re" class="btn btn-w w-full">Ulangi</button></div>`:"");if(g.after)g.after(s,ctx);height()};
  const reset=()=>{s=g.init();draw()};
  const fin=o=>{if(s.ok)return;s.ok=1;draw();o=o||{};GK.win({slug:g.slug,t:o.t||"Yey Alhamdulillah, benar!",p:o.p||"Barakallah, kamu hebat!",b:o.b,again:o.again})};
- const ctx={win:fin,toast,say,draw,reset,chip,card,arb,shf};
+ const ctx={win:fin,toast,draw,reset,chip,card,arb,shf};
  document.addEventListener("click",e=>{const t=e.target.closest("[data-act^=g_]");if(!t)return;const a=t.dataset.act,i=+t.dataset.i;
   if(a==="g_re")return reset();if(a==="g_x")return exit();
   if(s.ok&&a!=="g_lv")return;
   if(g.act(a,i,s,Object.assign({t},ctx))!==false)draw()});
  addEventListener("message",e=>{if(e.source===parent&&e.data&&e.data.quro===1&&e.data.type==="next"&&g.next)g.next(ctx)});
  reset();ready(g.slug)}
-return {emb,card,chip,shf,toast,say,exit,home,lobby,win,arb,run,height,loading,ready,setBack:f=>{backFn=f}}})();
+return {emb,card,chip,shf,toast,exit,home,lobby,win,arb,run,height,loading,ready,setBack:f=>{backFn=f}}})();

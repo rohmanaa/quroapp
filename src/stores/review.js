@@ -9,11 +9,10 @@ const msDue=()=>Object.keys(MS).filter(k=>msValid(MS[k])&&MS[k].c<RV_OK).sort((a
 function msAdd(j,p,ar,lat){MS[j+"|"+ar]={j,p,ar,lat,c:0,t:Date.now()};msSave()}
 function rvStart(){const ks=shuf(msDue().slice(0,RV_SESI));if(!ks.length)return;
   const pool=Object.values(MS).filter(msValid).map(x=>x.lat);
-  RV={qs:ks.map(k=>({k,...mkQ({arabic:MS[k].ar,latin:MS[k].lat},pool)})),i:0,pick:-1,right:0};stopSeq();render();scrollTo(0,0)}
+  RV={qs:ks.map(k=>({k,...mkQ({arabic:MS[k].ar,latin:MS[k].lat},pool)})),i:0,pick:-1,right:0};render();scrollTo(0,0)}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const d=t.dataset,a=d.act;
   if(a==="rvstart")rvStart();
   if(!RV)return;
-  if(a==="rvhear")say(RV.qs[RV.i].hear);
   if(a==="rvopt"&&RV.pick<0){const q=RV.qs[RV.i],m=MS[q.k];RV.pick=+d.i;const ok=q.opts[RV.pick]===q.ans;if(ok)RV.right++;if(m){m.c=ok?m.c+1:0;m.t=Date.now();msSave()}render()}
   if(a==="rvnext"&&RV.pick>=0){RV.i++;RV.pick=-1;if(RV.i>=RV.qs.length)misDone("ulang");render();scrollTo(0,0)}
   if(a==="rvx"){RV=null;render()}

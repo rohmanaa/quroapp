@@ -32,7 +32,7 @@ function qzStart(kind){
   if(kind==="j"&&!jqOpen(jl))return toast("Buka semua halaman Iqro "+jl+" dulu untuk Kuis Jilid");
   const qs=qzBuild(kind);
   if(!qs||!qs.length)return toast(kind==="j"?"Buka dulu beberapa halaman Iqro "+jl+" ya":"Halaman belum dimuat");
-  stopSeq();QZ={kind,jl,pn,qs,i:0,pick:-1,right:0,stars:0,fresh:[]};go("quiz");
+  QZ={kind,jl,pn,qs,i:0,pick:-1,right:0,stars:0,fresh:[]};go("quiz");
 }
 /* hadiah selesai jilid: sekali per jilid, dicatat di localStorage */
 const JBONUS=20,jBonusGot=j=>{try{return !!(JSON.parse(localStorage.getItem("iqro_jbonus")||"{}"))[j]}catch(e){return false}},jBonusSet=j=>{try{const o=JSON.parse(localStorage.getItem("iqro_jbonus")||"{}");o[j]=1;localStorage.setItem("iqro_jbonus",JSON.stringify(o))}catch(e){}};
@@ -51,13 +51,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="qzpage")qzStart("p");
  if(a==="qzjilid")qzStart("j");
  if(a==="qztj")qzStart("t");
- if(a==="qzhear"&&QZ)say(QZ.qs[QZ.i].hear);
  if(a==="qzopt"&&QZ&&QZ.pick<0){if(QZ.w){wzOpt(+d.i);return}const q=QZ.qs[QZ.i];QZ.pick=+d.i;if(!q.tj&&q.opts[QZ.pick]!==q.ans)msAdd(QZ.jl,QZ.pn,q.ar,q.ans);(QZ.res=QZ.res||[])[QZ.i]=q.opts[QZ.pick]===q.ans;if(q.opts[QZ.pick]===q.ans){QZ.right++;if(QZ.w){coins+=1;QZ.got=(QZ.got||0)+1}}else QZ.lives=Math.max(0,(QZ.lives??3)-1);render()}
  if(a==="qznext"&&QZ&&QZ.pick>=0){if(QZ.i+1>=QZ.qs.length)qzFinish();else if(QZ.w&&QZ.lives===0){QZ.dead=true;scrollTo(0,0);render()}else if(QZ.w&&QZ.ends&&QZ.ends.includes(QZ.i)){QZ.brk=true;scrollTo(0,0);render()}else{QZ.i++;QZ.pick=-1;if(QZ.w)QZ.ph=0;scrollTo(0,0);render()}}
  if(a==="qzagain"&&QZ)QZ.w?wzStart(QZ.jl,QZ.pn):qzStart(QZ.kind)
  if(a==="qzdone"&&QZ&&!askSave())go(QZ.w?"books":QZ.kind==="p"?"reader":QZ.kind==="j"?"bookdetail":"tajwid");
  if(a==="tjtab"){tjTab=+d.i;render()}
- if(a==="tjhear")say(TJ[tjTab].ex[+d.w][0]);
  if(a==="settj"){useTj=!useTj;saveSet();render();if(document.getElementById("stw"))showSt()}
  if(a==="shareres"){const k=d.k;let n,i,h;
   if(k==="quiz"){n=QZ?QZ.stars:0;i=QZ&&QZ.kind==="j"?"trophy":"glowing-star";h=QZ&&QZ.kind==="j"?40:140}else{n=qzStars();i="glowing-star";h=140}

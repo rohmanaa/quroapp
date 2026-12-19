@@ -1,5 +1,5 @@
 /* Iqro Jilid 2-6 (masing-masing 30 halaman) - transkripsi dari proyek dyazincahya/iqro-json (https://github.com/dyazincahya/iqro-json).
-   Isi buku: Iqro karya KH. As'ad Humam. Dipakai untuk belajar gratis; TIDAK BOLEH diperjualbelikan karena hak cipta ada pada pemegang hak bukunya.
+   Isi buku: Iqro karya KH. As'ad Humam. Sumber: transkripsi dyazincahya/iqro-json.
    Hasil OCR, sebagian mungkin belum 100% sama dengan buku asli. Dimuat setelah src/data/latihan.js sehingga menggantikan Jilid 2-6 buatan program.
    Format tiap halaman sama dengan src/data/iqro1-buku.js. */
 (function(){

@@ -1,5 +1,5 @@
 /* Game: lobby (games/index.html) dan tiap game (games/<nama>/) adalah halaman sendiri.
-   Di sini hanya pembungkus layar penuh (iframe, tanpa header/menu bawah) + pesan dari halaman game: koin, toast, suara, menang, keluar. */
+   Di sini hanya pembungkus layar penuh (iframe, tanpa header/menu bawah) + pesan dari halaman game: koin, toast, menang, keluar. */
 let GM=0,gmOk=0;
 /* Koin +10 pertama kali menang tiap game, sekali per hari (tersimpan agar tidak bisa diulang-ulang dengan muat ulang) */
 let GDd=dk(),GD=lsj("iqro_gd",x=>isO(x)&&typeof x.d==="string"&&isO(x.k),{d:"",k:{}});GD=GD.d===GDd?GD.k:{};
@@ -11,7 +11,7 @@ const gmBack=()=>{if(!gmOk||!document.getElementById("gf"))return false;gmSend({
 addEventListener("message",e=>{const f=document.getElementById("gf"),m=e.data;if(!f||e.source!==f.contentWindow||!m||m.quro!==1)return;
  if(m.type==="ready"){gmOk=1;gmSend({type:"coins",n:coins})}
  else if(m.type==="toast")toast(String(m.t));
- else if(m.type==="say")say(String(m.t));
+
  else if(m.type==="exit"){navDir=-1;go("home")}
  else if(m.type==="win"){const k=String(m.slug||"game").slice(0,40);let got=0;if(GDd!==dk()){GDd=dk();GD={}}if(!GD[k]){GD[k]=1;gdSave();coins+=10;got=1;gmSend({type:"coins",n:coins})}
   modal({center:1,t:esc(m.t),p:(got?"+10 koin masuk! ":"")+esc(m.p),stars:3,b:esc(m.b||"Lanjut"),cb:m.again?()=>gmSend({type:"next"}):null})}});
