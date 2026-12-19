@@ -280,15 +280,25 @@ async function boot(base,store={},opt={}){
  L1.w.document.querySelector('#m [data-act="mok"]').click();await sleep(60);
  ok("tombol Mulai Belajar membuka wizard",e("S")==="wizard");
  ok("wizard terbuka (fase pelajari), tanpa menu bawah",e("S")==="wizard"&&e("QZ.w")===1&&e("QZ.ph")===0&&e("QZ.qs.length")>=1&&L1.w.document.querySelector("nav").style.display==="none");
+ {const ty=[];e("window.__sv=QZ");for(let p=1;p<=12;p++){e("wzStart(1,"+p+")");ty.push(...JSON.parse(e("JSON.stringify(QZ.qs.map(q=>q.type))")))}e("QZ=window.__sv;go(\"wizard\")");ok("game di dalam pelajaran: soal cari & cocok muncul ("+[...new Set(ty)].join(",")+")",ty.includes("cari")&&ty.includes("cocok"));}
  const wn=e("QZ.qs.length");let got=0;
  for(let i=0;i<wn;i++){for(let j=0,nc=L1.w.document.querySelectorAll('[data-cell]').length;j<nc;j++){L1.w.document.querySelectorAll('[data-cell]')[j].click();await sleep(5)}L1.w.document.querySelector('[data-act="wzgo"]').click();await sleep(30);
   const idx=e("QZ.qs[QZ.i].opts.indexOf(QZ.qs[QZ.i].ans)");
   if(e("QZ.qs[QZ.i].type")==="susun"){const nt=e("QZ.qs[QZ.i].toks.length");for(let t=0;t<nt;t++){L1.w.document.querySelector('[data-act="wzt"][data-k="'+t+'"]').click();await sleep(5)}L1.w.document.querySelector('[data-act="wzchk"]').click()}
+  else if(e("QZ.qs[QZ.i].type")==="cari"){const cs=e("QZ.qs[QZ.i].cells.map((c,k)=>c===QZ.qs[QZ.i].ans?k:-1).filter(k=>k>=0)");for(const k of cs){L1.w.document.querySelector('[data-act="wzfd"][data-k="'+k+'"]').click();await sleep(5)}}
+  else if(e("QZ.qs[QZ.i].type")==="cocok"){const np=e("QZ.qs[QZ.i].pr.length");for(let k=0;k<np;k++){L1.w.document.querySelector('[data-act="wzmA"][data-k="'+k+'"]').click();L1.w.document.querySelector('[data-act="wzmL"][data-k="'+k+'"]').click();await sleep(5)}}
   else L1.w.document.querySelector('[data-act="qzopt"][data-i="'+idx+'"]').click();got++;await sleep(20);
   L1.w.document.querySelector('[data-act="qznext"]').click();await sleep(30);if(e("QZ.brk"))L1.w.document.querySelector('[data-act="wzbrk"]').click();await sleep(20)}
  ok("semua benar: +1 koin per langkah",e("coins")>=wn&&got===wn);
  ok("selesai: bintang 4 tersimpan & Hal 2 terbuka",e("iqQZ['p1-1'].s")===4&&e("pgOpen(1,2)")===true&&e("S")==="quizres");
  e('go("home")');ok("Home: kartu Lanjut Belajar (bukan buku digital) + pintasan",/data-act="hmgo"/.test(L1.w.document.getElementById("app").innerHTML)&&/hm-sk/.test(L1.w.document.getElementById("app").innerHTML)&&!/data-go="reader" class="hm-prog"/.test(L1.w.document.getElementById("app").innerHTML));
+ ok("Home: kartu Duel lawan Quro Bot",!!L1.w.document.querySelector('[data-act="vsgo"]'));
+ {const c0=e("coins");L1.w.document.querySelector('[data-act="vsgo"]').click();await sleep(80);
+  ok("Duel: layar terbuka dengan soal dan skor dua pemain",e("S")==="vs"&&e("VS.qs.length")>=3&&L1.w.document.querySelectorAll(".vs-p").length===2&&L1.w.document.querySelectorAll('[data-act="vsopt"]').length>=3);
+  const nq=e("VS.qs.length");for(let r=0;r<nq;r++){const ix=e("VS.qs[VS.i].opts.indexOf(VS.qs[VS.i].ans)");L1.w.document.querySelector('[data-act="vsopt"][data-i="'+ix+'"]').click();await sleep(10);
+   ok("Duel soal "+(r+1)+": jawaban benar memberi poin",e("VS.mp")>=10&&e("VS.ph")==="r");L1.w.document.querySelector('[data-act="vsnext"]').click();await sleep(10)}
+  ok("Duel selesai: hasil dan koin hadiah",e("VS.done")===true&&e("VS.me")>=nq*10&&e("coins")>c0&&/Duel lagi/.test(L1.w.document.getElementById("app").innerHTML));
+  L1.w.document.querySelector('[data-act="vsx"]').click();await sleep(30);ok("Duel: keluar kembali ke Home",e("S")==="home"&&e("VS")===null)}
  L1.w.document.querySelector('[data-act="hmgo"]').click();await sleep(80);ok("Lanjut Belajar membuka peta + lembar level dengan huruf dan perkiraan menit",e("S")==="books"&&/Huruf:/.test(L1.w.document.getElementById("m").innerHTML)&&/menit/.test(L1.w.document.getElementById("m").innerHTML));L1.w.document.getElementById("m").classList.add("hidden");
  ok("kurikulum: ringkasan halaman diturunkan dari data buku",e("krMateri(1,1).baris")>0&&e("krMateri(1,1).huruf.length")>0);
  // jawaban salah pertama = dengar lagi & coba lagi (tidak langsung salah, nyawa tetap)

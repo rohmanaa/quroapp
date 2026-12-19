@@ -15,23 +15,28 @@ function wzStart(j,p){
   let st=[];rowsOf(pg).forEach(r=>{const v=r.filter(c=>c.arabic&&String(c.latin||"").trim());if(v.length)st.push({r,c:v[Math.floor(Math.random()*v.length)]})});
   if(!st.length||pool.length<1)return toast("Halaman ini belum bisa dilatih");
   iqDN[jl+"-"+pn]=1;try{localStorage.setItem("iqro_lastts",Date.now())}catch(e){}persist();
+  const prs=[...new Map(cellsOf(pg).filter(c=>c.arabic&&String(c.latin||"").trim()).map(c=>[cl(c.arabic),[c.arabic,String(c.latin).trim()]])).values()];
   const ends=wzSecs(st.length),arPool=[...new Map(cellsOf(pg).map(c=>[cl(c.arabic),c.arabic])).values()];
-  QZ={kind:"p",jl,pn,w:1,ph:0,got:0,qs:st.map((x,i)=>wzQ(x.c,pool,arPool,wzTier(i,ends),i)),rows:st.map(x=>x.r),ends,res:[],brk:false,heard:{},i:0,pick:-1,right:0,stars:0,fresh:[],tried:{},bad:{},hint:{},sus:{},msg:""};
+  QZ={kind:"p",jl,pn,w:1,ph:0,got:0,qs:st.map((x,i)=>wzQ(x.c,pool,arPool,wzTier(i,ends),i,prs)),rows:st.map(x=>x.r),ends,res:[],brk:false,gm:{},i:0,pick:-1,right:0,stars:0,fresh:[],tried:{},bad:{},hint:{},sus:{},msg:""};
   go("wizard");
 }
 /* ===== Tiga tingkat bantuan: Belajar (contoh + Latin selalu ada) > Latihan (bantuan dikurangi) > Ujian (tanpa petunjuk, boleh mengulang) =====
    Tiap bagian (1/3) = satu tingkat. Tanpa suara: petunjuk soal berupa tulisan Latin. */
 const WZ_TIER=[{n:"Belajar",d:"Contoh dan bacaan Latin selalu ada",i:"book"},{n:"Latihan",d:"Bantuan dikurangi",i:"bulb"},{n:"Ujian",d:"Coba sendiri, boleh mengulang",i:"target"}];
 const wzTier=(i,ends)=>{const k=ends.findIndex(e=>i<=e);return ends.length===1?1:k===0?0:k===ends.length-1?2:1};
-/* jenis soal: same = pilih bacaan Arab yang sama; hear = lihat bacaan Latin lalu pilih Arab; susun = susun potongan; latin = baca lalu pilih tulisan Latin (hanya di Ujian) */
-function wzQ(c,pool,arPool,t,i){
+/* jenis soal (game di dalam pelajaran): cari = ketuk semua bacaan yang cocok; cocok = pasangkan Arab-Latin (memory); same = pilih bacaan Arab yang sama; hear = lihat bacaan Latin lalu pilih Arab; susun = susun potongan; latin = baca lalu pilih tulisan Latin (hanya di Ujian) */
+function wzQ(c,pool,arPool,t,i,prs){
   const base=mkQ(c,pool),toks=c.arabic.split(/\s+/).filter(x=>x&&x!=="=");
-  let type=t===0?"same":t===1?(i%2?"susun":"hear"):(i%2?"latin":"hear");
+  let type=t===0?"same":t===1?["hear","cari","susun"][i%3]:["latin","cocok","hear"][i%3];
   if(type==="susun"&&toks.length<2)type="hear";
   const dis=shuf(arPool.filter(a=>cl(a)!==cl(c.arabic))).slice(0,3);
+  if(type==="cari"&&dis.length<3)type="hear";
+  if(type==="cocok"&&(!prs||prs.length<3))type="latin";
   if((type==="same"||type==="hear")&&dis.length<3)type="latin";
   const q={...base,type,tier:t,lat:base.ans,toks};
   if(type==="same"||type==="hear"){q.ans=c.arabic;q.opts=shuf([c.arabic].concat(dis))}
+  if(type==="cari"){q.ans=c.arabic;q.need=2;q.cells=shuf([c.arabic,c.arabic].concat(dis.slice(0,4)))}
+  if(type==="cocok"){const o=prs.filter(x=>cl(x[0])!==cl(c.arabic));q.pr=shuf([[c.arabic,String(c.latin).trim()]].concat(shuf(o).slice(0,3)));q.lo=shuf(q.pr.map((_,k)=>k))}
   if(type==="susun"){q.opts=["benar","salah"];q.ans="benar";let o=shuf(toks.map((_,j)=>j)),g=0;while(o.every((v,j)=>v===j)&&g++<20)o=shuf(o);q.tk=o}
   return q}
 /* nilai jawaban: salah pertama = tidak langsung salah (lihat lagi, coba lagi); salah kedua baru dihitung salah dan mengurangi nyawa */
@@ -63,6 +68,14 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(
  if(a==="wzcont")wzStart(jl,pmCur(jl));
  if(a==="pmgo")pmScroll(true);
  if(a==="wznext"&&QZ&&!askSave())wzStart(QZ.jl,QZ.pn+1);
+ if(a==="wzfd"&&QZ&&QZ.w&&QZ.pick<0){const i=QZ.i,q=QZ.qs[i],g=QZ.gm[i]=QZ.gm[i]||{f:[],bad:[]},k=+d.k;if(g.f.includes(k)||g.bad.includes(k))return;
+  if(q.cells[k]===q.ans){g.f.push(k);QZ.msg="";if(g.f.length>=q.need)wzJudge(true,null);else render()}
+  else{g.bad.push(k);wzJudge(false,null,()=>{})}}
+ if((a==="wzmA"||a==="wzmL")&&QZ&&QZ.w&&QZ.pick<0){const i=QZ.i,q=QZ.qs[i],g=QZ.gm[i]=QZ.gm[i]||{a:-1,l:-1,done:[],e:0},k=+d.k;
+  if(g.done.includes(k))return;if(a==="wzmA")g.a=k;else g.l=k;
+  if(g.a<0||g.l<0)return render();
+  if(g.a===g.l){g.done.push(g.a);g.a=g.l=-1;QZ.msg="";if(g.done.length>=q.pr.length)return wzJudge(g.e<2,null,()=>{delete QZ.gm[i]});return render()}
+  g.e++;g.a=g.l=-1;if(g.e>=3)return wzJudge(false,null,()=>{delete QZ.gm[i]});QZ.msg="Belum cocok, coba lagi ya.";render()}
  if(a==="wzgo"&&QZ&&QZ.w){QZ.ph=1;QZ.msg="";render()}
  if(a==="wzhint"&&QZ&&QZ.w){QZ.hint[QZ.i]=1;render()}
  if(a==="wzt"&&QZ&&QZ.w&&QZ.pick<0){const i=QZ.i,sx=QZ.sus[i]=QZ.sus[i]||[],k=+d.k,p=sx.indexOf(k);p>=0?sx.splice(p,1):sx.push(k);render()}
