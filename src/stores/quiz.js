@@ -19,8 +19,13 @@ function distract(ans,pool){
   return out;
 }
 const mkQ=(c,pool)=>{const ans=String(c.latin).trim();return{ar:c.arabic,ans,hear:cl(c.arabic),opts:shuf([ans].concat(distract(ans,pool)))}};
+/* bacaan dari halaman lain yang sudah dibuka (untuk latihan ulang); ex = kunci halaman yang sedang dikerjakan */
+const revCells=ex=>{const ks=Object.keys(iqDN).filter(k=>iqDN[k]&&k!==ex);return [].concat(...ks.map(pageOf).filter(Boolean).map(cellsOf))};
 function qzBuild(kind){
-  if(kind==="p"){const p=curPg();if(!p)return null;const cs=cellsOf(p),pool=cs.map(c=>String(c.latin).trim());if(!cs.length)return null;return shuf(cs).slice(0,3).map(c=>mkQ(c,pool))}
+  if(kind==="p"){const p=curPg();if(!p)return null;const cs=cellsOf(p),pool=cs.map(c=>String(c.latin).trim());if(!cs.length)return null;
+    /* latihan ulang otomatis: tiap sesi juga memuat 2 bacaan dari halaman yang sudah dibuka sebelumnya */
+    const cur=shuf(cs).slice(0,3),seen=new Set(cur.map(c=>String(c.latin).trim())),rv=shuf(revCells(jl+"-"+pn)).filter(c=>{const l=String(c.latin).trim();if(seen.has(l))return false;seen.add(l);return true}).slice(0,2);
+    const all=shuf(cur.concat(rv)),pl=pool.concat(rv.map(c=>String(c.latin).trim()));return all.map(c=>mkQ(c,pl))}
   if(kind==="j"){const ps=Object.keys(iqDN).filter(k=>k.indexOf(jl+"-")===0).map(pageOf).filter(Boolean);if(ps.length<2)return null;const cs=[].concat(...ps.map(cellsOf)),pool=[...new Set(cs.map(c=>String(c.latin).trim()))];if(pool.length<2)return null;const seen={};return shuf(cs).filter(c=>{const l=String(c.latin).trim();return seen[l]?0:seen[l]=1}).slice(0,5).map(c=>mkQ(c,pool))}
   return null; /* kuis tanda baca dipindah ke arsip migrasi Hijaiyah */
 }
