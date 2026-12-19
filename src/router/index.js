@@ -1,21 +1,6 @@
 /* Scroll horizontal (card atas tab Iqro, deretan tab/chip): diingat per layar dan dipulihkan saat kembali; digambar ulang di layar yang sama = tidak loncat ke awal */
 const hsEl=()=>document.querySelectorAll("#app .hs,#app .overflow-x-auto"),hsGet=()=>[...hsEl()].map(e=>e.scrollLeft),hsSet=a=>{const l=hsEl();if(a&&a.length===l.length)l.forEach((e,i)=>{if(a[i])e.scrollLeft=a[i]})},HS={};let lastS=null;
-/* skeleton per halaman: seluruh isi layar jadi satu blok shimmer (bukan per elemen).
-   Muncul hanya saat ada gambar yang belum siap; layar muncul halus setelah semua gambar siap (batas 2,5 dtk). */
-const IMG_OK=new Set();
-document.addEventListener("load",e=>{if(e.target&&e.target.tagName==="IMG"&&e.target.naturalWidth>0)IMG_OK.add(e.target.currentSrc||e.target.src)},true);
-let SKT=0;
-function skelPage(){const app=$("#app"),tk=++SKT;
- const pend=[...app.querySelectorAll("img")].filter(im=>!(im.complete&&im.naturalWidth>0)&&!IMG_OK.has(im.currentSrc||im.src));
- if(!pend.length){app.classList.remove("skel-on","skel-out");return}
- app.classList.remove("skel-out");
- app.classList.add("skel-on");
- let left=pend.length;
- const reveal=()=>{if(tk!==SKT)return;SKT++;app.classList.remove("skel-on","skel-out");void app.offsetWidth;app.classList.add("skel-out")};
- pend.forEach(im=>{const one=()=>{im.removeEventListener("load",one);im.removeEventListener("error",one);if(--left<=0)reveal()};im.addEventListener("load",one);im.addEventListener("error",one)});
- setTimeout(()=>{if(tk===SKT&&app.classList.contains("skel-on"))reveal()},2500);
-}
-function render(){const keep=lastS===S?hsGet():null;document.body.classList.toggle("ob-on",S==="welcome"||S==="onboard");const g=S==="games"||S==="game";document.body.classList.toggle("gm",g);document.body.classList.toggle("bg-home",S==="home");document.body.classList.toggle("iq-tab",S==="books");if(g)$("#app").classList.remove("tr-slide","tr-slideb","tr-fade","tr-zoom","tr-up");$("#app").innerHTML=V[S]();skelPage();if((S==="welcome"||S==="onboard")&&lastS!==S)obEnter(navDir<0?-1:1);bar();$("#hcoin").innerHTML=coinPill();if(S==="reader"){fitRows();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S==="reader")fitRows()})}if(keep)hsSet(keep);if(S==="books"&&lastS!==S&&typeof pmScroll==="function")pmScroll();lastS=S}
+function render(){const keep=lastS===S?hsGet():null;document.body.classList.toggle("ob-on",S==="welcome"||S==="onboard");const g=S==="games"||S==="game";document.body.classList.toggle("gm",g);document.body.classList.toggle("bg-home",S==="home");document.body.classList.toggle("iq-tab",S==="books");if(g)$("#app").classList.remove("tr-slide","tr-slideb","tr-fade","tr-zoom","tr-up");$("#app").innerHTML=V[S]();if((S==="welcome"||S==="onboard")&&lastS!==S)obEnter(navDir<0?-1:1);bar();$("#hcoin").innerHTML=coinPill();if(S==="reader"){fitRows();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S==="reader")fitRows()})}if(keep)hsSet(keep);if(S==="books"&&lastS!==S&&typeof pmScroll==="function")pmScroll();lastS=S}
 /* Posisi scroll tiap layar: disimpan saat pergi, dipulihkan saat kembali (tombol kembali / HP back) */
 const SC={};
 /* registri layar (views): tiap layar mendaftar sebagai V.<nama>=()=>html di src/views/<nama>.js */
