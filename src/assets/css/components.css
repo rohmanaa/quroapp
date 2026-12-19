@@ -422,3 +422,14 @@ body.ob-on>div:first-of-type{padding-bottom:16px}
 .vs-p.bot b{color:#FF6B6B}
 .vs-tm{height:.5rem;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:.9rem}.vs-tm i{display:block;height:100%;border-radius:99px;background:var(--brand)}
 .vs-fr{display:block;width:100%;margin-top:.25rem;padding:.6rem;font-weight:800;font-size:.8rem;color:var(--mute)}
+/* Game native (src/services/game-native.js): bilah judul + tombol keluar; kartu memori (.mc) */
+.gbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.gbar h1{flex:1;min-width:0;font-size:1.5rem;line-height:1.2;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar .ib{flex:none}
+.mc{display:block;perspective:700px;height:84px;width:100%}
+.mc>i{display:block;position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.on>i,.mc.ok>i{transform:rotateY(180deg)}
+.mc s,.mc b{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-decoration:none}
+.mc s{background:linear-gradient(145deg,#66D86B,#2FA84A);color:#fff;box-shadow:0 4px 0 #23893a}
+.mc b{transform:rotateY(180deg);font-weight:400;color:hsl(var(--h) 72% var(--l));background:hsl(var(--h) 85% var(--tl));border:2px solid hsl(var(--h) 60% 75%)}
+.mc.ok b{box-shadow:0 0 0 3px #3DB54A}

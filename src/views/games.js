@@ -1,1 +1,1 @@
-V.games=()=>gmFrame("games/index.html","Semua Game");
+V.games=()=>V.review();
