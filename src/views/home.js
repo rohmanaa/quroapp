@@ -20,7 +20,6 @@ V.home=()=>{
   </div>
   <div class="hm-mas">${rxImg("berhasil","w-full")}</div>
 </section>
-<button data-act="vsgo" class="vs-card" aria-label="Duel lawan Quro Bot"><span class="vs-ic">${ic("zap","w-6 h-6")}</span><span class="flex-1 text-left"><b>Duel lawan Quro Bot</b><small>5 soal cepat, kumpulkan poin dan koin</small></span><span class="vs-go">${ic("play","w-4 h-4")}</span></button>
 ${gsvOn(n)?`<section class="gsv" role="region" aria-label="Simpan progres"><span class="gsv-i">${ic("star","w-6 h-6")}</span><div class="gsv-t"><b>Streak ${n} hari! Simpan progresmu</b><p>Buat akun gratis supaya tidak hilang saat ganti HP.</p></div><button data-go="reg" class="gsv-b">Simpan</button><button data-act="gsvx" class="gsv-x" aria-label="Tutup pengingat">${ic("x","w-4 h-4")}</button></section>`:""}
 ${U.guest&&cloudOn()?`<button data-go="reg" class="${card} !p-3 mt-3 w-full flex items-center gap-3 text-left"><span class="text-brand">${ic("user","w-6 h-6")}</span><span class="flex-1"><b class="block text-sm">Simpan progresmu</b><small class="block text-mute text-xs font-bold">Buat akun gratis</small></span>${ic("cr","w-5 h-5")}</button>`:""}
 <div class="hm-duo">
