@@ -5,7 +5,7 @@
 const GK=(function(){
 const emb=window.parent!==window,OR=location.origin==="null"?"*":location.origin;
 const KS=document.currentScript&&document.currentScript.src,ROOT=KS?new URL("../../index.html",KS).href:"../../index.html",LOBBY=KS?new URL("../index.html",KS).href:"../index.html";
-const from=new URLSearchParams(location.search).get("from");let cn=null,backFn=null;
+const from=new URLSearchParams(location.search).get("from");let cn=null,backFn=null,lessonCells=null;
 const COIN='<span class="inline-grid place-items-center w-5 h-5 rounded-full font-black text-[10px] shrink-0" style="background:#FFC933;color:#B36B00;box-shadow:inset 0 -2px 0 #E59A00">★</span>';
 const card="bg-card border-2 border-line rounded-[28px] p-4 shadow-[0_4px_0_var(--line)]",chip="text-[10px] font-black px-2 py-0.5 rounded-full";
 try{const t=localStorage.getItem("iqro_th");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
@@ -41,5 +41,6 @@ function run(g){
   if(s.ok&&a!=="g_lv")return;
   if(g.act(a,i,s,Object.assign({t},ctx))!==false)draw()});
  addEventListener("message",e=>{if(e.source===parent&&e.data&&e.data.quro===1&&e.data.type==="next"&&g.next)g.next(ctx)});
+ addEventListener("message",e=>{if(e.source===parent&&e.data&&e.data.quro===1&&e.data.type==="lesson"){lessonCells=Array.isArray(e.data.cells)?e.data.cells:null;reset()}});
  reset();ready(g.slug)}
-return {emb,card,chip,shf,toast,say,exit,home,lobby,win,arb,run,height,loading,ready,setBack:f=>{backFn=f}}})();
+return {emb,card,chip,shf,toast,say,exit,home,lobby,win,arb,run,height,loading,ready,lessonCells:()=>lessonCells,setBack:f=>{backFn=f}}})();
